@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>BD EARN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#17233d;font-family:Arial,sans-serif}
+.app{max-width:520px;margin:auto;padding-bottom:85px}
+header{background:linear-gradient(135deg,#101b35,#2457e6);color:white;padding:22px 18px 28px;border-radius:0 0 25px 25px}
+.brand{font-size:25px;font-weight:bold}
+.brand span{color:#65e6ae}
+.wallet{margin-top:20px;padding:17px;background:#ffffff18;border-radius:17px}
+.wallet small{color:#dce5ff}
+.amount{font-size:34px;font-weight:bold;margin:8px 0 15px}
+.stats{display:flex;gap:10px}
+.stat{flex:1;background:#ffffff18;padding:10px;border-radius:12px}
+.stat b{display:block;font-size:18px}
+main{padding:18px}
+h2{font-size:18px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.quick button{background:white;border:0;border-radius:14px;padding:14px 3px;color:#17233d}
+.quick span{display:block;font-size:22px;margin-bottom:7px}
+.quick small{font-size:11px;font-weight:bold}
+.notice{background:#fff5dc;color:#755616;padding:13px;border-radius:12px;margin:18px 0;font-size:13px;line-height:1.6}
+.task{background:white;padding:25px 15px;text-align:center;border-radius:15px;color:#71809b;font-size:13px}
+.task b{display:block;color:#17233d;font-size:16px;margin-bottom:8px}
+.page{display:none}
+.page.active{display:block}
+.card{background:white;padding:18px;border-radius:15px;margin-top:12px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:white;display:flex;justify-content:space-around;padding:12px 0;box-shadow:0 -3px 15px #0001}
+nav button{border:0;background:none;color:#75819a;font-size:12px}
+nav button.active{color:#2457e6;font-weight:bold}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+ <div class="brand">BD <span>EARN</span></div>
+ <div class="wallet">
+  <small>আপনার মোট ব্যালেন্স</small>
+  <div class="amount">৳ ০.০০</div>
+  <div class="stats">
+   <div class="stat"><b>৳ ০.০০</b><small>আজকের আয়</small></div>
+   <div class="stat"><b>৳ ০.০০</b><small>মোট উত্তোলন</small></div>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+ <h2>দ্রুত মেনু</h2>
+ <div class="quick">
+  <button onclick="showPage('tasks')"><span>🧩</span><small>কাজ খুঁজুন</small></button>
+  <button onclick="showPage('mytasks')"><span>📋</span><small>আমার কাজ</small></button>
+  <button onclick="showPage('wallet')"><span>💳</span><small>উত্তোলন</small></button>
+  <button onclick="showPage('profile')"><span>👤</span><small>প্রোফাইল</small></button>
+ </div>
+
+ <div class="notice">
+ ℹ️ BD EARN-এ বাস্তব বিজ্ঞাপনদাতা ও স্পনসরের কাজ প্রকাশ করা হবে। কাজ যাচাই ও অনুমোদনের পরই আয় যোগ হবে।
+ </div>
+
+ <h2>আজকের কাজ</h2>
+ <div class="task">
+  <b>এখনো কোনো কাজ নেই</b>
+  বিজ্ঞাপনদাতার কাজ যুক্ত হলে এখানে দেখা যাবে।
+ </div>
+</section>
+
+<section class="page" id="tasks">
+ <h2>কাজ খুঁজুন</h2>
+ <div class="task"><b>কোনো কাজ পাওয়া যায়নি</b>নতুন কাজ যুক্ত হলে এখানে দেখবেন।</div>
+</section>
+
+<section class="page" id="mytasks">
+ <h2>আমার কাজ</h2>
+ <div class="task"><b>কোনো কাজ জমা দেওয়া হয়নি</b>আপনার কাজের তালিকা এখানে থাকবে।</div>
+</section>
+
+<section class="page" id="wallet">
+ <h2>আমার ওয়ালেট</h2>
+ <div class="card">
+  <h3>উত্তোলনযোগ্য ব্যালেন্স</h3>
+  <div class="amount" style="color:#17233d">৳ ০.০০</div>
+  <p>বাস্তব আয় অনুমোদিত হলে উত্তোলনের সুবিধা চালু হবে।</p>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <h2>আমার প্রোফাইল</h2>
+ <div class="card">
+  <h3>Guest User</h3>
+  <p>সদস্য নিবন্ধন ও লগইন ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।</p>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>হোম</button>
+ <button data-page="tasks" onclick="showPage('tasks')"><span>🧩</span>কাজ</button>
+ <button data-page="wallet" onclick="showPage('wallet')"><span>💰</span>ওয়ালেট</button>
+ <button data-page="profile" onclick="showPage('profile')"><span>👤</span>প্রোফাইল</button>
+</nav>
+
+</div>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.toggle('active',p.id===id);
+ });
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===id);
+ });
+}
+</script>
+</body>
+</html>
