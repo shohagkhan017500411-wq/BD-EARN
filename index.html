@@ -5,114 +5,212 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101b35">
-<title>BD EARN</title>
+<title>BD EARN - Employer</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;color:#17233d;font-family:Arial,sans-serif}
-.app{max-width:520px;margin:auto;padding-bottom:85px}
-header{background:linear-gradient(135deg,#101b35,#2457e6);color:white;padding:22px 18px 28px;border-radius:0 0 25px 25px}
+body{
+ margin:0;background:#f2f5fb;color:#17233d;
+ font-family:Arial,sans-serif
+}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:85px}
+header{
+ background:linear-gradient(135deg,#101b35,#2457e6);
+ color:white;padding:23px 18px;border-radius:0 0 25px 25px
+}
 .brand{font-size:25px;font-weight:bold}
 .brand span{color:#65e6ae}
-.wallet{margin-top:20px;padding:17px;background:#ffffff18;border-radius:17px}
-.wallet small{color:#dce5ff}
-.amount{font-size:34px;font-weight:bold;margin:8px 0 15px}
-.stats{display:flex;gap:10px}
-.stat{flex:1;background:#ffffff18;padding:10px;border-radius:12px}
-.stat b{display:block;font-size:18px}
+header p{font-size:13px;color:#dce5ff}
 main{padding:18px}
-h2{font-size:18px}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.quick button{background:white;border:0;border-radius:14px;padding:14px 3px;color:#17233d}
-.quick span{display:block;font-size:22px;margin-bottom:7px}
-.quick small{font-size:11px;font-weight:bold}
-.notice{background:#fff5dc;color:#755616;padding:13px;border-radius:12px;margin:18px 0;font-size:13px;line-height:1.6}
-.task{background:white;padding:25px 15px;text-align:center;border-radius:15px;color:#71809b;font-size:13px}
-.task b{display:block;color:#17233d;font-size:16px;margin-bottom:8px}
 .page{display:none}
 .page.active{display:block}
-.card{background:white;padding:18px;border-radius:15px;margin-top:12px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:white;display:flex;justify-content:space-around;padding:12px 0;box-shadow:0 -3px 15px #0001}
-nav button{border:0;background:none;color:#75819a;font-size:12px}
-nav button.active{color:#2457e6;font-weight:bold}
+h2{font-size:20px}
+.card{
+ background:white;padding:18px;border-radius:17px;
+ margin:13px 0;box-shadow:0 4px 15px #00000008
+}
+input,textarea{
+ width:100%;padding:14px;margin:8px 0 14px;
+ border:1px solid #dce2ed;border-radius:11px;
+ font-size:15px;background:#fff
+}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;font-weight:bold}
+button{
+ border:0;border-radius:11px;padding:14px;
+ font-size:15px;font-weight:bold;cursor:pointer
+}
+.primary{background:#2457e6;color:white;width:100%}
+.google{background:#fff;color:#222;width:100%;border:1px solid #ddd}
+.logout{background:#fff0f0;color:#d33;width:100%}
+.smallbtn{padding:7px 12px;background:#eaf0ff;color:#2457e6}
+.info{font-size:13px;color:#71809b;line-height:1.6}
+.stat{
+ background:#f0f4ff;padding:15px;border-radius:12px;
+ flex:1
+}
+.stats{display:flex;gap:10px}
+.stat b{font-size:22px;display:block;margin-bottom:5px}
+.job{
+ background:#f7f9fd;padding:14px;border-radius:12px;margin-top:10px
+}
+nav{
+ position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+ width:100%;max-width:520px;background:white;
+ display:flex;justify-content:space-around;
+ padding:11px 0;box-shadow:0 -3px 15px #0001
+}
+nav button{background:none;color:#71809b;font-size:12px}
+nav button.active{color:#2457e6}
 nav span{display:block;font-size:21px;margin-bottom:4px}
+#message{font-size:13px;color:#2457e6;line-height:1.5}
+.avatar{
+ width:90px;height:90px;border-radius:50%;
+ object-fit:cover;background:#e8edf7;display:block;margin:10px auto
+}
+.center{text-align:center}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
 <div class="app">
 
 <header>
  <div class="brand">BD <span>EARN</span></div>
- <div class="wallet">
-  <small>আপনার মোট ব্যালেন্স</small>
-  <div class="amount">৳ ০.০০</div>
-  <div class="stats">
-   <div class="stat"><b>৳ ০.০০</b><small>আজকের আয়</small></div>
-   <div class="stat"><b>৳ ০.০০</b><small>মোট উত্তোলন</small></div>
-  </div>
- </div>
+ <p>কাজদাতা অ্যাকাউন্ট</p>
 </header>
 
 <main>
 
-<section class="page active" id="home">
- <h2>দ্রুত মেনু</h2>
- <div class="quick">
-  <button onclick="showPage('tasks')"><span>🧩</span><small>কাজ খুঁজুন</small></button>
-  <button onclick="showPage('mytasks')"><span>📋</span><small>আমার কাজ</small></button>
-  <button onclick="showPage('wallet')"><span>💳</span><small>উত্তোলন</small></button>
-  <button onclick="showPage('profile')"><span>👤</span><small>প্রোফাইল</small></button>
- </div>
-
- <div class="notice">
- ℹ️ BD EARN-এ বাস্তব বিজ্ঞাপনদাতা ও স্পনসরের কাজ প্রকাশ করা হবে। কাজ যাচাই ও অনুমোদনের পরই আয় যোগ হবে।
- </div>
-
- <h2>আজকের কাজ</h2>
- <div class="task">
-  <b>এখনো কোনো কাজ নেই</b>
-  বিজ্ঞাপনদাতার কাজ যুক্ত হলে এখানে দেখা যাবে।
+<!-- LOGIN -->
+<section id="login" class="page active">
+ <div class="card center">
+  <h2>কাজদাতা হিসেবে প্রবেশ করুন</h2>
+  <p class="info">আপনার Google অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+  <button class="google" onclick="googleLogin()">🔵 Continue with Google</button>
+  <p id="loginMessage"></p>
  </div>
 </section>
 
-<section class="page" id="tasks">
- <h2>কাজ খুঁজুন</h2>
- <div class="task"><b>কোনো কাজ পাওয়া যায়নি</b>নতুন কাজ যুক্ত হলে এখানে দেখবেন।</div>
+<!-- PROFILE SETUP -->
+<section id="setup" class="page">
+ <div class="card center">
+  <h2>প্রোফাইল সম্পূর্ণ করুন</h2>
+  <p class="info">প্রথমবার লগইন করার জন্য তথ্য দিন।</p>
+  <img id="preview" class="avatar" src="https://placehold.co/100x100?text=Photo">
+  <label>প্রোফাইল ছবি</label>
+  <input id="photo" type="file" accept="image/*">
+  <label>আপনার নাম</label>
+  <input id="name" placeholder="আপনার সম্পূর্ণ নাম">
+  <label>মোবাইল নম্বর</label>
+  <input id="mobile" type="tel" placeholder="01XXXXXXXXX">
+  <button class="primary" onclick="saveProfile()">সম্পন্ন করুন</button>
+  <p id="setupMessage"></p>
+ </div>
 </section>
 
-<section class="page" id="mytasks">
- <h2>আমার কাজ</h2>
- <div class="task"><b>কোনো কাজ জমা দেওয়া হয়নি</b>আপনার কাজের তালিকা এখানে থাকবে।</div>
-</section>
+<!-- HOME -->
+<section id="home" class="page">
+ <h2>Employer Dashboard</h2>
+ <div class="stats">
+  <div class="stat"><b id="totalJobs">0</b><small>মোট কাজ</small></div>
+  <div class="stat"><b id="pendingJobs">0</b><small>অপেক্ষমাণ</small></div>
+ </div>
 
-<section class="page" id="wallet">
- <h2>আমার ওয়ালেট</h2>
  <div class="card">
-  <h3>উত্তোলনযোগ্য ব্যালেন্স</h3>
-  <div class="amount" style="color:#17233d">৳ ০.০০</div>
-  <p>বাস্তব আয় অনুমোদিত হলে উত্তোলনের সুবিধা চালু হবে।</p>
+  <h3>স্বাগতম!</h3>
+  <p class="info">এখান থেকে আপনার কাজ জমা দিন এবং কাজের অবস্থা দেখুন।</p>
+  <button class="primary" onclick="showPage('submit')">+ নতুন কাজ জমা দিন</button>
  </div>
+
+ <h3>আপনার জমা দেওয়া কাজ</h3>
+ <div id="jobList"><p class="info">কাজ লোড হচ্ছে...</p></div>
 </section>
 
-<section class="page" id="profile">
+<!-- SUBMIT JOB -->
+<section id="submit" class="page">
+ <h2>কাজ জমা দিন</h2>
+ <div class="card">
+  <label>কাজের নাম</label>
+  <input id="jobTitle" placeholder="কাজের নাম লিখুন">
+
+  <label>কাজের বিবরণ</label>
+  <textarea id="jobDescription" placeholder="কাজের বিস্তারিত লিখুন"></textarea>
+
+  <label>কাজের বাজেট (৳)</label>
+  <input id="jobBudget" type="number" min="1" placeholder="যেমন: 500">
+
+  <label>মোবাইল নম্বর</label>
+  <input id="jobMobile" type="tel" placeholder="01XXXXXXXXX">
+
+  <button class="primary" onclick="submitJob()">কনফার্ম</button>
+  <p id="jobMessage"></p>
+ </div>
+ <p class="info">কাজ জমা দেওয়ার পর বাজেট পেমেন্ট ও যাচাই সম্পন্ন না হওয়া পর্যন্ত কাজটি কর্মীদের কাছে প্রকাশ করা হবে না।</p>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
  <h2>আমার প্রোফাইল</h2>
- <div class="card">
-  <h3>Guest User</h3>
-  <p>সদস্য নিবন্ধন ও লগইন ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।</p>
+ <div class="card center">
+  <img id="profilePhoto" class="avatar" src="https://placehold.co/100x100?text=Photo">
+  <h3 id="profileName">নাম</h3>
+  <p class="info" id="profileEmail"></p>
  </div>
+
+ <div class="card">
+  <p><b>UID</b></p>
+  <p id="profileUID" style="word-break:break-all"></p>
+  <button class="smallbtn" onclick="copyUID()">UID কপি</button>
+  <hr>
+  <p><b>মোবাইল:</b> <span id="profileMobile"></span></p>
+ </div>
+
+ <button class="logout" onclick="logout()">Logout</button>
 </section>
 
 </main>
 
-<nav>
- <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>হোম</button>
- <button data-page="tasks" onclick="showPage('tasks')"><span>🧩</span>কাজ</button>
- <button data-page="wallet" onclick="showPage('wallet')"><span>💰</span>ওয়ালেট</button>
- <button data-page="profile" onclick="showPage('profile')"><span>👤</span>প্রোফাইল</button>
+<nav id="bottomNav" class="hidden">
+ <button class="active" data-page="home" onclick="showPage('home')">
+  <span>⌂</span>হোম
+ </button>
+ <button data-page="submit" onclick="showPage('submit')">
+  <span>＋</span>কাজ জমা দিন
+ </button>
+ <button data-page="profile" onclick="showPage('profile')">
+  <span>👤</span>প্রোফাইল
+ </button>
 </nav>
 
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+
 <script>
+const firebaseConfig = {
+ apiKey: "AIzaSyDWF-EDmeQNdpeZP9Es5qQBpamorynR3U",
+ authDomain: "bd-earn-b1079.firebaseapp.com",
+ projectId: "bd-earn-b1079",
+ storageBucket: "bd-earn-b1079.firebasestorage.app",
+ messagingSenderId: "407675554990",
+ appId: "1:407675554990:web:b847a70d33341bb5d1f13f",
+ measurementId: "G-DS1VX2JYHF"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const storage = firebase.storage();
+
+let currentUser = null;
+let currentProfile = null;
+
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>{
   p.classList.toggle('active',p.id===id);
@@ -120,6 +218,215 @@ function showPage(id){
  document.querySelectorAll('nav button').forEach(b=>{
   b.classList.toggle('active',b.dataset.page===id);
  });
+}
+
+function googleLogin(){
+ const provider = new firebase.auth.GoogleAuthProvider();
+ auth.signInWithRedirect(provider);
+}
+
+auth.getRedirectResult().catch(error=>{
+ document.getElementById('loginMessage').innerText=error.message;
+});
+
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+
+ if(!user){
+  document.getElementById('bottomNav').classList.add('hidden');
+  showPage('login');
+  return;
+ }
+
+ try{
+  const ref=db.collection('employers').doc(user.uid);
+  const snap=await ref.get();
+
+  if(!snap.exists){
+   document.getElementById('name').value=user.displayName||'';
+   document.getElementById('setupMessage').innerText='';
+   showPage('setup');
+   return;
+  }
+
+  currentProfile=snap.data();
+  openDashboard();
+
+ }catch(error){
+  alert('প্রোফাইল লোড হয়নি: '+error.message);
+ }
+});
+
+document.getElementById('photo').addEventListener('change',function(){
+ const file=this.files[0];
+ if(file) document.getElementById('preview').src=URL.createObjectURL(file);
+});
+
+async function saveProfile(){
+ if(!currentUser) return;
+
+ const name=document.getElementById('name').value.trim();
+ const mobile=document.getElementById('mobile').value.trim();
+ const file=document.getElementById('photo').files[0];
+ const msg=document.getElementById('setupMessage');
+
+ if(!name||!mobile||!file){
+  msg.innerText='নাম, মোবাইল ও ছবি দিন।';
+  return;
+ }
+
+ if(!/^01[3-9]\d{8}$/.test(mobile)){
+  msg.innerText='সঠিক বাংলাদেশি মোবাইল নম্বর দিন।';
+  return;
+ }
+
+ try{
+  msg.innerText='প্রোফাইল সংরক্ষণ হচ্ছে...';
+
+  const imageRef=storage.ref('employerPhotos/'+currentUser.uid+'/profile');
+  await imageRef.put(file);
+  const photoURL=await imageRef.getDownloadURL();
+
+  const data={
+   name:name,
+   mobile:mobile,
+   photoURL:photoURL,
+   email:currentUser.email,
+   uid:currentUser.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  await db.collection('employers').doc(currentUser.uid).set(data);
+  currentProfile=data;
+  openDashboard();
+
+ }catch(error){
+  msg.innerText='সংরক্ষণ হয়নি: '+error.message;
+ }
+}
+
+function openDashboard(){
+ document.getElementById('bottomNav').classList.remove('hidden');
+
+ document.getElementById('profileName').innerText=currentProfile.name||'';
+ document.getElementById('profileEmail').innerText=currentUser.email||'';
+ document.getElementById('profileUID').innerText=currentUser.uid;
+ document.getElementById('profileMobile').innerText=currentProfile.mobile||'';
+ document.getElementById('profilePhoto').src=currentProfile.photoURL||'';
+
+ document.getElementById('jobMobile').value=currentProfile.mobile||'';
+
+ showPage('home');
+ loadJobs();
+}
+
+async function submitJob(){
+ if(!currentUser) return;
+
+ const title=document.getElementById('jobTitle').value.trim();
+ const description=document.getElementById('jobDescription').value.trim();
+ const budget=Number(document.getElementById('jobBudget').value);
+ const mobile=document.getElementById('jobMobile').value.trim();
+ const msg=document.getElementById('jobMessage');
+
+ if(!title||!description||!budget||budget<=0||!mobile){
+  msg.innerText='সব তথ্য সঠিকভাবে পূরণ করুন।';
+  return;
+ }
+
+ if(!/^01[3-9]\d{8}$/.test(mobile)){
+  msg.innerText='সঠিক মোবাইল নম্বর দিন।';
+  return;
+ }
+
+ try{
+  msg.innerText='কাজ জমা হচ্ছে...';
+
+  await db.collection('jobs').add({
+   employerId:currentUser.uid,
+   employerName:currentProfile.name,
+   title:title,
+   description:description,
+   budget:budget,
+   mobile:mobile,
+   status:'pending_payment',
+   published:false,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  msg.innerText='কাজ জমা হয়েছে। বাজেট পেমেন্ট যাচাই না হওয়া পর্যন্ত এটি প্রকাশ হবে না।';
+
+  document.getElementById('jobTitle').value='';
+  document.getElementById('jobDescription').value='';
+  document.getElementById('jobBudget').value='';
+
+  loadJobs();
+
+ }catch(error){
+  msg.innerText='কাজ জমা হয়নি: '+error.message;
+ }
+}
+
+async function loadJobs(){
+ if(!currentUser) return;
+
+ const list=document.getElementById('jobList');
+ list.innerHTML='<p class="info">লোড হচ্ছে...</p>';
+
+ try{
+  const snap=await db.collection('jobs')
+   .where('employerId','==',currentUser.uid)
+   .get();
+
+  let total=0,pending=0;
+  list.innerHTML='';
+
+  snap.forEach(doc=>{
+   total++;
+   const job=doc.data();
+   if(job.status==='pending_payment') pending++;
+
+   const item=document.createElement('div');
+   item.className='job';
+
+   const title=document.createElement('b');
+   title.textContent=job.title;
+
+   const budget=document.createElement('p');
+   budget.textContent='বাজেট: ৳'+job.budget;
+
+   const status=document.createElement('small');
+   status.textContent='অবস্থা: '+(
+    job.status==='pending_payment'?'পেমেন্ট অপেক্ষমাণ':job.status
+   );
+
+   item.append(title,budget,status);
+   list.appendChild(item);
+  });
+
+  if(total===0) list.innerHTML='<p class="info">এখনো কোনো কাজ জমা দেননি।</p>';
+
+  document.getElementById('totalJobs').innerText=total;
+  document.getElementById('pendingJobs').innerText=pending;
+
+ }catch(error){
+  list.innerText='কাজ লোড হয়নি: '+error.message;
+ }
+}
+
+function copyUID(){
+ if(currentUser){
+  navigator.clipboard.writeText(currentUser.uid)
+   .then(()=>alert('UID কপি হয়েছে'))
+   .catch(()=>alert('UID কপি করা যায়নি'));
+ }
+}
+
+async function logout(){
+ await auth.signOut();
+ currentProfile=null;
+ showPage('login');
+ document.getElementById('bottomNav').classList.add('hidden');
 }
 </script>
 </body>
