@@ -3,431 +3,308 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b35">
 <title>BD EARN - Employer</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#f2f5fb;color:#17233d;
- font-family:Arial,sans-serif
-}
+body{margin:0;background:#f2f5fb;color:#17233d;font-family:Arial,sans-serif}
 .app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:85px}
-header{
- background:linear-gradient(135deg,#101b35,#2457e6);
- color:white;padding:23px 18px;border-radius:0 0 25px 25px
-}
-.brand{font-size:25px;font-weight:bold}
-.brand span{color:#65e6ae}
+header{background:linear-gradient(135deg,#101b35,#2457e6);color:white;padding:23px 18px;border-radius:0 0 25px 25px}
+.brand{font-size:25px;font-weight:bold}.brand span{color:#65e6ae}
 header p{font-size:13px;color:#dce5ff}
-main{padding:18px}
-.page{display:none}
-.page.active{display:block}
+main{padding:18px}.page{display:none}.page.active{display:block}
 h2{font-size:20px}
-.card{
- background:white;padding:18px;border-radius:17px;
- margin:13px 0;box-shadow:0 4px 15px #00000008
-}
-input,textarea{
- width:100%;padding:14px;margin:8px 0 14px;
- border:1px solid #dce2ed;border-radius:11px;
- font-size:15px;background:#fff
-}
+.card{background:white;padding:18px;border-radius:17px;margin:13px 0;box-shadow:0 4px 15px #00000008}
+input,textarea{width:100%;padding:14px;margin:8px 0 14px;border:1px solid #dce2ed;border-radius:11px;font-size:15px}
 textarea{min-height:110px;resize:vertical}
 label{font-size:13px;font-weight:bold}
-button{
- border:0;border-radius:11px;padding:14px;
- font-size:15px;font-weight:bold;cursor:pointer
-}
+button{border:0;border-radius:11px;padding:14px;font-size:15px;font-weight:bold;cursor:pointer}
 .primary{background:#2457e6;color:white;width:100%}
-.google{background:#fff;color:#222;width:100%;border:1px solid #ddd}
 .logout{background:#fff0f0;color:#d33;width:100%}
 .smallbtn{padding:7px 12px;background:#eaf0ff;color:#2457e6}
 .info{font-size:13px;color:#71809b;line-height:1.6}
-.stat{
- background:#f0f4ff;padding:15px;border-radius:12px;
- flex:1
-}
-.stats{display:flex;gap:10px}
-.stat b{font-size:22px;display:block;margin-bottom:5px}
-.job{
- background:#f7f9fd;padding:14px;border-radius:12px;margin-top:10px
-}
-nav{
- position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:100%;max-width:520px;background:white;
- display:flex;justify-content:space-around;
- padding:11px 0;box-shadow:0 -3px 15px #0001
-}
+.stat{background:#f0f4ff;padding:15px;border-radius:12px;flex:1}
+.stats{display:flex;gap:10px}.stat b{font-size:22px;display:block;margin-bottom:5px}
+.job{background:#f7f9fd;padding:14px;border-radius:12px;margin-top:10px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:white;display:flex;justify-content:space-around;padding:11px 0;box-shadow:0 -3px 15px #0001}
 nav button{background:none;color:#71809b;font-size:12px}
 nav button.active{color:#2457e6}
 nav span{display:block;font-size:21px;margin-bottom:4px}
-#message{font-size:13px;color:#2457e6;line-height:1.5}
-.avatar{
- width:90px;height:90px;border-radius:50%;
- object-fit:cover;background:#e8edf7;display:block;margin:10px auto
-}
-.center{text-align:center}
-.hidden{display:none!important}
+.avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;background:#e8edf7;display:block;margin:10px auto}
+.center{text-align:center}.hidden{display:none!important}
 </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
-
 <body>
 <div class="app">
-
 <header>
- <div class="brand">BD <span>EARN</span></div>
- <p>কাজদাতা অ্যাকাউন্ট</p>
+<div class="brand">BD <span>EARN</span></div>
+<p>কাজদাতা অ্যাকাউন্ট</p>
 </header>
-
 <main>
 
-<!-- LOGIN -->
 <section id="login" class="page active">
- <div class="card center">
-  <h2>কাজদাতা হিসেবে প্রবেশ করুন</h2>
-  <p class="info">আপনার Google অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
-  <button class="google" onclick="googleLogin()">🔵 Continue with Google</button>
-  <p id="loginMessage"></p>
- </div>
+<div class="card center">
+<h2>কাজদাতা হিসেবে প্রবেশ করুন</h2>
+<p class="info">আপনার Google অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+<div id="googleButton"></div>
+<p id="loginMessage" class="info"></p>
+</div>
 </section>
 
-<!-- PROFILE SETUP -->
 <section id="setup" class="page">
- <div class="card center">
-  <h2>প্রোফাইল সম্পূর্ণ করুন</h2>
-  <p class="info">প্রথমবার লগইন করার জন্য তথ্য দিন।</p>
-  <img id="preview" class="avatar" src="https://placehold.co/100x100?text=Photo">
-  <label>প্রোফাইল ছবি</label>
-  <input id="photo" type="file" accept="image/*">
-  <label>আপনার নাম</label>
-  <input id="name" placeholder="আপনার সম্পূর্ণ নাম">
-  <label>মোবাইল নম্বর</label>
-  <input id="mobile" type="tel" placeholder="01XXXXXXXXX">
-  <button class="primary" onclick="saveProfile()">সম্পন্ন করুন</button>
-  <p id="setupMessage"></p>
- </div>
+<div class="card center">
+<h2>প্রোফাইল সম্পূর্ণ করুন</h2>
+<p class="info">প্রথমবার লগইনের জন্য তথ্য দিন।</p>
+<img id="preview" class="avatar" src="https://placehold.co/100x100?text=Photo">
+<label>আপনার নাম</label>
+<input id="name" placeholder="আপনার সম্পূর্ণ নাম">
+<label>মোবাইল নম্বর</label>
+<input id="mobile" type="tel" placeholder="01XXXXXXXXX">
+<button class="primary" onclick="saveProfile()">সম্পন্ন করুন</button>
+<p id="setupMessage" class="info"></p>
+</div>
 </section>
 
-<!-- HOME -->
 <section id="home" class="page">
- <h2>Employer Dashboard</h2>
- <div class="stats">
-  <div class="stat"><b id="totalJobs">0</b><small>মোট কাজ</small></div>
-  <div class="stat"><b id="pendingJobs">0</b><small>অপেক্ষমাণ</small></div>
- </div>
-
- <div class="card">
-  <h3>স্বাগতম!</h3>
-  <p class="info">এখান থেকে আপনার কাজ জমা দিন এবং কাজের অবস্থা দেখুন।</p>
-  <button class="primary" onclick="showPage('submit')">+ নতুন কাজ জমা দিন</button>
- </div>
-
- <h3>আপনার জমা দেওয়া কাজ</h3>
- <div id="jobList"><p class="info">কাজ লোড হচ্ছে...</p></div>
+<h2>Employer Dashboard</h2>
+<div class="stats">
+<div class="stat"><b id="totalJobs">0</b><small>মোট কাজ</small></div>
+<div class="stat"><b id="pendingJobs">0</b><small>অপেক্ষমাণ</small></div>
+</div>
+<div class="card">
+<h3>স্বাগতম!</h3>
+<p class="info">আপনার কাজ জমা দিন এবং কাজের অবস্থা দেখুন।</p>
+<button class="primary" onclick="showPage('submit')">+ নতুন কাজ জমা দিন</button>
+</div>
+<h3>আপনার জমা দেওয়া কাজ</h3>
+<div id="jobList"></div>
 </section>
 
-<!-- SUBMIT JOB -->
 <section id="submit" class="page">
- <h2>কাজ জমা দিন</h2>
- <div class="card">
-  <label>কাজের নাম</label>
-  <input id="jobTitle" placeholder="কাজের নাম লিখুন">
-
-  <label>কাজের বিবরণ</label>
-  <textarea id="jobDescription" placeholder="কাজের বিস্তারিত লিখুন"></textarea>
-
-  <label>কাজের বাজেট (৳)</label>
-  <input id="jobBudget" type="number" min="1" placeholder="যেমন: 500">
-
-  <label>মোবাইল নম্বর</label>
-  <input id="jobMobile" type="tel" placeholder="01XXXXXXXXX">
-
-  <button class="primary" onclick="submitJob()">কনফার্ম</button>
-  <p id="jobMessage"></p>
- </div>
- <p class="info">কাজ জমা দেওয়ার পর বাজেট পেমেন্ট ও যাচাই সম্পন্ন না হওয়া পর্যন্ত কাজটি কর্মীদের কাছে প্রকাশ করা হবে না।</p>
+<h2>কাজ জমা দিন</h2>
+<div class="card">
+<label>কাজের নাম</label>
+<input id="jobTitle" placeholder="কাজের নাম লিখুন">
+<label>কাজের বিবরণ</label>
+<textarea id="jobDescription" placeholder="কাজের বিস্তারিত লিখুন"></textarea>
+<label>কাজের বাজেট (৳)</label>
+<input id="jobBudget" type="number" min="1" placeholder="যেমন: 500">
+<label>মোবাইল নম্বর</label>
+<input id="jobMobile" type="tel" placeholder="01XXXXXXXXX">
+<button class="primary" onclick="submitJob()">কনফার্ম</button>
+<p id="jobMessage" class="info"></p>
+</div>
+<p class="info">পেমেন্ট যাচাই না হওয়া পর্যন্ত কাজ কর্মীদের কাছে প্রকাশ হবে না।</p>
 </section>
 
-<!-- PROFILE -->
 <section id="profile" class="page">
- <h2>আমার প্রোফাইল</h2>
- <div class="card center">
-  <img id="profilePhoto" class="avatar" src="https://placehold.co/100x100?text=Photo">
-  <h3 id="profileName">নাম</h3>
-  <p class="info" id="profileEmail"></p>
- </div>
-
- <div class="card">
-  <p><b>UID</b></p>
-  <p id="profileUID" style="word-break:break-all"></p>
-  <button class="smallbtn" onclick="copyUID()">UID কপি</button>
-  <hr>
-  <p><b>মোবাইল:</b> <span id="profileMobile"></span></p>
- </div>
-
- <button class="logout" onclick="logout()">Logout</button>
+<h2>আমার প্রোফাইল</h2>
+<div class="card center">
+<img id="profilePhoto" class="avatar" src="https://placehold.co/100x100?text=Photo">
+<h3 id="profileName"></h3>
+<p id="profileEmail" class="info"></p>
+</div>
+<div class="card">
+<p><b>UID</b></p>
+<p id="profileUID" style="word-break:break-all"></p>
+<button class="smallbtn" onclick="copyUID()">UID কপি</button>
+<hr>
+<p><b>মোবাইল:</b> <span id="profileMobile"></span></p>
+</div>
+<button class="logout" onclick="logout()">Logout</button>
 </section>
 
 </main>
-
 <nav id="bottomNav" class="hidden">
- <button class="active" data-page="home" onclick="showPage('home')">
-  <span>⌂</span>হোম
- </button>
- <button data-page="submit" onclick="showPage('submit')">
-  <span>＋</span>কাজ জমা দিন
- </button>
- <button data-page="profile" onclick="showPage('profile')">
-  <span>👤</span>প্রোফাইল
- </button>
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>হোম</button>
+<button data-page="submit" onclick="showPage('submit')"><span>＋</span>কাজ জমা দিন</button>
+<button data-page="profile" onclick="showPage('profile')"><span>👤</span>প্রোফাইল</button>
 </nav>
-
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
-
 <script>
-const firebaseConfig = {
- apiKey: "AIzaSyDWF-EDmeQNdpeZP9Es5qQBpamorynR3U",
- authDomain: "bd-earn-b1079.firebaseapp.com",
- projectId: "bd-earn-b1079",
- storageBucket: "bd-earn-b1079.firebasestorage.app",
- messagingSenderId: "407675554990",
- appId: "1:407675554990:web:b847a70d33341bb5d1f13f",
- measurementId: "G-DS1VX2JYHF"
-};
+const API="https://bd-earn-api.shohagkhan017500411.workers.dev";
+const GOOGLE_CLIENT_ID="106650467176-n8e0lejrg161fd8mvhmgon1d5iu1ce85.apps.googleusercontent.com";
 
-firebase.initializeApp(firebaseConfig);
-
-const auth = firebase.auth();
-const db = firebase.firestore();
-const storage = firebase.storage();
-
-let currentUser = null;
-let currentProfile = null;
+let token=sessionStorage.getItem("bdEarnGoogleToken")||"";
+let googleUser=null;
+let currentProfile=null;
 
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.toggle('active',p.id===id);
- });
- document.querySelectorAll('nav button').forEach(b=>{
-  b.classList.toggle('active',b.dataset.page===id);
- });
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
 }
 
-function googleLogin(){
- const provider = new firebase.auth.GoogleAuthProvider();
- auth.signInWithRedirect(provider);
+function decodeToken(t){
+ try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));}
+ catch(e){return {};}
 }
 
-auth.getRedirectResult().catch(error=>{
- document.getElementById('loginMessage').innerText=error.message;
-});
+async function api(path,method="GET",body=null){
+ const headers={"Authorization":"Bearer "+token};
+ if(body)headers["Content-Type"]="application/json";
+ const res=await fetch(API+path,{
+  method,headers,
+  body:body?JSON.stringify(body):undefined
+ });
+ const data=await res.json().catch(()=>({error:"Server response বুঝতে সমস্যা হয়েছে"}));
+ if(!res.ok)throw new Error(data.error||"Request failed");
+ return data;
+}
 
-auth.onAuthStateChanged(async user=>{
- currentUser=user;
+function googleLoginResponse(response){
+ token=response.credential;
+ sessionStorage.setItem("bdEarnGoogleToken",token);
+ googleUser=decodeToken(token);
+ startApp();
+}
 
- if(!user){
-  document.getElementById('bottomNav').classList.add('hidden');
-  showPage('login');
+function initGoogle(){
+ if(!window.google||!google.accounts){
+  setTimeout(initGoogle,400);
   return;
  }
+ google.accounts.id.initialize({
+  client_id:GOOGLE_CLIENT_ID,
+  callback:googleLoginResponse
+ });
+ google.accounts.id.renderButton(
+  document.getElementById("googleButton"),
+  {theme:"outline",size:"large",shape:"rectangular",text:"continue_with",width:260}
+ );
+}
 
+async function startApp(){
+ document.getElementById("loginMessage").innerText="Google Login যাচাই হচ্ছে...";
+ googleUser=decodeToken(token);
  try{
-  const ref=db.collection('employers').doc(user.uid);
-  const snap=await ref.get();
-
-  if(!snap.exists){
-   document.getElementById('name').value=user.displayName||'';
-   document.getElementById('setupMessage').innerText='';
-   showPage('setup');
-   return;
+  const data=await api("/api/me");
+  currentProfile=data.profile;
+  if(!currentProfile){
+   document.getElementById("name").value=googleUser.name||"";
+   document.getElementById("preview").src=googleUser.picture||"https://placehold.co/100x100?text=Photo";
+   showPage("setup");
+  }else{
+   openDashboard();
   }
-
-  currentProfile=snap.data();
-  openDashboard();
-
- }catch(error){
-  alert('প্রোফাইল লোড হয়নি: '+error.message);
+ }catch(e){
+  token="";
+  sessionStorage.removeItem("bdEarnGoogleToken");
+  document.getElementById("loginMessage").innerText="লগইন হয়নি: "+e.message;
+  showPage("login");
  }
-});
-
-document.getElementById('photo').addEventListener('change',function(){
- const file=this.files[0];
- if(file) document.getElementById('preview').src=URL.createObjectURL(file);
-});
+}
 
 async function saveProfile(){
- if(!currentUser) return;
+ const name=document.getElementById("name").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
+ const msg=document.getElementById("setupMessage");
 
- const name=document.getElementById('name').value.trim();
- const mobile=document.getElementById('mobile').value.trim();
- const file=document.getElementById('photo').files[0];
- const msg=document.getElementById('setupMessage');
-
- if(!name||!mobile||!file){
-  msg.innerText='নাম, মোবাইল ও ছবি দিন।';
+ if(name.length<2||!/^01[3-9]\d{8}$/.test(mobile)){
+  msg.innerText="সঠিক নাম ও বাংলাদেশি মোবাইল নম্বর দিন।";
   return;
  }
-
- if(!/^01[3-9]\d{8}$/.test(mobile)){
-  msg.innerText='সঠিক বাংলাদেশি মোবাইল নম্বর দিন।';
-  return;
- }
-
  try{
-  msg.innerText='প্রোফাইল সংরক্ষণ হচ্ছে...';
-
-  const imageRef=storage.ref('employerPhotos/'+currentUser.uid+'/profile');
-  await imageRef.put(file);
-  const photoURL=await imageRef.getDownloadURL();
-
-  const data={
-   name:name,
-   mobile:mobile,
-   photoURL:photoURL,
-   email:currentUser.email,
-   uid:currentUser.uid,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  };
-
-  await db.collection('employers').doc(currentUser.uid).set(data);
-  currentProfile=data;
+  msg.innerText="প্রোফাইল সংরক্ষণ হচ্ছে...";
+  const d=await api("/api/me","POST",{
+   name,mobile,photo_url:googleUser.picture||""
+  });
+  currentProfile=d.profile;
   openDashboard();
-
- }catch(error){
-  msg.innerText='সংরক্ষণ হয়নি: '+error.message;
+ }catch(e){
+  msg.innerText="সংরক্ষণ হয়নি: "+e.message;
  }
 }
 
 function openDashboard(){
- document.getElementById('bottomNav').classList.remove('hidden');
-
- document.getElementById('profileName').innerText=currentProfile.name||'';
- document.getElementById('profileEmail').innerText=currentUser.email||'';
- document.getElementById('profileUID').innerText=currentUser.uid;
- document.getElementById('profileMobile').innerText=currentProfile.mobile||'';
- document.getElementById('profilePhoto').src=currentProfile.photoURL||'';
-
- document.getElementById('jobMobile').value=currentProfile.mobile||'';
-
- showPage('home');
+ document.getElementById("bottomNav").classList.remove("hidden");
+ document.getElementById("profileName").innerText=currentProfile.name||"";
+ document.getElementById("profileEmail").innerText=currentProfile.email||googleUser.email||"";
+ document.getElementById("profileUID").innerText=currentProfile.google_sub||googleUser.sub||"";
+ document.getElementById("profileMobile").innerText=currentProfile.mobile||"";
+ document.getElementById("profilePhoto").src=currentProfile.photo_url||googleUser.picture||"https://placehold.co/100x100?text=Photo";
+ document.getElementById("jobMobile").value=currentProfile.mobile||"";
+ showPage("home");
  loadJobs();
 }
 
 async function submitJob(){
- if(!currentUser) return;
+ const title=document.getElementById("jobTitle").value.trim();
+ const description=document.getElementById("jobDescription").value.trim();
+ const budget=Number(document.getElementById("jobBudget").value);
+ const mobile=document.getElementById("jobMobile").value.trim();
+ const msg=document.getElementById("jobMessage");
 
- const title=document.getElementById('jobTitle').value.trim();
- const description=document.getElementById('jobDescription').value.trim();
- const budget=Number(document.getElementById('jobBudget').value);
- const mobile=document.getElementById('jobMobile').value.trim();
- const msg=document.getElementById('jobMessage');
-
- if(!title||!description||!budget||budget<=0||!mobile){
-  msg.innerText='সব তথ্য সঠিকভাবে পূরণ করুন।';
+ if(title.length<3||description.length<10||!Number.isSafeInteger(budget)||budget<1||!/^01[3-9]\d{8}$/.test(mobile)){
+  msg.innerText="সব তথ্য সঠিকভাবে পূরণ করুন।";
   return;
  }
-
- if(!/^01[3-9]\d{8}$/.test(mobile)){
-  msg.innerText='সঠিক মোবাইল নম্বর দিন।';
-  return;
- }
-
  try{
-  msg.innerText='কাজ জমা হচ্ছে...';
-
-  await db.collection('jobs').add({
-   employerId:currentUser.uid,
-   employerName:currentProfile.name,
-   title:title,
-   description:description,
-   budget:budget,
-   mobile:mobile,
-   status:'pending_payment',
-   published:false,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-
-  msg.innerText='কাজ জমা হয়েছে। বাজেট পেমেন্ট যাচাই না হওয়া পর্যন্ত এটি প্রকাশ হবে না।';
-
-  document.getElementById('jobTitle').value='';
-  document.getElementById('jobDescription').value='';
-  document.getElementById('jobBudget').value='';
-
-  loadJobs();
-
- }catch(error){
-  msg.innerText='কাজ জমা হয়নি: '+error.message;
+  msg.innerText="কাজ জমা হচ্ছে...";
+  const d=await api("/api/jobs","POST",{title,description,budget,mobile});
+  msg.innerText=d.message||"কাজ জমা হয়েছে।";
+  document.getElementById("jobTitle").value="";
+  document.getElementById("jobDescription").value="";
+  document.getElementById("jobBudget").value="";
+  await loadJobs();
+ }catch(e){
+  msg.innerText="কাজ জমা হয়নি: "+e.message;
  }
 }
 
 async function loadJobs(){
- if(!currentUser) return;
-
- const list=document.getElementById('jobList');
+ const list=document.getElementById("jobList");
  list.innerHTML='<p class="info">লোড হচ্ছে...</p>';
-
  try{
-  const snap=await db.collection('jobs')
-   .where('employerId','==',currentUser.uid)
-   .get();
-
-  let total=0,pending=0;
-  list.innerHTML='';
-
-  snap.forEach(doc=>{
-   total++;
-   const job=doc.data();
-   if(job.status==='pending_payment') pending++;
-
-   const item=document.createElement('div');
-   item.className='job';
-
-   const title=document.createElement('b');
+  const d=await api("/api/jobs");
+  const jobs=d.jobs||[];
+  list.innerHTML="";
+  let pending=0;
+  jobs.forEach(job=>{
+   if(job.status==="pending_payment")pending++;
+   const item=document.createElement("div");
+   item.className="job";
+   const title=document.createElement("b");
    title.textContent=job.title;
-
-   const budget=document.createElement('p');
-   budget.textContent='বাজেট: ৳'+job.budget;
-
-   const status=document.createElement('small');
-   status.textContent='অবস্থা: '+(
-    job.status==='pending_payment'?'পেমেন্ট অপেক্ষমাণ':job.status
-   );
-
+   const budget=document.createElement("p");
+   budget.textContent="বাজেট: ৳"+job.budget;
+   const status=document.createElement("small");
+   status.textContent="অবস্থা: "+(job.status==="pending_payment"?"পেমেন্ট অপেক্ষমাণ":job.status);
    item.append(title,budget,status);
    list.appendChild(item);
   });
-
-  if(total===0) list.innerHTML='<p class="info">এখনো কোনো কাজ জমা দেননি।</p>';
-
-  document.getElementById('totalJobs').innerText=total;
-  document.getElementById('pendingJobs').innerText=pending;
-
- }catch(error){
-  list.innerText='কাজ লোড হয়নি: '+error.message;
+  if(!jobs.length)list.innerHTML='<p class="info">এখনো কোনো কাজ জমা দেননি।</p>';
+  document.getElementById("totalJobs").innerText=jobs.length;
+  document.getElementById("pendingJobs").innerText=pending;
+ }catch(e){
+  list.innerText="কাজ লোড হয়নি: "+e.message;
  }
 }
 
 function copyUID(){
- if(currentUser){
-  navigator.clipboard.writeText(currentUser.uid)
-   .then(()=>alert('UID কপি হয়েছে'))
-   .catch(()=>alert('UID কপি করা যায়নি'));
- }
+ const uid=document.getElementById("profileUID").innerText;
+ navigator.clipboard.writeText(uid)
+ .then(()=>alert("UID কপি হয়েছে"))
+ .catch(()=>alert("UID কপি করা যায়নি"));
 }
 
-async function logout(){
- await auth.signOut();
+function logout(){
+ token="";
+ googleUser=null;
  currentProfile=null;
- showPage('login');
- document.getElementById('bottomNav').classList.add('hidden');
+ sessionStorage.removeItem("bdEarnGoogleToken");
+ if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();
+ document.getElementById("bottomNav").classList.add("hidden");
+ showPage("login");
+ document.getElementById("loginMessage").innerText="";
 }
+
+window.addEventListener("load",()=>{
+ initGoogle();
+ if(token)startApp();
+});
 </script>
 </body>
 </html>
