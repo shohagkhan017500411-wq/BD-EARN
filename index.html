@@ -89,12 +89,9 @@ button:disabled{opacity:.55;cursor:wait}
 
   <p class="muted">এই ওয়েবসাইটটি কাজদাতা (Employer)-দের জন্য।</p>
 
-  <!-- WORKER LOGIN BUTTON -->
   <div class="card">
     <p>আপনি কি কর্মজীবী?</p>
-    <button class="secondary full" onclick="openWorkerLogin()">
-      কর্মজীবীদের আইডি দিয়ে লগইন করুন
-    </button>
+    <button class="secondary full" onclick="openWorkerLogin()">কর্মজীবীদের আইডি দিয়ে লগইন করুন</button>
   </div>
 </section>
 
@@ -120,14 +117,29 @@ button:disabled{opacity:.55;cursor:wait}
       <input id="workerPassword" type="password" placeholder="আপনার পাসওয়ার্ড">
     </div>
 
-    <button class="full" onclick="workerLogin()">লগইন করুন</button>
+    <button id="workerLoginBtn" class="full" onclick="workerLogin()">লগইন করুন</button>
     <p id="workerMessage" aria-live="polite"></p>
+  </div>
+</section>
 
-    <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:18px">
-      <button class="secondary full" onclick="openAccountCreate()">
-        অ্যাকাউন্ট তৈরি করুন
-      </button>
+<!-- WORKER DASHBOARD -->
+<section id="workerView" class="hidden">
+  <div class="card">
+    <h2>Worker Dashboard</h2>
+    <p id="workerWelcome">স্বাগতম</p>
+    <div class="field">
+      <label>আপনার নাম</label>
+      <div id="workerName">—</div>
     </div>
+    <div class="field">
+      <label>মোবাইল নম্বর</label>
+      <div id="workerMobileShow">—</div>
+    </div>
+    <div class="field">
+      <label>পদবি</label>
+      <div id="workerRole">Worker</div>
+    </div>
+    <button class="danger full" onclick="workerLogout()">লগআউট</button>
   </div>
 </section>
 
@@ -213,6 +225,16 @@ let token = localStorage.getItem("bdEarnToken") || "";
 
 function el(id){return document.getElementById(id);}
 
+function setMessage(id,text,type="error"){
+  const node=el(id);
+  node.textContent=text;
+  node.className=type;
+}
+
+function validMobile(value){
+  return /^01[3-9][0-9]{8}$/.test(value);
+}
+
 function openWorkerLogin(){
   el("authView").classList.add("hidden");
   el("workerLoginView").classList.remove("hidden");
@@ -223,33 +245,73 @@ function closeWorkerLogin(){
   el("authView").classList.remove("hidden");
 }
 
-function openAccountCreate(){
-  window.location.href = ACCOUNT_URL;
-}
-
-function workerLogin(){
+async function workerLogin(){
   const mobile=el("workerMobile").value.trim();
   const password=el("workerPassword").value;
+  const btn=el("workerLoginBtn");
 
-  if(!/^01[3-9][0-9]{8}$/.test(mobile)){
-    el("workerMessage").textContent="সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।";
-    el("workerMessage").className="error";
+  if(!validMobile(mobile)){
+    setMessage("workerMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
     return;
   }
+
   if(!password){
-    el("workerMessage").textContent="পাসওয়ার্ড লিখুন।";
-    el("workerMessage").className="error";
+    setMessage("workerMessage","পাসওয়ার্ড লিখুন।");
     return;
   }
 
-  el("workerMessage").textContent="কর্মজীবী লগইন সার্ভার এখনো সংযুক্ত করা হয়নি।";
-  el("workerMessage").className="error";
+  btn.disabled=true;
+  setMessage("workerMessage","সার্ভারে লগইন যাচাই হচ্ছে...","muted");
+
+  try{
+    const response=await fetch(API+"/api/staff/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({mobile,password})
+    });
+
+    let data={};
+    try{data=await response.json();}catch(e){}
+
+    if(!response.ok){
+      throw new Error(data.error||data.message||"লগইন ব্যর্থ হয়েছে।");
+    }
+
+    if(!data.token||!data.staff){
+      throw new Error("সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি।");
+    }
+
+    if(data.staff.role!=="worker"){
+      throw new Error("এটি Worker অ্যাকাউন্ট নয়।");
+    }
+
+    localStorage.setItem("bdEarnStaffToken",data.token);
+
+    el("workerLoginView").classList.add("hidden");
+    el("workerView").classList.remove("hidden");
+    el("workerWelcome").textContent="স্বাগতম, "+(data.staff.name||"Worker");
+    el("workerName").textContent=data.staff.name||"—";
+    el("workerMobileShow").textContent=data.staff.mobile||mobile;
+    el("workerRole").textContent=data.staff.role||"Worker";
+
+  }catch(err){
+    setMessage("workerMessage",err.message||"সার্ভারে সংযোগ করা যায়নি।");
+  }finally{
+    btn.disabled=false;
+  }
 }
 
-function setMessage(id,text,type="error"){
-  const node=el(id);
-  node.textContent=text;
-  node.className=type;
+function workerLogout(){
+  localStorage.removeItem("bdEarnStaffToken");
+  el("workerView").classList.add("hidden");
+  el("authView").classList.remove("hidden");
+  el("workerMobile").value="";
+  el("workerPassword").value="";
+  setMessage("workerMessage","আপনি লগআউট করেছেন।","success");
+}
+
+function openAccountCreate(){
+  window.location.href=ACCOUNT_URL;
 }
 
 function toggleAuth(){
@@ -260,10 +322,6 @@ function toggleAuth(){
   el("authBtn").textContent=isSignup?"সাইন আপ":"লগইন";
   el("toggleAuthBtn").textContent=isSignup?"আগে অ্যাকাউন্ট আছে? লগইন":"নতুন অ্যাকাউন্ট খুলুন";
   setMessage("authMessage","");
-}
-
-function validMobile(value){
-  return /^01[3-9][0-9]{8}$/.test(value);
 }
 
 async function request(path,options={}){
