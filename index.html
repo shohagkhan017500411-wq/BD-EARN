@@ -6,119 +6,240 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
 <title>BD EARN</title>
+
 <style>
 :root{
---bg:#0b1220;--panel:#121d2e;--panel2:#172438;
---text:#f4f7fb;--muted:#9eacc0;--line:#26364d;
---brand:#32d49a;--danger:#ff6577;--warning:#ffc766
+--bg:#0b1220;
+--panel:#121d2e;
+--panel2:#172438;
+--text:#f4f7fb;
+--muted:#9eacc0;
+--line:#26364d;
+--brand:#32d49a;
+--danger:#ff6577;
+--warning:#ffc766;
 }
 *{box-sizing:border-box}
 body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,"Noto Sans Bengali",sans-serif
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,"Noto Sans Bengali",sans-serif;
 }
-.wrap{width:min(100%,560px);margin:auto;padding:18px 15px 95px}
-.brand{display:flex;align-items:center;gap:10px;margin:8px 0 22px}
+.wrap{
+width:min(100%,560px);
+margin:auto;
+padding:18px 15px 95px;
+}
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+margin:8px 0 22px;
+}
 .logo{
-width:43px;height:43px;border-radius:14px;
+width:43px;
+height:43px;
+border-radius:14px;
 background:linear-gradient(135deg,var(--brand),#1788a7);
-display:grid;place-items:center;color:#071a17;font-weight:900
+display:grid;
+place-items:center;
+color:#071a17;
+font-weight:900;
 }
 h1{font-size:22px;margin:0}
 h2{font-size:20px;margin:0 0 8px}
 h3{font-size:16px;margin:0 0 7px}
 p{color:var(--muted);line-height:1.55}
 .card{
-background:var(--panel);border:1px solid var(--line);
-border-radius:18px;padding:17px;margin:13px 0
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:18px;
+padding:17px;
+margin:13px 0;
 }
 .muted{color:var(--muted);font-size:13px}
 .hidden{display:none!important}
 .field{margin:13px 0}
-label{display:block;font-size:13px;color:#c8d3e2;margin-bottom:7px}
-input,textarea{
-width:100%;padding:14px;border:1px solid var(--line);
-border-radius:12px;background:#0d1726;color:var(--text);
-font-size:15px;outline:none
+label{
+display:block;
+font-size:13px;
+color:#c8d3e2;
+margin-bottom:7px;
+}
+input,textarea,select{
+width:100%;
+padding:14px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#0d1726;
+color:var(--text);
+font-size:15px;
+outline:none;
 }
 textarea{min-height:105px;resize:vertical}
 button{
-border:0;border-radius:12px;padding:13px 16px;
-background:var(--brand);color:#062017;font-weight:800;
-font-size:15px;cursor:pointer
+border:0;
+border-radius:12px;
+padding:13px 16px;
+background:var(--brand);
+color:#062017;
+font-weight:800;
+font-size:15px;
+cursor:pointer;
 }
 button:disabled{opacity:.55}
-.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
-.danger{background:#3a1c2a;color:#ff9cab;border:1px solid #633044}
+.secondary{
+background:var(--panel2);
+border:1px solid var(--line);
+color:var(--text);
+}
+.danger{
+background:#3a1c2a;
+color:#ff9cab;
+border:1px solid #633044;
+}
 .full{width:100%}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
-.tabs{
-position:fixed;bottom:0;left:0;right:0;background:#101a2a;
-border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5
-}
-.tabs button{
-width:min(33.33%,186px);border-radius:0;background:transparent;
-color:var(--muted);padding:15px 4px;font-size:13px
-}
-.tabs button.active{color:var(--brand);background:#172438}
 .status{
-padding:5px 9px;border-radius:20px;background:#3a2d17;
-color:var(--warning);font-size:12px;display:inline-block
+padding:5px 9px;
+border-radius:20px;
+background:#3a2d17;
+color:var(--warning);
+font-size:12px;
+display:inline-block;
 }
 .job{border-bottom:1px solid var(--line);padding:13px 0}
 .job:last-child{border:0}
 .jobtop{display:flex;justify-content:space-between;gap:8px}
 .amount{font-size:19px;font-weight:800;color:var(--brand)}
 .notice{
-padding:11px;border-radius:11px;background:#172c2a;
-color:#b8f5dc;font-size:13px;line-height:1.5
+padding:11px;
+border-radius:11px;
+background:#172c2a;
+color:#b8f5dc;
+font-size:13px;
+line-height:1.5;
 }
 .error{color:#ff9cab;font-size:13px;margin-top:10px}
 .success{color:#8df0c3;font-size:13px;margin-top:10px}
 .avatar{
-width:76px;height:76px;border-radius:50%;object-fit:cover;
-background:var(--panel2);border:2px solid var(--brand)
+width:76px;
+height:76px;
+border-radius:50%;
+object-fit:cover;
+background:var(--panel2);
+border:2px solid var(--brand);
 }
 .uid{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .uid code{color:var(--brand);font-size:15px}
 .empty{text-align:center;padding:24px;color:var(--muted)}
 
-/* Worker Dashboard Header */
+/* Worker Header */
 .worker-header{
-display:flex;align-items:center;justify-content:space-between;
-margin:5px 0 22px
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin:5px 0 22px;
 }
 .worker-header button{
-width:44px;height:44px;padding:0;border-radius:13px;
-background:var(--panel2);border:1px solid var(--line);
-color:var(--text);font-size:23px
+width:44px;
+height:44px;
+padding:0;
+border-radius:13px;
+background:var(--panel2);
+border:1px solid var(--line);
+color:var(--text);
+font-size:23px;
 }
 .worker-header-title{font-size:21px;font-weight:900}
 .worker-welcome{margin-bottom:18px}
 .category-grid{
-display:grid;grid-template-columns:1fr 1fr;gap:13px
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
 }
 .category-card{
-background:var(--panel);border:1px solid var(--line);
-border-radius:15px;overflow:hidden
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:15px;
+overflow:hidden;
 }
 .category-card img{
-width:100%;height:115px;object-fit:cover;display:block
+width:100%;
+height:115px;
+object-fit:cover;
+display:block;
 }
 .category-card div{padding:12px;font-weight:700;font-size:14px}
 .inbox-empty{text-align:center;padding:60px 15px;color:var(--muted)}
 .inbox-icon{font-size:48px;margin-bottom:12px}
 .page-header{
-display:flex;align-items:center;gap:14px;margin:5px 0 20px
+display:flex;
+align-items:center;
+gap:14px;
+margin:5px 0 20px;
 }
 .page-header button{width:44px;padding:10px}
-.page-header h2{margin:0}
+
+/* Worker Bottom Navigation */
+.worker-tabs{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:66px;
+background:#101a2a;
+border-top:1px solid var(--line);
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:10;
+}
+.worker-tabs button{
+flex:1;
+height:100%;
+border:0;
+border-radius:0;
+background:transparent;
+color:var(--muted);
+font-size:27px;
+padding:0;
+}
+.worker-tabs button.active{
+color:var(--brand);
+background:#172438;
+}
+
+/* Employer Bottom Navigation */
+.tabs{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#101a2a;
+border-top:1px solid var(--line);
+display:flex;
+justify-content:center;
+z-index:5;
+}
+.tabs button{
+width:min(33.33%,186px);
+border-radius:0;
+background:transparent;
+color:var(--muted);
+padding:15px 4px;
+font-size:13px;
+}
+.tabs button.active{color:var(--brand);background:#172438}
 </style>
 </head>
+
 <body>
 <main class="wrap">
 
+<!-- BRAND -->
 <div class="brand">
   <div class="logo">BE</div>
   <div>
@@ -156,6 +277,7 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
 
     <button id="authBtn" class="full" onclick="submitAuth()">লগইন</button>
     <p id="authMessage" aria-live="polite"></p>
+
     <button class="secondary full" style="margin-top:10px"
       onclick="toggleAuth()" id="toggleAuthBtn">নতুন অ্যাকাউন্ট খুলুন</button>
   </div>
@@ -174,6 +296,7 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
 <section id="workerLoginView" class="hidden">
   <div class="card">
     <button class="secondary" onclick="closeWorkerLogin()">← ফিরে যান</button>
+
     <div style="text-align:center;margin:22px 0">
       <h2>BD EARN</h2>
       <p>কর্মজীবী পোর্টাল</p>
@@ -200,7 +323,7 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
 <!-- WORKER DASHBOARD -->
 <section id="workerView" class="hidden">
 
-  <!-- WORKER HOME -->
+  <!-- HOME PAGE -->
   <section id="workerHomePage">
     <div class="worker-header">
       <button onclick="openWorkerSupport()" aria-label="Support">🎧</button>
@@ -218,18 +341,22 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
         <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600" alt="Website Design">
         <div>Website Design</div>
       </div>
+
       <div class="category-card">
         <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600" alt="Video Editing">
         <div>Video Editing</div>
       </div>
+
       <div class="category-card">
         <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600" alt="Logo Design">
         <div>Logo Design</div>
       </div>
+
       <div class="category-card">
         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="Google Ads">
         <div>Google Ads</div>
       </div>
+
       <div class="category-card">
         <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600" alt="Facebook Ads">
         <div>Facebook Ads</div>
@@ -237,7 +364,7 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
     </div>
   </section>
 
-  <!-- WORKER INBOX -->
+  <!-- INBOX PAGE -->
   <section id="workerInboxPage" class="hidden">
     <div class="page-header">
       <button class="secondary" onclick="closeWorkerInbox()">←</button>
@@ -253,7 +380,7 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
     </div>
   </section>
 
-  <!-- WORKER SUPPORT -->
+  <!-- SUPPORT PAGE -->
   <section id="workerSupportPage" class="hidden">
     <div class="page-header">
       <button class="secondary" onclick="closeWorkerSupport()">←</button>
@@ -268,10 +395,11 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
       </div>
 
       <div class="field">
-        <button class="full" onclick="alert('Support link will be connected later.')">
+        <button class="full" onclick="alert('WhatsApp link will be connected later.')">
           WhatsApp Support
         </button>
       </div>
+
       <div class="field">
         <button class="secondary full" onclick="alert('Telegram link will be connected later.')">
           Telegram Support
@@ -282,21 +410,99 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
         <label for="supportMessage">Send a Message</label>
         <textarea id="supportMessage" placeholder="Write your problem here..."></textarea>
       </div>
+
       <button class="full" onclick="sendSupportMessage()">Send Message</button>
       <p id="supportMessageStatus"></p>
     </div>
   </section>
 
-  <!-- WORKER ACCOUNT -->
+  <!-- INCOME PAGE -->
+  <section id="workerIncomePage" class="hidden">
+    <h2>Income</h2>
+
+    <div class="card">
+      <div class="muted">Monthly Income</div>
+      <h2 id="workerMonthlyIncome">৳ —</h2>
+      <span class="status">Pending</span>
+      <p>মাস শেষে অ্যাডমিন পেমেন্ট পাঠাবেন।</p>
+
+      <button class="full" onclick="openWithdraw()">
+        টাকা তুলুন
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Payment History</h3>
+      <div class="empty">No payment history yet.</div>
+    </div>
+
+    <div id="workerWithdrawPage" class="card hidden">
+      <div class="page-header">
+        <button class="secondary" onclick="closeWithdraw()">←</button>
+        <h2>Withdraw Money</h2>
+      </div>
+
+      <div class="field">
+        <label>Payment Method</label>
+        <select id="withdrawMethod">
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Rocket">Rocket</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Account Number</label>
+        <input id="withdrawNumber" inputmode="numeric" maxlength="11" placeholder="মোবাইল নম্বর">
+      </div>
+
+      <div class="field">
+        <label>Amount</label>
+        <input id="withdrawAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
+      </div>
+
+      <button class="full" onclick="submitWithdraw()">Withdraw Request</button>
+      <p id="withdrawMessage"></p>
+    </div>
+  </section>
+
+  <!-- PROFILE PAGE -->
   <section id="workerAccountPage" class="hidden">
     <div class="card">
-      <h2>Worker Account</h2>
-      <p id="workerAccountName">—</p>
-      <p id="workerAccountMobile">—</p>
-      <p id="workerAccountRole">Worker</p>
+      <h2>My Profile</h2>
+
+      <div style="text-align:center;margin:20px 0">
+        <div class="logo" style="margin:auto;width:76px;height:76px;border-radius:50%;font-size:25px">BE</div>
+        <h2 id="workerAccountName">—</h2>
+        <p id="workerAccountMobile">—</p>
+      </div>
+
+      <div class="field">
+        <label>Account Type</label>
+        <div class="notice">Worker</div>
+      </div>
+
+      <div class="field">
+        <label>Account Status</label>
+        <div class="notice">Active</div>
+      </div>
+
       <button class="danger full" onclick="workerLogout()">লগআউট</button>
     </div>
   </section>
+
+  <!-- WORKER BOTTOM NAVIGATION -->
+  <nav class="worker-tabs">
+    <button id="workerTabHome" class="active"
+      onclick="showWorkerPage('home')" aria-label="Home">⌂</button>
+
+    <button id="workerTabIncome"
+      onclick="showWorkerPage('income')" aria-label="Income">▣</button>
+
+    <button id="workerTabProfile"
+      onclick="showWorkerPage('account')" aria-label="Profile">♙</button>
+  </nav>
+
 </section>
 
 <!-- EMPLOYER DASHBOARD -->
@@ -306,6 +512,7 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
     <div class="card">
       <h2 id="welcome">স্বাগতম</h2>
       <p>BD EARN-এ আপনার কাজের পোস্ট তৈরি ও পরিচালনা করুন।</p>
+
       <div class="notice">
         কাজ জমা দিলে সেটি প্রথমে পেমেন্ট যাচাইয়ের অপেক্ষায় থাকবে।
         অ্যাডমিন অনুমোদন ও প্রকাশ না করা পর্যন্ত কর্মীরা কাজটি দেখতে পাবেন না।
@@ -320,10 +527,14 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
         </div>
         <button onclick="showPage('submitPage')">+ কাজ জমা দিন</button>
       </div>
-      <div id="homeJobs"><div class="empty">কাজ লোড হচ্ছে...</div></div>
+
+      <div id="homeJobs">
+        <div class="empty">কাজ লোড হচ্ছে...</div>
+      </div>
     </div>
   </section>
 
+  <!-- SUBMIT JOB -->
   <section id="submitPage" class="hidden">
     <div class="card">
       <h2>নতুন কাজ জমা দিন</h2>
@@ -354,9 +565,11 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
     </div>
   </section>
 
+  <!-- EMPLOYER PROFILE -->
   <section id="profilePage" class="hidden">
     <div class="card">
       <h2>প্রোফাইল</h2>
+
       <div class="row" style="align-items:center;margin-top:16px">
         <img id="profilePhoto" class="avatar" alt="Profile photo">
         <div>
@@ -364,6 +577,7 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
           <div class="muted" id="profileMobile"></div>
         </div>
       </div>
+
       <div class="field">
         <label>আপনার UID</label>
         <div class="uid">
@@ -371,12 +585,14 @@ display:flex;align-items:center;gap:14px;margin:5px 0 20px
           <button class="secondary" onclick="copyUid()">কপি</button>
         </div>
       </div>
+
       <button class="danger full" onclick="logout()">লগআউট</button>
     </div>
   </section>
 </section>
 </main>
 
+<!-- EMPLOYER NAV -->
 <nav id="tabs" class="tabs hidden">
   <button id="tabHome" class="active" onclick="showPage('homePage')">হোম</button>
   <button id="tabSubmit" onclick="showPage('submitPage')">কাজ জমা দিন</button>
@@ -391,12 +607,15 @@ let isSignup = false;
 let currentUser = null;
 let token = localStorage.getItem("bdEarnToken") || "";
 
+let currentStaff = null;
+
 function el(id){
   return document.getElementById(id);
 }
 
 function setMessage(id,text,type="error"){
   const node=el(id);
+  if(!node)return;
   node.textContent=text;
   node.className=type;
 }
@@ -405,6 +624,7 @@ function validMobile(value){
   return /^01[3-9][0-9]{8}$/.test(value);
 }
 
+/* WORKER LOGIN SCREEN */
 function openWorkerLogin(){
   el("authView").classList.add("hidden");
   el("workerLoginView").classList.remove("hidden");
@@ -425,6 +645,7 @@ async function workerLogin(){
     setMessage("workerMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
     return;
   }
+
   if(!password){
     setMessage("workerMessage","পাসওয়ার্ড লিখুন।");
     return;
@@ -446,29 +667,30 @@ async function workerLogin(){
     if(!response.ok){
       throw new Error(data.error||data.message||"লগইন ব্যর্থ হয়েছে।");
     }
+
     if(!data.token||!data.staff){
       throw new Error("সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি।");
     }
+
     if(data.staff.role!=="worker"){
       throw new Error("এটি Worker অ্যাকাউন্ট নয়।");
     }
 
     localStorage.setItem("bdEarnStaffToken",data.token);
+    currentStaff=data.staff;
 
     el("workerLoginView").classList.add("hidden");
     el("authView").classList.add("hidden");
+    el("appView").classList.add("hidden");
+    el("tabs").classList.add("hidden");
     el("workerView").classList.remove("hidden");
 
     el("workerWelcome").textContent="Welcome, "+(data.staff.name||"Worker");
-    el("workerName").textContent=data.staff.name||"—";
-    el("workerMobileShow").textContent=data.staff.mobile||mobile;
-    el("workerRole").textContent=data.staff.role||"Worker";
-
     el("workerAccountName").textContent=data.staff.name||"—";
     el("workerAccountMobile").textContent=data.staff.mobile||mobile;
-    el("workerAccountRole").textContent=data.staff.role||"Worker";
 
     showWorkerPage("home");
+
   }catch(err){
     setMessage("workerMessage",err.message||"সার্ভারে সংযোগ করা যায়নি।");
   }finally{
@@ -476,16 +698,37 @@ async function workerLogin(){
   }
 }
 
-/* WORKER PAGES */
+/* WORKER PAGE NAVIGATION */
 function showWorkerPage(page){
   const pages={
     home:"workerHomePage",
     inbox:"workerInboxPage",
     support:"workerSupportPage",
+    income:"workerIncomePage",
     account:"workerAccountPage"
   };
-  Object.values(pages).forEach(id=>el(id).classList.add("hidden"));
+
+  Object.values(pages).forEach(id=>{
+    el(id).classList.add("hidden");
+  });
+
   el(pages[page]).classList.remove("hidden");
+
+  ["workerTabHome","workerTabIncome","workerTabProfile"].forEach(id=>{
+    el(id).classList.remove("active");
+  });
+
+  const tabs={
+    home:"workerTabHome",
+    income:"workerTabIncome",
+    account:"workerTabProfile"
+  };
+
+  if(tabs[page]){
+    el(tabs[page]).classList.add("active");
+  }
+
+  closeWithdraw();
 }
 
 function openWorkerInbox(){
@@ -501,21 +744,64 @@ function closeWorkerSupport(){
   showWorkerPage("home");
 }
 
+/* SUPPORT MESSAGE */
 function sendSupportMessage(){
   const message=el("supportMessage").value.trim();
+
   if(!message){
     setMessage("supportMessageStatus","আপনার সমস্যাটি লিখুন।");
     return;
   }
-  setMessage("supportMessageStatus","মেসেজ পাঠানোর API এখনো সংযুক্ত করা হয়নি।","muted");
+
+  setMessage(
+    "supportMessageStatus",
+    "মেসেজ পাঠানোর API এখনো সংযুক্ত করা হয়নি।",
+    "muted"
+  );
 }
 
+/* WITHDRAW SCREEN */
+function openWithdraw(){
+  el("workerWithdrawPage").classList.remove("hidden");
+}
+
+function closeWithdraw(){
+  const page=el("workerWithdrawPage");
+  if(page)page.classList.add("hidden");
+}
+
+function submitWithdraw(){
+  const method=el("withdrawMethod").value;
+  const number=el("withdrawNumber").value.trim();
+  const amount=Number(el("withdrawAmount").value);
+
+  if(!validMobile(number)){
+    setMessage("withdrawMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
+    return;
+  }
+
+  if(!Number.isFinite(amount)||amount<=0){
+    setMessage("withdrawMessage","সঠিক টাকার পরিমাণ লিখুন।");
+    return;
+  }
+
+  setMessage(
+    "withdrawMessage",
+    "Withdraw API এখনো সংযুক্ত করা হয়নি। কোনো টাকা তোলার অনুরোধ পাঠানো হয়নি।",
+    "muted"
+  );
+}
+
+/* WORKER LOGOUT */
 function workerLogout(){
   localStorage.removeItem("bdEarnStaffToken");
+  currentStaff=null;
+
   el("workerView").classList.add("hidden");
   el("authView").classList.remove("hidden");
   el("workerMobile").value="";
   el("workerPassword").value="";
+
   setMessage("workerMessage","আপনি লগআউট করেছেন।","success");
 }
 
@@ -526,32 +812,59 @@ function openAccountCreate(){
 /* EMPLOYER AUTH */
 function toggleAuth(){
   isSignup=!isSignup;
-  el("authTitle").textContent=isSignup?"নতুন অ্যাকাউন্ট খুলুন":"লগইন করুন";
+
+  el("authTitle").textContent=isSignup
+    ?"নতুন অ্যাকাউন্ট খুলুন":"লগইন করুন";
+
   el("authSubtitle").textContent=isSignup
     ?"নাম, মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে নিবন্ধন করুন।"
     :"আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।";
+
   el("signupFields").classList.toggle("hidden",!isSignup);
+
   el("authBtn").textContent=isSignup?"সাইন আপ":"লগইন";
+
   el("toggleAuthBtn").textContent=isSignup
     ?"আগে অ্যাকাউন্ট আছে? লগইন":"নতুন অ্যাকাউন্ট খুলুন";
+
   setMessage("authMessage","");
 }
 
+/* API REQUEST */
 async function request(path,options={}){
-  const headers={"Content-Type":"application/json",...(options.headers||{})};
-  if(token)headers.Authorization="Bearer "+token;
-  const response=await fetch(API+path,{...options,headers});
+  const headers={
+    "Content-Type":"application/json",
+    ...(options.headers||{})
+  };
+
+  if(token){
+    headers.Authorization="Bearer "+token;
+  }
+
+  const response=await fetch(API+path,{
+    ...options,
+    headers
+  });
+
   let data={};
   try{data=await response.json();}catch(e){}
+
   if(!response.ok){
-    throw new Error(data.error||data.message||"অনুরোধ সম্পন্ন হয়নি ("+response.status+")");
+    throw new Error(
+      data.error||data.message||"অনুরোধ সম্পন্ন হয়নি ("+response.status+")"
+    );
   }
+
   return data;
 }
 
+/* COMPRESS PROFILE PHOTO */
 async function compressPhoto(file){
   if(!file)return null;
-  if(!file.type.startsWith("image/"))throw new Error("সঠিক ছবি নির্বাচন করুন।");
+
+  if(!file.type.startsWith("image/")){
+    throw new Error("সঠিক ছবি নির্বাচন করুন।");
+  }
 
   const dataUrl=await new Promise((resolve,reject)=>{
     const reader=new FileReader();
@@ -570,12 +883,18 @@ async function compressPhoto(file){
   const canvas=document.createElement("canvas");
   const max=480;
   const scale=Math.min(1,max/Math.max(img.width,img.height));
+
   canvas.width=Math.round(img.width*scale);
   canvas.height=Math.round(img.height*scale);
-  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+
+  canvas.getContext("2d").drawImage(
+    img,0,0,canvas.width,canvas.height
+  );
+
   return canvas.toDataURL("image/jpeg",0.72);
 }
 
+/* EMPLOYER SIGNUP / LOGIN */
 async function submitAuth(){
   const mobile=el("mobile").value.trim();
   const password=el("password").value;
@@ -584,6 +903,7 @@ async function submitAuth(){
     setMessage("authMessage","সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।");
     return;
   }
+
   if(password.length<8){
     setMessage("authMessage","পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।");
     return;
@@ -595,15 +915,27 @@ async function submitAuth(){
 
   try{
     let data;
+
     if(isSignup){
       const name=el("name").value.trim();
-      if(!name)throw new Error("আপনার নাম লিখুন।");
+
+      if(!name){
+        throw new Error("আপনার নাম লিখুন।");
+      }
+
       const photoFile=el("photo").files[0];
       const photo_url=await compressPhoto(photoFile);
+
       data=await request("/api/signup",{
         method:"POST",
-        body:JSON.stringify({name,mobile,password,photo_url})
+        body:JSON.stringify({
+          name,
+          mobile,
+          password,
+          photo_url
+        })
       });
+
     }else{
       data=await request("/api/login",{
         method:"POST",
@@ -612,9 +944,14 @@ async function submitAuth(){
     }
 
     token=data.token||data.session_token||"";
-    if(!token)throw new Error("সার্ভার সেশন টোকেন দেয়নি।");
+
+    if(!token){
+      throw new Error("সার্ভার সেশন টোকেন দেয়নি।");
+    }
+
     localStorage.setItem("bdEarnToken",token);
     await loadMe();
+
   }catch(err){
     setMessage("authMessage",err.message);
   }finally{
@@ -622,13 +959,16 @@ async function submitAuth(){
   }
 }
 
+/* LOAD EMPLOYER ACCOUNT */
 async function loadMe(){
   const data=await request("/api/me");
+
   currentUser=data.user||data.employer||data;
   renderUser();
 
   el("authView").classList.add("hidden");
   el("workerLoginView").classList.add("hidden");
+  el("workerView").classList.add("hidden");
   el("appView").classList.remove("hidden");
   el("tabs").classList.remove("hidden");
 
@@ -636,8 +976,10 @@ async function loadMe(){
   await loadJobs();
 }
 
+/* EMPLOYER PROFILE */
 function renderUser(){
   const u=currentUser||{};
+
   const name=u.name||u.full_name||"Employer";
   const mobile=u.mobile||u.phone||"";
   const uid=u.uid||u.id||u.employer_id||"—";
@@ -649,6 +991,7 @@ function renderUser(){
   el("profilePhoto").src=u.photo_url||u.photo||"";
 }
 
+/* EMPLOYER PAGE NAVIGATION */
 function showPage(page){
   ["homePage","submitPage","profilePage"].forEach(id=>{
     el(id).classList.toggle("hidden",id!==page);
@@ -663,17 +1006,25 @@ function showPage(page){
     submitPage:"tabSubmit",
     profilePage:"tabProfile"
   };
+
   el(map[page]).classList.add("active");
 }
 
+/* SAFE HTML */
 function escapeHtml(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   }[c]));
 }
 
+/* EMPLOYER JOB LIST */
 function renderJobs(jobs){
   const target=el("homeJobs");
+
   if(!Array.isArray(jobs)||jobs.length===0){
     target.innerHTML='<div class="empty">এখনো কোনো কাজ জমা দেননি।</div>';
     return;
@@ -685,6 +1036,7 @@ function renderJobs(jobs){
         <h3>${escapeHtml(job.title||"কাজ")}</h3>
         <span class="status">${escapeHtml(job.status||"pending_payment")}</span>
       </div>
+
       <p>${escapeHtml(job.description||"")}</p>
       <div class="amount">৳${escapeHtml(job.budget??"—")}</div>
       <div class="muted">জমা: ${escapeHtml(job.created_at||"")}</div>
@@ -698,10 +1050,12 @@ async function loadJobs(){
     renderJobs(data.jobs||data.data||[]);
   }catch(err){
     el("homeJobs").innerHTML=
-      '<div class="error">কাজ লোড করা যায়নি: '+escapeHtml(err.message)+'</div>';
+      '<div class="error">কাজ লোড করা যায়নি: '+
+      escapeHtml(err.message)+'</div>';
   }
 }
 
+/* EMPLOYER SUBMIT JOB */
 async function submitJob(){
   const title=el("jobTitle").value.trim();
   const description=el("jobDescription").value.trim();
@@ -712,14 +1066,17 @@ async function submitJob(){
     setMessage("jobMessage","কাজের শিরোনাম অন্তত ৩ অক্ষরের দিন।");
     return;
   }
+
   if(description.length<10){
     setMessage("jobMessage","কাজের বিস্তারিত অন্তত ১০ অক্ষরে লিখুন।");
     return;
   }
+
   if(!Number.isFinite(budget)||budget<1){
     setMessage("jobMessage","সঠিক বাজেট লিখুন।");
     return;
   }
+
   if(!validMobile(mobile)){
     setMessage("jobMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
     return;
@@ -732,16 +1089,27 @@ async function submitJob(){
   try{
     await request("/api/jobs",{
       method:"POST",
-      body:JSON.stringify({title,description,budget,mobile})
+      body:JSON.stringify({
+        title,
+        description,
+        budget,
+        mobile
+      })
     });
 
-    setMessage("jobMessage","কাজ জমা হয়েছে। পেমেন্ট যাচাই ও অ্যাডমিনের প্রকাশের আগে এটি কর্মীদের কাছে দেখা যাবে না।","success");
+    setMessage(
+      "jobMessage",
+      "কাজ জমা হয়েছে। পেমেন্ট যাচাই ও অ্যাডমিনের প্রকাশের আগে এটি কর্মীদের কাছে দেখা যাবে না।",
+      "success"
+    );
 
     el("jobTitle").value="";
     el("jobDescription").value="";
     el("jobBudget").value="";
     el("jobMobile").value="";
+
     await loadJobs();
+
   }catch(err){
     setMessage("jobMessage",err.message);
   }finally{
@@ -749,8 +1117,10 @@ async function submitJob(){
   }
 }
 
+/* COPY UID */
 async function copyUid(){
   const uid=el("profileUid").textContent;
+
   try{
     await navigator.clipboard.writeText(uid);
     alert("UID কপি হয়েছে");
@@ -759,23 +1129,32 @@ async function copyUid(){
   }
 }
 
+/* EMPLOYER LOGOUT */
 async function logout(){
   try{
-    await request("/api/logout",{method:"POST",body:JSON.stringify({})});
+    await request("/api/logout",{
+      method:"POST",
+      body:JSON.stringify({})
+    });
   }catch(e){}
 
   token="";
   currentUser=null;
+
   localStorage.removeItem("bdEarnToken");
+
   el("appView").classList.add("hidden");
   el("tabs").classList.add("hidden");
   el("authView").classList.remove("hidden");
+
   el("password").value="";
   setMessage("authMessage","আপনি লগআউট করেছেন।","success");
 }
 
+/* SESSION CHECK */
 (async function init(){
   if(!token)return;
+
   try{
     await loadMe();
   }catch(e){
