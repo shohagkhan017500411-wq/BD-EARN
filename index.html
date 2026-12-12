@@ -677,7 +677,8 @@ async function workerLogin(){
     }
 
     localStorage.setItem("bdEarnStaffToken",data.token);
-    currentStaff=data.staff;
+    currentStaff=data.staff;  
+    localStorage.setItem("bdEarnStaff",JSON.stringify(data.staff));
 
     el("workerLoginView").classList.add("hidden");
     el("authView").classList.add("hidden");
