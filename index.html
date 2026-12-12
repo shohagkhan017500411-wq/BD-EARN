@@ -96,7 +96,8 @@
 const API = "https://bd-earn-api.shohagkhan017500411.workers.dev";
 let isSignup = false;
 let currentUser = null;
-let token = sessionStorage.getItem("bdEarnToken") || "";
+// localStorage keeps the session after closing and reopening the browser.
+let token = localStorage.getItem("bdEarnToken") || "";
 
 function el(id){ return document.getElementById(id); }
 function setMessage(id, text, type="error"){ const node=el(id); node.textContent=text; node.className=type; }
@@ -124,7 +125,9 @@ async function compressPhoto(file){
   const dataUrl=await new Promise((resolve,reject)=>{
     const reader=new FileReader(); reader.onload=()=>resolve(reader.result); reader.onerror=reject; reader.readAsDataURL(file);
   });
-  const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=dataUrl;});
+  const img=await new Promise((resolve,reject)=>{
+    const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=dataUrl;
+  });
   const canvas=document.createElement("canvas");
   const max=480, scale=Math.min(1,max/Math.max(img.width,img.height));
   canvas.width=Math.round(img.width*scale); canvas.height=Math.round(img.height*scale);
@@ -149,7 +152,7 @@ async function submitAuth(){
     }
     token=data.token || data.session_token || "";
     if(!token) throw new Error("সার্ভার সেশন টোকেন দেয়নি। Worker API পরীক্ষা করুন।");
-    sessionStorage.setItem("bdEarnToken",token);
+    localStorage.setItem("bdEarnToken",token);
     await loadMe();
   }catch(err){setMessage("authMessage",err.message);}
   finally{btn.disabled=false;}
@@ -176,7 +179,9 @@ function showPage(page){
   ["tabHome","tabSubmit","tabProfile"].forEach(id=>el(id).classList.remove("active"));
   const map={homePage:"tabHome",submitPage:"tabSubmit",profilePage:"tabProfile"}; el(map[page]).classList.add("active");
 }
-function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function escapeHtml(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function renderJobs(jobs){
   const target=el("homeJobs");
   if(!Array.isArray(jobs)||jobs.length===0){target.innerHTML='<div class="empty">এখনো কোনো কাজ জমা দেননি।</div>';return;}
@@ -209,13 +214,17 @@ async function copyUid(){
 }
 async function logout(){
   try{await request("/api/logout",{method:"POST",body:JSON.stringify({})});}catch(e){}
-  token="";currentUser=null;sessionStorage.removeItem("bdEarnToken");
+  token="";currentUser=null;localStorage.removeItem("bdEarnToken");
   el("appView").classList.add("hidden");el("tabs").classList.add("hidden");el("authView").classList.remove("hidden");
   el("password").value="";setMessage("authMessage","আপনি লগআউট করেছেন।","success");
 }
 (async function init(){
   if(!token)return;
-  try{await loadMe();}catch(e){token="";sessionStorage.removeItem("bdEarnToken");}
+  try{await loadMe();}
+  catch(e){
+    token="";localStorage.removeItem("bdEarnToken");
+    setMessage("authMessage","আপনার সেশন শেষ হয়েছে। আবার লগইন করুন।");
+  }
 })();
 </script>
 </body>
