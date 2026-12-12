@@ -1,106 +1,257 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>BD EARN — Employer Dashboard</title>
-  <style>
-    :root{--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--text:#f4f7fb;--muted:#9eacc0;--line:#26364d;--brand:#32d49a;--brand2:#19a979;--danger:#ff6577;--warning:#ffc766}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
-    .wrap{width:min(100%,560px);margin:auto;padding:18px 15px 95px}.brand{display:flex;align-items:center;gap:10px;margin:8px 0 22px}
-    .logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--brand),#1788a7);display:grid;place-items:center;color:#071a17;font-weight:900;font-size:18px}
-    h1{font-size:22px;margin:0}h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0 0 7px}
-    p{color:var(--muted);line-height:1.55}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}
-    .muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.field{margin:13px 0}
-    label{display:block;font-size:13px;color:#c8d3e2;margin-bottom:7px}input,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0d1726;color:var(--text);font-size:15px;outline:none}
-    input:focus,textarea:focus{border-color:var(--brand)}textarea{min-height:105px;resize:vertical}
-    button{border:0;border-radius:12px;padding:13px 16px;background:var(--brand);color:#062017;font-weight:800;font-size:15px;cursor:pointer}
-    button:disabled{opacity:.55;cursor:wait}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.danger{background:#3a1c2a;color:#ff9cab;border:1px solid #633044}
-    .full{width:100%}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.tabs{position:fixed;bottom:0;left:0;right:0;background:#101a2a;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
-    .tabs button{width:min(33.33%,186px);border-radius:0;background:transparent;color:var(--muted);padding:15px 4px;font-size:13px}.tabs button.active{color:var(--brand);background:#172438}
-    .status{padding:5px 9px;border-radius:20px;background:#3a2d17;color:var(--warning);font-size:12px;display:inline-block}
-    .job{border-bottom:1px solid var(--line);padding:13px 0}.job:last-child{border:0}.jobtop{display:flex;justify-content:space-between;gap:8px}
-    .amount{font-size:19px;font-weight:800;color:var(--brand)}.notice{padding:11px;border-radius:11px;background:#172c2a;color:#b8f5dc;font-size:13px;line-height:1.5}
-    .error{color:#ff9cab;font-size:13px;margin-top:10px}.success{color:#8df0c3;font-size:13px;margin-top:10px}
-    .avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--panel2);border:2px solid var(--brand)}
-    .uid{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.uid code{color:var(--brand);font-size:15px}
-    .empty{text-align:center;padding:24px;color:var(--muted)}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>BD EARN</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--text:#f4f7fb;--muted:#9eacc0;--line:#26364d;--brand:#32d49a;--danger:#ff6577;--warning:#ffc766}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
+.wrap{width:min(100%,560px);margin:auto;padding:18px 15px 95px}
+.brand{display:flex;align-items:center;gap:10px;margin:8px 0 22px}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--brand),#1788a7);display:grid;place-items:center;color:#071a17;font-weight:900;font-size:18px}
+h1{font-size:22px;margin:0}h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0 0 7px}
+p{color:var(--muted);line-height:1.55}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}
+.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.field{margin:13px 0}
+label{display:block;font-size:13px;color:#c8d3e2;margin-bottom:7px}
+input,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0d1726;color:var(--text);font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--brand)}
+textarea{min-height:105px;resize:vertical}
+button{border:0;border-radius:12px;padding:13px 16px;background:var(--brand);color:#062017;font-weight:800;font-size:15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.danger{background:#3a1c2a;color:#ff9cab;border:1px solid #633044}
+.full{width:100%}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#101a2a;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.tabs button{width:min(33.33%,186px);border-radius:0;background:transparent;color:var(--muted);padding:15px 4px;font-size:13px}
+.tabs button.active{color:var(--brand);background:#172438}
+.status{padding:5px 9px;border-radius:20px;background:#3a2d17;color:var(--warning);font-size:12px;display:inline-block}
+.job{border-bottom:1px solid var(--line);padding:13px 0}
+.job:last-child{border:0}
+.jobtop{display:flex;justify-content:space-between;gap:8px}
+.amount{font-size:19px;font-weight:800;color:var(--brand)}
+.notice{padding:11px;border-radius:11px;background:#172c2a;color:#b8f5dc;font-size:13px;line-height:1.5}
+.error{color:#ff9cab;font-size:13px;margin-top:10px}
+.success{color:#8df0c3;font-size:13px;margin-top:10px}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--panel2);border:2px solid var(--brand)}
+.uid{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.uid code{color:var(--brand);font-size:15px}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="brand"><div class="logo">BE</div><div><h1>BD EARN</h1><div class="muted">Employer Dashboard</div></div></div>
+<main class="wrap">
 
-    <section id="authView">
-      <div class="card">
-        <h2 id="authTitle">লগইন করুন</h2>
-        <p id="authSubtitle">আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
-        <div id="signupFields" class="hidden">
-          <div class="field"><label for="name">আপনার নাম</label><input id="name" maxlength="60" placeholder="পূর্ণ নাম"></div>
-          <div class="field"><label for="photo">প্রোফাইল ছবি (ঐচ্ছিক)</label><input id="photo" type="file" accept="image/*"></div>
-        </div>
-        <div class="field"><label for="mobile">মোবাইল নম্বর</label><input id="mobile" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"></div>
-        <div class="field"><label for="password">পাসওয়ার্ড</label><input id="password" type="password" minlength="8" placeholder="কমপক্ষে ৮ অক্ষর"></div>
-        <button id="authBtn" class="full" onclick="submitAuth()">লগইন</button>
-        <p id="authMessage" aria-live="polite"></p>
-        <button class="secondary full" style="margin-top:10px" onclick="toggleAuth()" id="toggleAuthBtn">নতুন অ্যাকাউন্ট খুলুন</button>
+<div class="brand">
+  <div class="logo">BE</div>
+  <div><h1>BD EARN</h1><div class="muted">Your Work Platform</div></div>
+</div>
+
+<!-- EMPLOYER LOGIN -->
+<section id="authView">
+  <div class="card">
+    <h2 id="authTitle">লগইন করুন</h2>
+    <p id="authSubtitle">আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+
+    <div id="signupFields" class="hidden">
+      <div class="field">
+        <label for="name">আপনার নাম</label>
+        <input id="name" maxlength="60" placeholder="পূর্ণ নাম">
       </div>
-      <p class="muted">এই ওয়েবসাইটটি শুধু কাজদাতা (Employer)-দের জন্য।</p>
-    </section>
+      <div class="field">
+        <label for="photo">প্রোফাইল ছবি (ঐচ্ছিক)</label>
+        <input id="photo" type="file" accept="image/*">
+      </div>
+    </div>
 
-    <section id="appView" class="hidden">
-      <section id="homePage">
-        <div class="card">
-          <h2 id="welcome">স্বাগতম</h2>
-          <p>BD EARN-এ আপনার কাজের পোস্ট তৈরি ও পরিচালনা করুন।</p>
-          <div class="notice">কাজ জমা দিলে সেটি প্রথমে পেমেন্ট যাচাইয়ের অপেক্ষায় থাকবে। অ্যাডমিন অনুমোদন ও প্রকাশ না করা পর্যন্ত কর্মীরা কাজটি দেখতে পাবেন না।</div>
-        </div>
-        <div class="card"><div class="row"><div><h3>আপনার কাজ</h3><div class="muted">সাবমিট করা কাজের তালিকা</div></div><button onclick="showPage('submitPage')">+ কাজ জমা দিন</button></div><div id="homeJobs"><div class="empty">কাজ লোড হচ্ছে...</div></div></div>
-      </section>
+    <div class="field">
+      <label for="mobile">মোবাইল নম্বর</label>
+      <input id="mobile" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+    </div>
 
-      <section id="submitPage" class="hidden">
-        <div class="card">
-          <h2>নতুন কাজ জমা দিন</h2>
-          <p>সব তথ্য ঠিকভাবে পূরণ করে জমা দিন।</p>
-          <div class="field"><label for="jobTitle">কাজের শিরোনাম</label><input id="jobTitle" maxlength="100" placeholder="যেমন: ফেসবুক পেজে পোস্ট শেয়ার"></div>
-          <div class="field"><label for="jobDescription">কাজের বিস্তারিত</label><textarea id="jobDescription" maxlength="3000" placeholder="কী কাজ করতে হবে, কীভাবে জমা দিতে হবে—লিখুন"></textarea></div>
-          <div class="field"><label for="jobBudget">বাজেট (৳)</label><input id="jobBudget" type="number" min="1" max="1000000" placeholder="যেমন: 500"></div>
-          <div class="field"><label for="jobMobile">যোগাযোগের মোবাইল নম্বর</label><input id="jobMobile" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"></div>
-          <button class="full" id="jobBtn" onclick="submitJob()">কাজ জমা দিন</button>
-          <p id="jobMessage" aria-live="polite"></p>
-        </div>
-      </section>
+    <div class="field">
+      <label for="password">পাসওয়ার্ড</label>
+      <input id="password" type="password" minlength="8" placeholder="কমপক্ষে ৮ অক্ষর">
+    </div>
 
-      <section id="profilePage" class="hidden">
-        <div class="card">
-          <h2>প্রোফাইল</h2>
-          <div class="row" style="align-items:center;margin-top:16px">
-            <img id="profilePhoto" class="avatar" alt="Profile photo">
-            <div><h3 id="profileName">নাম</h3><div class="muted" id="profileMobile"></div></div>
-          </div>
-          <div class="field"><label>আপনার UID</label><div class="uid"><code id="profileUid">—</code><button class="secondary" onclick="copyUid()">কপি</button></div></div>
-          <button class="danger full" onclick="logout()">লগআউট</button>
-        </div>
-      </section>
-    </section>
-  </main>
+    <button id="authBtn" class="full" onclick="submitAuth()">লগইন</button>
+    <p id="authMessage" aria-live="polite"></p>
+    <button class="secondary full" style="margin-top:10px" onclick="toggleAuth()" id="toggleAuthBtn">নতুন অ্যাকাউন্ট খুলুন</button>
+  </div>
 
-  <nav id="tabs" class="tabs hidden">
-    <button id="tabHome" class="active" onclick="showPage('homePage')">হোম</button>
-    <button id="tabSubmit" onclick="showPage('submitPage')">কাজ জমা দিন</button>
-    <button id="tabProfile" onclick="showPage('profilePage')">প্রোফাইল</button>
-  </nav>
+  <p class="muted">এই ওয়েবসাইটটি কাজদাতা (Employer)-দের জন্য।</p>
+
+  <!-- WORKER LOGIN BUTTON -->
+  <div class="card">
+    <p>আপনি কি কর্মজীবী?</p>
+    <button class="secondary full" onclick="openWorkerLogin()">
+      কর্মজীবীদের আইডি দিয়ে লগইন করুন
+    </button>
+  </div>
+</section>
+
+<!-- WORKER LOGIN -->
+<section id="workerLoginView" class="hidden">
+  <div class="card">
+    <button class="secondary" onclick="closeWorkerLogin()">← ফিরে যান</button>
+    <div style="text-align:center;margin:22px 0">
+      <h2>BD EARN</h2>
+      <p>কর্মজীবী পোর্টাল</p>
+    </div>
+
+    <h2>কর্মজীবী লগইন</h2>
+    <p>মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+
+    <div class="field">
+      <label for="workerMobile">মোবাইল নম্বর</label>
+      <input id="workerMobile" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+    </div>
+
+    <div class="field">
+      <label for="workerPassword">পাসওয়ার্ড</label>
+      <input id="workerPassword" type="password" placeholder="আপনার পাসওয়ার্ড">
+    </div>
+
+    <button class="full" onclick="workerLogin()">লগইন করুন</button>
+    <p id="workerMessage" aria-live="polite"></p>
+
+    <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:18px">
+      <button class="secondary full" onclick="openAccountCreate()">
+        অ্যাকাউন্ট তৈরি করুন
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- EMPLOYER DASHBOARD -->
+<section id="appView" class="hidden">
+
+  <section id="homePage">
+    <div class="card">
+      <h2 id="welcome">স্বাগতম</h2>
+      <p>BD EARN-এ আপনার কাজের পোস্ট তৈরি ও পরিচালনা করুন।</p>
+      <div class="notice">কাজ জমা দিলে সেটি প্রথমে পেমেন্ট যাচাইয়ের অপেক্ষায় থাকবে। অ্যাডমিন অনুমোদন ও প্রকাশ না করা পর্যন্ত কর্মীরা কাজটি দেখতে পাবেন না।</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><h3>আপনার কাজ</h3><div class="muted">সাবমিট করা কাজের তালিকা</div></div>
+        <button onclick="showPage('submitPage')">+ কাজ জমা দিন</button>
+      </div>
+      <div id="homeJobs"><div class="empty">কাজ লোড হচ্ছে...</div></div>
+    </div>
+  </section>
+
+  <section id="submitPage" class="hidden">
+    <div class="card">
+      <h2>নতুন কাজ জমা দিন</h2>
+      <p>সব তথ্য ঠিকভাবে পূরণ করে জমা দিন।</p>
+
+      <div class="field">
+        <label for="jobTitle">কাজের শিরোনাম</label>
+        <input id="jobTitle" maxlength="100" placeholder="যেমন: ফেসবুক পেজে পোস্ট শেয়ার">
+      </div>
+
+      <div class="field">
+        <label for="jobDescription">কাজের বিস্তারিত</label>
+        <textarea id="jobDescription" maxlength="3000" placeholder="কী কাজ করতে হবে, কীভাবে জমা দিতে হবে—লিখুন"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="jobBudget">বাজেট (৳)</label>
+        <input id="jobBudget" type="number" min="1" max="1000000" placeholder="যেমন: 500">
+      </div>
+
+      <div class="field">
+        <label for="jobMobile">যোগাযোগের মোবাইল নম্বর</label>
+        <input id="jobMobile" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+      </div>
+
+      <button class="full" id="jobBtn" onclick="submitJob()">কাজ জমা দিন</button>
+      <p id="jobMessage" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="profilePage" class="hidden">
+    <div class="card">
+      <h2>প্রোফাইল</h2>
+      <div class="row" style="align-items:center;margin-top:16px">
+        <img id="profilePhoto" class="avatar" alt="Profile photo">
+        <div><h3 id="profileName">নাম</h3><div class="muted" id="profileMobile"></div></div>
+      </div>
+      <div class="field">
+        <label>আপনার UID</label>
+        <div class="uid"><code id="profileUid">—</code><button class="secondary" onclick="copyUid()">কপি</button></div>
+      </div>
+      <button class="danger full" onclick="logout()">লগআউট</button>
+    </div>
+  </section>
+</section>
+</main>
+
+<nav id="tabs" class="tabs hidden">
+  <button id="tabHome" class="active" onclick="showPage('homePage')">হোম</button>
+  <button id="tabSubmit" onclick="showPage('submitPage')">কাজ জমা দিন</button>
+  <button id="tabProfile" onclick="showPage('profilePage')">প্রোফাইল</button>
+</nav>
 
 <script>
 const API = "https://bd-earn-api.shohagkhan017500411.workers.dev";
+const ACCOUNT_URL = "https://shohagkhan017500411-wq.github.io/BD-TOP-UP/?utm_source=chatgpt.com";
+
 let isSignup = false;
 let currentUser = null;
-// localStorage keeps the session after closing and reopening the browser.
 let token = localStorage.getItem("bdEarnToken") || "";
 
-function el(id){ return document.getElementById(id); }
-function setMessage(id, text, type="error"){ const node=el(id); node.textContent=text; node.className=type; }
+function el(id){return document.getElementById(id);}
+
+function openWorkerLogin(){
+  el("authView").classList.add("hidden");
+  el("workerLoginView").classList.remove("hidden");
+}
+
+function closeWorkerLogin(){
+  el("workerLoginView").classList.add("hidden");
+  el("authView").classList.remove("hidden");
+}
+
+function openAccountCreate(){
+  window.location.href = ACCOUNT_URL;
+}
+
+function workerLogin(){
+  const mobile=el("workerMobile").value.trim();
+  const password=el("workerPassword").value;
+
+  if(!/^01[3-9][0-9]{8}$/.test(mobile)){
+    el("workerMessage").textContent="সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।";
+    el("workerMessage").className="error";
+    return;
+  }
+  if(!password){
+    el("workerMessage").textContent="পাসওয়ার্ড লিখুন।";
+    el("workerMessage").className="error";
+    return;
+  }
+
+  el("workerMessage").textContent="কর্মজীবী লগইন সার্ভার এখনো সংযুক্ত করা হয়নি।";
+  el("workerMessage").className="error";
+}
+
+function setMessage(id,text,type="error"){
+  const node=el(id);
+  node.textContent=text;
+  node.className=type;
+}
+
 function toggleAuth(){
   isSignup=!isSignup;
   el("authTitle").textContent=isSignup?"নতুন অ্যাকাউন্ট খুলুন":"লগইন করুন";
@@ -110,119 +261,220 @@ function toggleAuth(){
   el("toggleAuthBtn").textContent=isSignup?"আগে অ্যাকাউন্ট আছে? লগইন":"নতুন অ্যাকাউন্ট খুলুন";
   setMessage("authMessage","");
 }
-function validMobile(value){ return /^01[3-9][0-9]{8}$/.test(value); }
-async function request(path, options={}){
+
+function validMobile(value){
+  return /^01[3-9][0-9]{8}$/.test(value);
+}
+
+async function request(path,options={}){
   const headers={"Content-Type":"application/json",...(options.headers||{})};
-  if(token) headers.Authorization="Bearer "+token;
+  if(token)headers.Authorization="Bearer "+token;
   const response=await fetch(API+path,{...options,headers});
-  let data={}; try{data=await response.json();}catch(e){}
-  if(!response.ok) throw new Error(data.error||data.message||"অনুরোধ সম্পন্ন হয়নি ("+response.status+")");
+  let data={};
+  try{data=await response.json();}catch(e){}
+  if(!response.ok)throw new Error(data.error||data.message||"অনুরোধ সম্পন্ন হয়নি ("+response.status+")");
   return data;
 }
+
 async function compressPhoto(file){
-  if(!file) return null;
-  if(!file.type.startsWith("image/")) throw new Error("সঠিক ছবি নির্বাচন করুন।");
+  if(!file)return null;
+  if(!file.type.startsWith("image/"))throw new Error("সঠিক ছবি নির্বাচন করুন।");
   const dataUrl=await new Promise((resolve,reject)=>{
-    const reader=new FileReader(); reader.onload=()=>resolve(reader.result); reader.onerror=reject; reader.readAsDataURL(file);
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
   });
   const img=await new Promise((resolve,reject)=>{
-    const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=dataUrl;
+    const image=new Image();
+    image.onload=()=>resolve(image);
+    image.onerror=reject;
+    image.src=dataUrl;
   });
   const canvas=document.createElement("canvas");
-  const max=480, scale=Math.min(1,max/Math.max(img.width,img.height));
-  canvas.width=Math.round(img.width*scale); canvas.height=Math.round(img.height*scale);
+  const max=480,scale=Math.min(1,max/Math.max(img.width,img.height));
+  canvas.width=Math.round(img.width*scale);
+  canvas.height=Math.round(img.height*scale);
   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
   return canvas.toDataURL("image/jpeg",0.72);
 }
+
 async function submitAuth(){
-  const mobile=el("mobile").value.trim(), password=el("password").value;
-  if(!validMobile(mobile)){setMessage("authMessage","সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।");return;}
-  if(password.length<8){setMessage("authMessage","পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।");return;}
-  const btn=el("authBtn"); btn.disabled=true; setMessage("authMessage","অপেক্ষা করুন...","muted");
+  const mobile=el("mobile").value.trim();
+  const password=el("password").value;
+
+  if(!validMobile(mobile)){
+    setMessage("authMessage","সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।");
+    return;
+  }
+  if(password.length<8){
+    setMessage("authMessage","পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।");
+    return;
+  }
+
+  const btn=el("authBtn");
+  btn.disabled=true;
+  setMessage("authMessage","অপেক্ষা করুন...","muted");
+
   try{
     let data;
     if(isSignup){
       const name=el("name").value.trim();
-      if(!name){throw new Error("আপনার নাম লিখুন।");}
+      if(!name)throw new Error("আপনার নাম লিখুন।");
       const photoFile=el("photo").files[0];
       const photo_url=await compressPhoto(photoFile);
-      data=await request("/api/signup",{method:"POST",body:JSON.stringify({name,mobile,password,photo_url})});
+      data=await request("/api/signup",{
+        method:"POST",
+        body:JSON.stringify({name,mobile,password,photo_url})
+      });
     }else{
-      data=await request("/api/login",{method:"POST",body:JSON.stringify({mobile,password})});
+      data=await request("/api/login",{
+        method:"POST",
+        body:JSON.stringify({mobile,password})
+      });
     }
-    token=data.token || data.session_token || "";
-    if(!token) throw new Error("সার্ভার সেশন টোকেন দেয়নি। Worker API পরীক্ষা করুন।");
+
+    token=data.token||data.session_token||"";
+    if(!token)throw new Error("সার্ভার সেশন টোকেন দেয়নি।");
     localStorage.setItem("bdEarnToken",token);
     await loadMe();
-  }catch(err){setMessage("authMessage",err.message);}
-  finally{btn.disabled=false;}
+  }catch(err){
+    setMessage("authMessage",err.message);
+  }finally{
+    btn.disabled=false;
+  }
 }
+
 async function loadMe(){
   const data=await request("/api/me");
   currentUser=data.user||data.employer||data;
   renderUser();
-  el("authView").classList.add("hidden"); el("appView").classList.remove("hidden"); el("tabs").classList.remove("hidden");
-  showPage("homePage"); await loadJobs();
+  el("authView").classList.add("hidden");
+  el("workerLoginView").classList.add("hidden");
+  el("appView").classList.remove("hidden");
+  el("tabs").classList.remove("hidden");
+  showPage("homePage");
+  await loadJobs();
 }
+
 function renderUser(){
   const u=currentUser||{};
   const name=u.name||u.full_name||"Employer";
   const mobile=u.mobile||u.phone||"";
   const uid=u.uid||u.id||u.employer_id||"—";
   el("welcome").textContent="স্বাগতম, "+name;
-  el("profileName").textContent=name; el("profileMobile").textContent=mobile;
+  el("profileName").textContent=name;
+  el("profileMobile").textContent=mobile;
   el("profileUid").textContent=uid;
   el("profilePhoto").src=u.photo_url||u.photo||"";
 }
+
 function showPage(page){
-  ["homePage","submitPage","profilePage"].forEach(id=>el(id).classList.toggle("hidden",id!==page));
+  ["homePage","submitPage","profilePage"].forEach(id=>{
+    el(id).classList.toggle("hidden",id!==page);
+  });
   ["tabHome","tabSubmit","tabProfile"].forEach(id=>el(id).classList.remove("active"));
-  const map={homePage:"tabHome",submitPage:"tabSubmit",profilePage:"tabProfile"}; el(map[page]).classList.add("active");
+  const map={homePage:"tabHome",submitPage:"tabSubmit",profilePage:"tabProfile"};
+  el(map[page]).classList.add("active");
 }
+
 function escapeHtml(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
+
 function renderJobs(jobs){
   const target=el("homeJobs");
-  if(!Array.isArray(jobs)||jobs.length===0){target.innerHTML='<div class="empty">এখনো কোনো কাজ জমা দেননি।</div>';return;}
-  target.innerHTML=jobs.map(job=>`<div class="job"><div class="jobtop"><h3>${escapeHtml(job.title||"কাজ")}</h3><span class="status">${escapeHtml(job.status||"pending_payment")}</span></div><p>${escapeHtml(job.description||"")}</p><div class="amount">৳${escapeHtml(job.budget??"—")}</div><div class="muted">জমা: ${escapeHtml(job.created_at||"")}</div></div>`).join("");
+  if(!Array.isArray(jobs)||jobs.length===0){
+    target.innerHTML='<div class="empty">এখনো কোনো কাজ জমা দেননি।</div>';
+    return;
+  }
+  target.innerHTML=jobs.map(job=>`
+    <div class="job">
+      <div class="jobtop">
+        <h3>${escapeHtml(job.title||"কাজ")}</h3>
+        <span class="status">${escapeHtml(job.status||"pending_payment")}</span>
+      </div>
+      <p>${escapeHtml(job.description||"")}</p>
+      <div class="amount">৳${escapeHtml(job.budget??"—")}</div>
+      <div class="muted">জমা: ${escapeHtml(job.created_at||"")}</div>
+    </div>`).join("");
 }
+
 async function loadJobs(){
-  try{const data=await request("/api/jobs");renderJobs(data.jobs||data.data||[]);}
-  catch(err){el("homeJobs").innerHTML='<div class="error">কাজ লোড করা যায়নি: '+escapeHtml(err.message)+'</div>';}
+  try{
+    const data=await request("/api/jobs");
+    renderJobs(data.jobs||data.data||[]);
+  }catch(err){
+    el("homeJobs").innerHTML='<div class="error">কাজ লোড করা যায়নি: '+escapeHtml(err.message)+'</div>';
+  }
 }
+
 async function submitJob(){
-  const title=el("jobTitle").value.trim(), description=el("jobDescription").value.trim();
-  const budget=Number(el("jobBudget").value), mobile=el("jobMobile").value.trim();
+  const title=el("jobTitle").value.trim();
+  const description=el("jobDescription").value.trim();
+  const budget=Number(el("jobBudget").value);
+  const mobile=el("jobMobile").value.trim();
+
   if(title.length<3){setMessage("jobMessage","কাজের শিরোনাম অন্তত ৩ অক্ষরের দিন।");return;}
   if(description.length<10){setMessage("jobMessage","কাজের বিস্তারিত অন্তত ১০ অক্ষরে লিখুন।");return;}
   if(!Number.isFinite(budget)||budget<1){setMessage("jobMessage","সঠিক বাজেট লিখুন।");return;}
   if(!validMobile(mobile)){setMessage("jobMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");return;}
-  const btn=el("jobBtn");btn.disabled=true;setMessage("jobMessage","জমা হচ্ছে...","muted");
+
+  const btn=el("jobBtn");
+  btn.disabled=true;
+  setMessage("jobMessage","জমা হচ্ছে...","muted");
+
   try{
-    await request("/api/jobs",{method:"POST",body:JSON.stringify({title,description,budget,mobile})});
+    await request("/api/jobs",{
+      method:"POST",
+      body:JSON.stringify({title,description,budget,mobile})
+    });
     setMessage("jobMessage","কাজ জমা হয়েছে। পেমেন্ট যাচাই ও অ্যাডমিনের প্রকাশের আগে এটি কর্মীদের কাছে দেখা যাবে না।","success");
-    el("jobTitle").value="";el("jobDescription").value="";el("jobBudget").value="";el("jobMobile").value="";
+    el("jobTitle").value="";
+    el("jobDescription").value="";
+    el("jobBudget").value="";
+    el("jobMobile").value="";
     await loadJobs();
-  }catch(err){setMessage("jobMessage",err.message);}
-  finally{btn.disabled=false;}
+  }catch(err){
+    setMessage("jobMessage",err.message);
+  }finally{
+    btn.disabled=false;
+  }
 }
+
 async function copyUid(){
   const uid=el("profileUid").textContent;
-  try{await navigator.clipboard.writeText(uid);alert("UID কপি হয়েছে");}
-  catch(e){alert("UID: "+uid);}
+  try{
+    await navigator.clipboard.writeText(uid);
+    alert("UID কপি হয়েছে");
+  }catch(e){
+    alert("UID: "+uid);
+  }
 }
+
 async function logout(){
-  try{await request("/api/logout",{method:"POST",body:JSON.stringify({})});}catch(e){}
-  token="";currentUser=null;localStorage.removeItem("bdEarnToken");
-  el("appView").classList.add("hidden");el("tabs").classList.add("hidden");el("authView").classList.remove("hidden");
-  el("password").value="";setMessage("authMessage","আপনি লগআউট করেছেন।","success");
+  try{
+    await request("/api/logout",{method:"POST",body:JSON.stringify({})});
+  }catch(e){}
+  token="";
+  currentUser=null;
+  localStorage.removeItem("bdEarnToken");
+  el("appView").classList.add("hidden");
+  el("tabs").classList.add("hidden");
+  el("authView").classList.remove("hidden");
+  el("password").value="";
+  setMessage("authMessage","আপনি লগআউট করেছেন।","success");
 }
+
 (async function init(){
   if(!token)return;
-  try{await loadMe();}
-  catch(e){
-    token="";localStorage.removeItem("bdEarnToken");
+  try{
+    await loadMe();
+  }catch(e){
+    token="";
+    localStorage.removeItem("bdEarnToken");
     setMessage("authMessage","আপনার সেশন শেষ হয়েছে। আবার লগইন করুন।");
   }
 })();
