@@ -323,14 +323,32 @@ async function workerLogin(){
 
 /* WORKER PAGE NAVIGATION */
 function showWorkerPage(page){
- const pages={home:"workerHomePage",inbox:"workerInboxPage",support:"workerSupportPage",income:"workerIncomePage",account:"workerAccountPage"};
+ const pages={
+  home:"workerHomePage",
+  inbox:"workerInboxPage",
+  support:"workerSupportPage",
+  income:"workerIncomePage",
+  meeting:"workerMeetingPage",
+  account:"workerAccountPage"
+ };
+
  Object.values(pages).forEach(id=>el(id).classList.add("hidden"));
  el(pages[page]).classList.remove("hidden");
- ["workerTabHome","workerTabIncome","workerTabProfile"].forEach(id=>el(id).classList.remove("active"));
- const tabs={home:"workerTabHome",income:"workerTabIncome",account:"workerTabProfile"};
+
+ ["workerTabHome","workerTabIncome","workerTabMeeting","workerTabProfile"].forEach(id=>{
+  el(id).classList.remove("active");
+ });
+
+ const tabs={
+  home:"workerTabHome",
+  income:"workerTabIncome",
+  meeting:"workerTabMeeting",
+  account:"workerTabProfile"
+ };
+
  if(tabs[page])el(tabs[page]).classList.add("active");
  closeWithdraw();
-}
+ }
 function openWorkerInbox(){showWorkerPage("inbox")}
 function closeWorkerInbox(){showWorkerPage("home")}
 function openWorkerSupport(){showWorkerPage("support")}
