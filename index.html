@@ -325,15 +325,7 @@ async function workerLogin(){
   });
   let data={};try{data=await response.json()}catch(e){}
   if(!response.ok)throw new Error(data.error||data.message||"লগইন ব্যর্থ হয়েছে।");
-function copyWorkerUID(){
- const uid=el("workerAccountUid").textContent;
- if(!uid||uid==="—"){
-  alert("UID পাওয়া যায়নি। আবার লগইন করুন।");
-  return;
- }
- navigator.clipboard.writeText(uid)
- .then(()=>alert("UID কপি হয়েছে"))
- .catch(()=>alert("UID কপি করা যায়নি"));
+
  }  if(!data.token||!data.staff)throw new Error("সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি।");
   if(data.staff.role!=="worker")throw new Error("এটি Worker অ্যাকাউন্ট নয়।");
   localStorage.setItem("bdEarnStaffToken",data.token);
@@ -342,7 +334,17 @@ function copyWorkerUID(){
  }catch(err){
   setMessage("workerMessage",err.message||"সার্ভারে সংযোগ করা যায়নি।");
  }finally{btn.disabled=false}
-}
+} 
+  function copyWorkerUID(){
+ const uid=el("workerAccountUid").textContent;
+ if(!uid||uid==="—"){
+  alert("UID পাওয়া যায়নি। আবার লগইন করুন।");
+  return;
+ }
+ navigator.clipboard.writeText(uid)
+ .then(()=>alert("UID কপি হয়েছে"))
+ .catch(()=>alert("UID কপি করা যায়নি"));
+  }
 
 /* WORKER PAGE NAVIGATION */
 function showWorkerPage(page){
