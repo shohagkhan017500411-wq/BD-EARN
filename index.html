@@ -122,7 +122,15 @@ button:disabled{opacity:.55}
 
 <section id="workerInboxPage" class="hidden">
 <div class="page-header"><button class="secondary" onclick="closeWorkerInbox()">←</button><h2>Inbox</h2></div>
-<div class="card"><div class="inbox-empty"><div class="inbox-icon">📥</div><h3>No messages yet</h3><p>Admin messages will appear here.</p></div></div>
+<div class="card">
+  <div id="workerInboxMessages">
+    <div class="inbox-empty">
+      <div class="inbox-icon">📥</div>
+      <h3>No messages yet</h3>
+      <p>Admin messages will appear here.</p>
+    </div>
+  </div>
+</div>
 </section>
 
 <section id="workerSupportPage" class="hidden">
