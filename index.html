@@ -392,8 +392,10 @@ function showWorkerPage(page){
  };
 
  if(tabs[page])el(tabs[page]).classList.add("active");
-  if(page === "income") loadWorkerWithdrawHistory();
- closeWithdraw();
+  if(page === "income"){
+  loadWorkerWithdrawHistory();
+  loadWorkerWallet();
+  }
  }
 function openWorkerInbox(){showWorkerPage("inbox")}
 function closeWorkerInbox(){showWorkerPage("home")}
