@@ -144,7 +144,10 @@ button:disabled{opacity:.55}
 <span class="status">Pending</span><p>মাস শেষে অ্যাডমিন পেমেন্ট পাঠাবেন।</p>
 <button class="full" onclick="openWithdraw()">টাকা তুলুন</button>
 </div>
-<div class="card"><h3>Payment History</h3><div class="empty">No payment history yet.</div></div>
+<div class="card">
+  <h3>Withdraw History</h3>
+  <div id="workerWithdrawHistory" class="empty">লোড হচ্ছে...</div>
+</div>
 <div id="workerWithdrawPage" class="card hidden">
 <div class="page-header"><button class="secondary" onclick="closeWithdraw()">←</button><h2>Withdraw Money</h2></div>
 <div class="field"><label>Payment Method</label><select id="withdrawMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option></select></div>
