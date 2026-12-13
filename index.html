@@ -424,7 +424,18 @@ async function staffWithdrawRequest(path, options = {}) {
 
   return data;
 }
+async function loadWorkerWallet(){
+  const balance=el("workerWalletBalance");
+  if(!balance)return;
 
+  try{
+    const data=await staffWithdrawRequest("/api/worker/wallet");
+    balance.textContent="৳"+Number(data.balance||0).toLocaleString("en-BD");
+  }catch(error){
+    balance.textContent="৳ —";
+    console.error(error);
+  }
+  }
 async function openWithdraw() {
   el("workerWithdrawPage").classList.remove("hidden");
   await loadWorkerWithdrawHistory();
