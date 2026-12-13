@@ -387,6 +387,7 @@ async function openWithdraw() {
   await loadWorkerWithdrawHistory();
 }
 
+  if(page === "income") loadWorkerWithdrawHistory();
 function closeWithdraw() {
   el("workerWithdrawPage").classList.add("hidden");
 }
