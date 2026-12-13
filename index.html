@@ -435,14 +435,53 @@ async function submitWithdraw() {
   }
 }
 
+function escapeWorkerWithdrawText(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
 async function loadWorkerWithdrawHistory() {
+  const box = el("workerWithdrawHistory");
+  if (!box) return;
+
+  box.innerHTML = "লোড হচ্ছে...";
+
   try {
     const data = await staffWithdrawRequest("/api/worker/withdrawals");
-    console.log("Withdraw History:", data.withdrawals || []);
+    const rows = Array.isArray(data)
+      ? data
+      : (data.withdrawals || data.data || []);
+
+    if (!Array.isArray(rows) || rows.length === 0) {
+      box.innerHTML = "এখনো কোনো Withdraw Request নেই।";
+      return;
+    }
+
+    box.className = "";
+    box.innerHTML = rows.map(item => {
+      const status = String(item.status || "pending").toLowerCase();
+      const label = status === "approved" ? "Approved"
+        : status === "rejected" ? "Rejected" : "Pending";
+
+      return `
+        <div class="job">
+          <div class="jobtop">
+            <strong>${escapeWorkerWithdrawText(item.payment_method || "—")}</strong>
+            <span class="status">${label}</span>
+          </div>
+          <p>Account: ${escapeWorkerWithdrawText(item.account_number || "—")}</p>
+          <div class="amount">৳${escapeWorkerWithdrawText(item.amount ?? "—")}</div>
+          <div class="muted">Date: ${escapeWorkerWithdrawText(item.created_at || "—")}</div>
+        </div>
+      `;
+    }).join("");
+
   } catch (error) {
-    console.log("Withdraw history:", error.message);
+    box.className = "error";
+    box.textContent = "History লোড হয়নি: " + error.message;
   }
- }
+}
 
 /* WORKER LOGOUT */
 function workerLogout(){
