@@ -350,6 +350,7 @@ function showWorkerPage(page){
  };
 
  if(tabs[page])el(tabs[page]).classList.add("active");
+  if(page === "income") loadWorkerWithdrawHistory();
  closeWithdraw();
  }
 function openWorkerInbox(){showWorkerPage("inbox")}
@@ -387,7 +388,6 @@ async function openWithdraw() {
   await loadWorkerWithdrawHistory();
 }
 
-  if(page === "income") loadWorkerWithdrawHistory();
 function closeWithdraw() {
   el("workerWithdrawPage").classList.add("hidden");
 }
