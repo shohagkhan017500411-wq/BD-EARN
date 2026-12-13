@@ -443,13 +443,6 @@ async function loadWorkerWithdrawHistory() {
     console.log("Withdraw history:", error.message);
   }
  }
-function submitWithdraw(){
- const number=el("withdrawNumber").value.trim();
- const amount=Number(el("withdrawAmount").value);
- if(!validMobile(number)){setMessage("withdrawMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");return}
- if(!Number.isFinite(amount)||amount<=0){setMessage("withdrawMessage","সঠিক টাকার পরিমাণ লিখুন।");return}
- setMessage("withdrawMessage","Withdraw API এখনো সংযুক্ত করা হয়নি। কোনো টাকা তোলার অনুরোধ পাঠানো হয়নি।","muted");
-}
 
 /* WORKER LOGOUT */
 function workerLogout(){
