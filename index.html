@@ -312,30 +312,45 @@ async function workerLogin(){
  const mobile=el("workerMobile").value.trim();
  const password=el("workerPassword").value;
  const btn=el("workerLoginBtn");
+
  if(!validMobile(mobile)){
-  setMessage("workerMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");return;
+  setMessage("workerMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
+  return;
  }
- if(!password){setMessage("workerMessage","পাসওয়ার্ড লিখুন।");return}
+ if(!password){
+  setMessage("workerMessage","পাসওয়ার্ড লিখুন।");
+  return;
+ }
+
  btn.disabled=true;
  setMessage("workerMessage","সার্ভারে লগইন যাচাই হচ্ছে...","muted");
+
  try{
   const response=await fetch(API+"/api/staff/login",{
-   method:"POST",headers:{"Content-Type":"application/json"},
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
    body:JSON.stringify({mobile,password})
   });
-  let data={};try{data=await response.json()}catch(e){}
-  if(!response.ok)throw new Error(data.error||data.message||"লগইন ব্যর্থ হয়েছে।");
 
- }  if(!data.token||!data.staff)throw new Error("সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি।");
-  if(data.staff.role!=="worker")throw new Error("এটি Worker অ্যাকাউন্ট নয়।");
+  let data={};
+  try{data=await response.json()}catch(e){}
+
+  if(!response.ok)throw new Error(data.error||data.message||"লগইন ব্যর্থ হয়েছে।");
+  if(!data.token||!data.staff)throw new Error("সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি।");
+  if(data.staff.role!=="worker")throw new Error("এটি Worker অ্যাকাউন্ট নয়。");
+
   localStorage.setItem("bdEarnStaffToken",data.token);
   localStorage.setItem("bdEarnStaff",JSON.stringify(data.staff));
   showWorkerDashboard(data.staff);
+
  }catch(err){
   setMessage("workerMessage",err.message||"সার্ভারে সংযোগ করা যায়নি।");
- }finally{btn.disabled=false}
-} 
-  function copyWorkerUID(){
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+function copyWorkerUID(){
  const uid=el("workerAccountUid").textContent;
  if(!uid||uid==="—"){
   alert("UID পাওয়া যায়নি। আবার লগইন করুন।");
