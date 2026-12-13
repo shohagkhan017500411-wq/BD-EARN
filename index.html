@@ -299,7 +299,9 @@ function showWorkerDashboard(staff){
  el("workerView").classList.remove("hidden");
  el("workerWelcome").textContent="Welcome, "+(staff.name||"Worker");
  el("workerAccountName").textContent=staff.name||"—";
- el("workerAccountMobile").textContent=staff.mobile||"—";
+el("workerAccountUid").textContent=staff.uid||"—";
+el("workerAccountMobile").textContent=staff.mobile||"—";
+el("workerAccountGroup").textContent=staff.group||"Not Assigned";
  showWorkerPage("home");
 }
 
