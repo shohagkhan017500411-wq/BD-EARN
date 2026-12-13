@@ -404,7 +404,37 @@ function showWorkerPage(page){
   loadWorkerWithdrawHistory();
   loadWorkerWallet();
   }
- }
+ } 
+  async function loadWorkerInbox(){
+  const box=el("workerInboxMessages");
+  if(!box)return;
+
+  box.textContent="Loading...";
+
+  try{
+    const data=await staffWithdrawRequest("/api/worker/inbox");
+    const rows=data.messages||[];
+
+    if(!rows.length){
+      box.innerHTML='<div class="inbox-empty"><div class="inbox-icon">📥</div><h3>No messages yet</h3><p>Admin messages will appear here.</p></div>';
+      return;
+    }
+
+    box.innerHTML=rows.map(item=>`
+      <div class="job">
+        <div class="jobtop">
+          <strong>${escapeWorkerWithdrawText(item.title||"Message")}</strong>
+          <span class="status">${Number(item.is_read)===1?"Read":"New"}</span>
+        </div>
+        <p>${escapeWorkerWithdrawText(item.body||"")}</p>
+        <div class="muted">${escapeWorkerWithdrawText(item.created_at||"")}</div>
+      </div>
+    `).join("");
+
+  }catch(error){
+    box.textContent="Inbox লোড হয়নি: "+error.message;
+  }
+   }
 function openWorkerInbox(){showWorkerPage("inbox")}
 function closeWorkerInbox(){showWorkerPage("home")}
 function openWorkerSupport(){showWorkerPage("support")}
