@@ -435,7 +435,10 @@ function showWorkerPage(page){
     box.textContent="Inbox লোড হয়নি: "+error.message;
   }
    }
-function openWorkerInbox(){showWorkerPage("inbox")}
+function openWorkerInbox(){
+  showWorkerPage("inbox");
+  loadWorkerInbox();
+  }
 function closeWorkerInbox(){showWorkerPage("home")}
 function openWorkerSupport(){showWorkerPage("support")}
 function closeWorkerSupport(){showWorkerPage("home")}
