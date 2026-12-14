@@ -1,0 +1,19 @@
+{
+  "name": "BD EARN",
+  "short_name": "BD EARN",
+  "description": "BD EARN Worker Portal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "file_00000000873082119a2eaae6ecb99ede.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
