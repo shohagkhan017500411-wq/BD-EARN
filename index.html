@@ -573,7 +573,15 @@ function workerLogout(){
   localStorage.removeItem("bdEarnStaffToken");
   localStorage.removeItem("bdEarnStaff");
  }
-})();
+})();  
+ /* PWA SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("BD EARN PWA Ready"))
+      .catch(error => console.error("PWA Error:", error));
+  });
+ }
 </script>
 </body>
   </html>
