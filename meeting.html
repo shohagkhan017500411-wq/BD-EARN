@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD EARN - Meeting</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#f3f5f9;
+ font-family:Arial,sans-serif;
+ color:#172033;
+}
+.container{
+ max-width:500px;
+ margin:25px auto;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:16px;
+ box-shadow:0 5px 20px #00000010;
+}
+.header{text-align:center;margin-bottom:25px}
+.logo{font-size:48px}
+h2{margin:8px 0}
+.field{margin:18px 0}
+label{
+ display:block;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+.value{
+ background:#f2f5fa;
+ padding:14px;
+ border-radius:9px;
+ overflow-wrap:anywhere;
+}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:#1769e0;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{
+ background:#aab3c1;
+ cursor:not-allowed;
+}
+.message{
+ text-align:center;
+ color:#64748b;
+ font-size:13px;
+ margin-top:15px;
+}
+.refresh{
+ background:#e8efff;
+ color:#1769e0;
+ margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<div class="header">
+ <div class="logo">📹</div>
+ <h2>BD EARN MEETING</h2>
+ <p>আপনার টিম মিটিংয়ের তথ্য</p>
+</div>
+
+<div class="field">
+ <label>Meeting Name</label>
+ <div class="value" id="meetingName">লোড হচ্ছে...</div>
+</div>
+
+<div class="field">
+ <label>Date & Time</label>
+ <div class="value" id="meetingDateTime">লোড হচ্ছে...</div>
+</div>
+
+<div class="field">
+ <label>Meeting Code</label>
+ <div class="value" id="meetingCode">লোড হচ্ছে...</div>
+</div>
+
+<div class="field">
+ <label>Meeting Status</label>
+ <div class="value" id="meetingStatus">লোড হচ্ছে...</div>
+</div>
+
+<button id="copyBtn" disabled onclick="copyCode()">
+ 📋 COPY MEETING CODE
+</button>
+
+<button class="refresh" onclick="loadMeeting()">
+ ↻ REFRESH
+</button>
+
+<div class="message" id="message">
+Admin মিটিং তৈরি করলে এখানে দেখা যাবে।
+</div>
+
+</div>
+</div>
+
+<script>
+const API =
+"https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/meeting-admin";
+
+const PUBLIC_KEY =
+"sb_publishable_ISi7FR-90M69mCiWfAy89Q_HOcxxeyA";
+
+let selectedMeeting = null;
+
+const $ = id => document.getElementById(id);
+
+async function loadMeeting(){
+
+ $("copyBtn").disabled = true;
+ $("meetingName").textContent = "লোড হচ্ছে...";
+ $("meetingDateTime").textContent = "লোড হচ্ছে...";
+ $("meetingCode").textContent = "লোড হচ্ছে...";
+ $("meetingStatus").textContent = "লোড হচ্ছে...";
+
+ try{
+
+  const response = await fetch(API,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":PUBLIC_KEY
+   },
+   body:JSON.stringify({
+    action:"public_list"
+   })
+  });
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "তথ্য পাওয়া যায়নি");
+  }
+
+  const now = Date.now();
+
+  const meetings = (data.meetings || [])
+   .filter(m =>
+    m.is_active === true &&
+    new Date(m.ends_at).getTime() > now
+   )
+   .sort((a,b)=>
+    new Date(a.starts_at)-new Date(b.starts_at)
+   );
+
+  if(!meetings.length){
+
+   selectedMeeting = null;
+   $("meetingName").textContent = "এখনো কোনো মিটিং নেই";
+   $("meetingDateTime").textContent = "Admin-এর অপেক্ষায়";
+   $("meetingCode").textContent = "—";
+   $("meetingStatus").textContent = "কোনো সক্রিয় মিটিং নেই";
+   $("message").textContent = "Admin মিটিং তৈরি করলে এখানে দেখা যাবে।";
+   return;
+  }
+
+  selectedMeeting = meetings[0];
+
+  const start = new Date(selectedMeeting.starts_at);
+  const end = new Date(selectedMeeting.ends_at);
+
+  const active =
+   now >= start.getTime() &&
+   now < end.getTime();
+
+  $("meetingName").textContent =
+   selectedMeeting.meeting_name || "BD EARN Meeting";
+
+  $("meetingDateTime").textContent =
+   start.toLocaleString("bn-BD") +
+   " - " +
+   end.toLocaleString("bn-BD");
+
+  $("meetingCode").textContent =
+   selectedMeeting.meeting_code || "কোড নেই";
+
+  $("meetingStatus").textContent =
+   active ? "🟢 মিটিং চলছে" : "🕒 মিটিং শুরু হওয়ার অপেক্ষায়";
+
+  $("copyBtn").disabled =
+   !active || !selectedMeeting.meeting_code;
+
+  $("message").textContent =
+   active
+   ? "মিটিং কোড কপি করে ব্যবহার করুন।"
+   : "মিটিং শুরু হলে কোড কপি করতে পারবেন।";
+
+ }catch(error){
+
+  selectedMeeting = null;
+  $("meetingName").textContent = "সংযোগ করা যায়নি";
+  $("meetingDateTime").textContent = "আবার চেষ্টা করুন";
+  $("meetingCode").textContent = "—";
+  $("meetingStatus").textContent = "Connection Error";
+  $("message").textContent = error.message;
+
+ }
+}
+
+async function copyCode(){
+
+ if(!selectedMeeting || !selectedMeeting.meeting_code) return;
+
+ try{
+  await navigator.clipboard.writeText(
+   selectedMeeting.meeting_code
+  );
+  $("message").textContent = "Meeting Code কপি হয়েছে।";
+ }catch(error){
+  $("message").textContent =
+   "Meeting Code: " + selectedMeeting.meeting_code;
+ }
+}
+
+loadMeeting();
+setInterval(loadMeeting,30000);
+</script>
+
+</body>
+</html>
