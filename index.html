@@ -344,13 +344,16 @@ function showWorkerDashboard(staff){
  showWorkerPage("home");
 }
 
-function showWorkerPage(page){
+function showWorkerPage(page){ 
  const pages={
   home:"workerHomePage",
   inbox:"workerInboxPage",
   support:"workerSupportPage",
   income:"workerIncomePage",
-  meeting:"workerMeetingPage",
+  if(page==="meeting"){
+  window.location.href="./meeting.html";
+  return;
+  }
   account:"workerAccountPage"
  };
 
