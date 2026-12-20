@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>BD EARN - More Options</title>
+
+<style>
+:root{
+--bg:#0b1220;
+--panel:#121d2e;
+--line:#26364d;
+--text:#f4f7fb;
+--muted:#9eacc0;
+--brand:#32d49a;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+.wrap{
+max-width:560px;
+margin:auto;
+padding:18px 15px 40px;
+}
+.header{
+display:flex;
+align-items:center;
+gap:14px;
+margin:8px 0 25px;
+}
+.back{
+width:44px;
+height:44px;
+border-radius:12px;
+border:1px solid var(--line);
+background:var(--panel);
+color:white;
+font-size:23px;
+}
+.logo{
+width:43px;
+height:43px;
+border-radius:13px;
+background:var(--brand);
+color:#071a17;
+display:grid;
+place-items:center;
+font-weight:900;
+}
+h1{font-size:21px;margin:0}
+.subtitle{color:var(--muted);font-size:13px;margin-top:4px}
+h2{font-size:20px;margin:0 0 16px}
+.option{
+width:100%;
+display:flex;
+align-items:center;
+gap:14px;
+padding:17px;
+margin:12px 0;
+border:1px solid var(--line);
+border-radius:16px;
+background:var(--panel);
+color:var(--text);
+text-align:left;
+font-size:16px;
+font-weight:700;
+}
+.option:active{background:#1b3044}
+.icon{
+width:45px;
+height:45px;
+display:grid;
+place-items:center;
+border-radius:13px;
+background:#1b3044;
+font-size:24px;
+}
+.arrow{
+margin-left:auto;
+color:var(--muted);
+font-size:22px;
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<div class="header">
+<button class="back" onclick="goBack()">←</button>
+<div class="logo">BE</div>
+<div>
+<h1>BD EARN</h1>
+<div class="subtitle">Worker Portal</div>
+</div>
+</div>
+
+<h2>More Options</h2>
+
+<button class="option" onclick="openOption('leaderboard')">
+<span class="icon">🏆</span>
+<span>Leaderboard</span>
+<span class="arrow">›</span>
+</button>
+
+<button class="option" onclick="openOption('premium')">
+<span class="icon">💎</span>
+<span>Premium Member</span>
+<span class="arrow">›</span>
+</button>
+
+<button class="option" onclick="openOption('admin')">
+<span class="icon">👨‍💼</span>
+<span>Admin</span>
+<span class="arrow">›</span>
+</button>
+
+<button class="option" onclick="openOption('official')">
+<span class="icon">⭐</span>
+<span>Official</span>
+<span class="arrow">›</span>
+</button>
+
+</main>
+
+<script>
+function goBack(){
+window.location.href="./index.html";
+}
+
+function openOption(page){
+alert("এই পেজটি শীঘ্রই চালু হবে।");
+}
+</script>
+
+</body>
+</html>
