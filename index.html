@@ -170,7 +170,10 @@ button:disabled{opacity:.55}
 </div>
 <div class="field"><button class="full" onclick="alert('WhatsApp link will be connected later.')">WhatsApp Support</button></div>
 <div class="field"><button class="secondary full" onclick="alert('Telegram link will be connected later.')">Telegram Support</button></div>
-<div class="field">
+<div class="field"> 
+  <div id="supportChatMessages" style="max-height:300px;overflow-y:auto;margin:12px 0;padding:10px;background:#f5f5f5;border-radius:10px">
+  <p style="text-align:center;color:#777">মেসেজ লোড হচ্ছে...</p>
+  </div>
 <label for="supportMessage">Send a Message</label>
 <textarea id="supportMessage" placeholder="Write your problem here..."></textarea>
 </div>
