@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827"> 
- <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.json">
 <title>BD EARN - Worker Portal</title>
 
 <style>
@@ -65,558 +65,781 @@ button:disabled{opacity:.55}
 <main class="wrap">
 
 <div class="brand">
-  <img class="logo" src="bd-earn-512.png" alt="BD EARN Logo">
-  <div>
-    <h1>BD EARN</h1>
-    <div class="muted">Worker Portal</div>
-  </div>
+<img class="logo" src="bd-earn-512.png" alt="BD EARN Logo">
+<div>
+<h1>BD EARN</h1>
+<div class="muted">Worker Portal</div>
+</div>
 </div>
 
 <!-- WORKER LOGIN -->
 <section id="workerLoginView">
- <div class="card">
-  <div style="text-align:center;margin:15px 0 25px">
-   <h2>BD EARN</h2>
-   <p>কর্মজীবী পোর্টাল</p>
-  </div>
-  <h2>Worker Login</h2>
-  <p>মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
-  <div class="field">
-   <label for="workerMobile">মোবাইল নম্বর</label>
-   <input id="workerMobile" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
-  </div>
-  <div class="field">
-   <label for="workerPassword">পাসওয়ার্ড</label>
-   <input id="workerPassword" type="password" placeholder="আপনার পাসওয়ার্ড">
-  </div>
-  <button id="workerLoginBtn" class="full" onclick="workerLogin()">লগইন করুন</button>
-  <p id="workerMessage" aria-live="polite"></p>
- </div>
+<div class="card">
+<div style="text-align:center;margin:15px 0 25px">
+<h2>BD EARN</h2>
+<p>কর্মজীবী পোর্টাল</p>
+</div>
+<h2>Worker Login</h2>
+<p>মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+<div class="field">
+<label for="workerMobile">মোবাইল নম্বর</label>
+<input id="workerMobile" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+</div>
+<div class="field">
+<label for="workerPassword">পাসওয়ার্ড</label>
+<input id="workerPassword" type="password" placeholder="আপনার পাসওয়ার্ড">
+</div>
+<button id="workerLoginBtn" class="full" onclick="workerLogin()">লগইন করুন</button>
+<p id="workerMessage" aria-live="polite"></p>
+</div>
 </section>
 
 <!-- WORKER DASHBOARD -->
 <section id="workerView" class="hidden">
 
- <section id="workerHomePage">
-  <div class="worker-header">
-   <button onclick="openWorkerSupport()" aria-label="Support">🎧</button>
-   <div class="worker-header-title">BD EARN</div>
-   <button onclick="openWorkerInbox()" aria-label="Inbox">✉</button>
-  </div>
-  <div style="margin-bottom:18px">
-   <h2 id="workerWelcome">Welcome</h2>
-   <p>Choose your work category</p>
-  </div>
-  <div class="category-grid">
-   <div class="category-card"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600" alt="Website Design"><div>Website Design</div></div>
-   <div class="category-card"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600" alt="Video Editing"><div>Video Editing</div></div>
-   <div class="category-card"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600" alt="Logo Design"><div>Logo Design</div></div>
-   <div class="category-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="Google Ads"><div>Google Ads</div></div>
-   <div class="category-card"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600" alt="Facebook Ads"><div>Facebook Ads</div></div> 
-   <!-- NEW EARNING CATEGORIES -->
+<section id="workerHomePage">
+<div class="worker-header">
+<button onclick="openWorkerSupport()" aria-label="Support">🎧</button>
+<div class="worker-header-title">BD EARN</div>
+<button onclick="openWorkerInbox()" aria-label="Inbox">✉</button>
+</div>
+
+<div style="margin-bottom:18px">
+<h2 id="workerWelcome">Welcome</h2>
+<p>Choose your work category</p>
+</div>
+
+<div class="category-grid">
+<div class="category-card"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600" alt="Website Design"><div>Website Design</div></div>
+<div class="category-card"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600" alt="Video Editing"><div>Video Editing</div></div>
+<div class="category-card"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600" alt="Logo Design"><div>Logo Design</div></div>
+<div class="category-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="Google Ads"><div>Google Ads</div></div>
+<div class="category-card"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600" alt="Facebook Ads"><div>Facebook Ads</div></div>
 
 <div class="category-card" onclick="window.location.href='./video-earning.html'">
-  <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=600" alt="Video Watching">
-  <div>🎬 ভিডিও দেখে আয়</div>
+<img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=600" alt="Video Watching">
+<div>🎬 ভিডিও দেখে আয়</div>
 </div>
 
 <div class="category-card" onclick="window.location.href='./post-like.html'">
-  <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600" alt="Post Like">
-  <div>❤️ পোস্টে Like দিন</div>
+<img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600" alt="Post Like">
+<div>❤️ পোস্টে Like দিন</div>
 </div>
 
 <div class="category-card" onclick="window.location.href='./follow-task.html'">
-  <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=600" alt="Follow">
-  <div>👥 Follow করুন</div>
+<img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=600" alt="Follow">
+<div>👥 Follow করুন</div>
 </div>
 
 <div class="category-card" onclick="window.location.href='./survey-task.html'">
-  <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600" alt="Survey">
-  <div>📝 Survey পূরণ</div>
+<img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600" alt="Survey">
+<div>📝 Survey পূরণ</div>
 </div>
 
 <div class="category-card" onclick="window.location.href='./app-testing.html'">
-  <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9?w=600" alt="App Testing">
-  <div>📱 App Testing</div>
+<img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9?w=600" alt="App Testing">
+<div>📱 App Testing</div>
+</div>
+</div>
+</section>
+
+<!-- INBOX -->
+<section id="workerInboxPage" class="hidden">
+<div class="page-header">
+<button class="secondary" onclick="closeWorkerInbox()">←</button>
+<h2>Inbox</h2>
+</div>
+<div class="card">
+<div id="workerInboxMessages">
+<div class="inbox-empty">📥<h3>No messages yet</h3><p>Admin messages will appear here.</p></div>
+</div>
+</div>
+</section>
+
+<!-- SUPPORT -->
+<section id="workerSupportPage" class="hidden">
+<div class="page-header">
+<button class="secondary" onclick="closeWorkerSupport()">←</button>
+<h2>Support</h2>
+</div>
+<div class="card">
+<div style="text-align:center;padding:15px">
+<div style="font-size:48px">🎧</div>
+<h2>How can we help you?</h2>
+<p>Contact our support team.</p>
+</div>
+<div class="field"><button class="full" onclick="alert('WhatsApp link will be connected later.')">WhatsApp Support</button></div>
+<div class="field"><button class="secondary full" onclick="alert('Telegram link will be connected later.')">Telegram Support</button></div>
+<div class="field">
+<label for="supportMessage">Send a Message</label>
+<textarea id="supportMessage" placeholder="Write your problem here..."></textarea>
+</div>
+<button class="full" onclick="sendSupportMessage()">Send Message</button>
+<p id="supportMessageStatus"></p>
+</div>
+</section>
+
+<!-- INCOME -->
+<section id="workerIncomePage" class="hidden">
+<h2>Income</h2>
+<div class="card">
+<div class="muted">Available Balance</div>
+<h2 id="workerWalletBalance">৳0</h2>
+<p>Admin-এর নিশ্চিত করা পেমেন্ট</p>
+<div class="muted">Monthly Income</div>
+<h2 id="workerMonthlyIncome">৳ —</h2>
+<span class="status">Pending</span>
+<p>মাস শেষে অ্যাডমিন পেমেন্ট পাঠাবেন।</p>
+<button class="full" onclick="openWithdraw()">টাকা তুলুন</button>
+</div>
+<div class="card">
+<h3>Withdraw History</h3>
+<div id="workerWithdrawHistory" class="empty">লোড হচ্ছে...</div>
 </div>
 
-<!-- END NEW CATEGORIES -->
-  </div>
- </section>
+<div id="workerWithdrawPage" class="card hidden">
+<div class="page-header">
+<button class="secondary" onclick="closeWithdraw()">←</button>
+<h2>Withdraw Money</h2>
+</div>
+<div class="field">
+<label>Payment Method</label>
+<select id="withdrawMethod">
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="Rocket">Rocket</option>
+</select>
+</div>
+<div class="field">
+<label>Account Number</label>
+<input id="withdrawNumber" inputmode="numeric" maxlength="11" placeholder="মোবাইল নম্বর">
+</div>
+<div class="field">
+<label>Amount</label>
+<input id="withdrawAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
+</div>
+<button class="full" onclick="submitWithdraw()">Withdraw Request</button>
+<p id="withdrawMessage"></p>
+</div>
+</section>
 
- <!-- INBOX -->
- <section id="workerInboxPage" class="hidden">
-  <div class="page-header">
-   <button class="secondary" onclick="closeWorkerInbox()">←</button>
-   <h2>Inbox</h2>
-  </div>
-  <div class="card"><div id="workerInboxMessages">
-   <div class="inbox-empty">📥<h3>No messages yet</h3><p>Admin messages will appear here.</p></div>
-  </div></div>
- </section>
+<!-- MEETING -->
+<section id="workerMeetingPage" class="hidden">
+<div class="card">
+<div style="text-align:center;padding:15px">
+<div style="font-size:48px">📹</div>
+<h2>Meeting</h2>
+<p>আপনার টিম মিটিংয়ের তথ্য এখানে দেখুন।</p>
+</div>
+<div class="field">
+<label>Meeting Name</label>
+<div class="notice" id="meetingName">এখনো কোনো মিটিং যোগ করা হয়নি।</div>
+</div>
+<div class="field">
+<label>Date & Time</label>
+<div class="notice" id="meetingDateTime">Admin তারিখ ও সময় যোগ করবেন।</div>
+</div>
+<div class="field">
+<label>Meeting Link</label>
+<div class="notice" id="meetingLinkText">Google Meet লিংক পাওয়া যায়নি।</div>
+</div>
+<button id="joinMeetingBtn" class="full" disabled>📹 Join Meeting</button>
+<p class="muted">Admin মিটিংয়ের লিংক যোগ করলে বাটন চালু হবে।</p>
+</div>
+</section>
 
- <!-- SUPPORT -->
- <section id="workerSupportPage" class="hidden">
-  <div class="page-header">
-   <button class="secondary" onclick="closeWorkerSupport()">←</button>
-   <h2>Support</h2>
-  </div>
-  <div class="card">
-   <div style="text-align:center;padding:15px">
-    <div style="font-size:48px">🎧</div>
-    <h2>How can we help you?</h2>
-    <p>Contact our support team.</p>
-   </div>
-   <div class="field"><button class="full" onclick="alert('WhatsApp link will be connected later.')">WhatsApp Support</button></div>
-   <div class="field"><button class="secondary full" onclick="alert('Telegram link will be connected later.')">Telegram Support</button></div>
-   <div class="field">
-    <label for="supportMessage">Send a Message</label>
-    <textarea id="supportMessage" placeholder="Write your problem here..."></textarea>
-   </div>
-   <button class="full" onclick="sendSupportMessage()">Send Message</button>
-   <p id="supportMessageStatus"></p>
-  </div>
- </section>
+<!-- PROFILE -->
+<section id="workerAccountPage" class="hidden">
+<div class="card">
+<h2>My Profile</h2>
+<div style="text-align:center;margin:20px 0">
+<div class="logo" style="margin:auto;width:76px;height:76px;border-radius:50%;font-size:25px">BE</div>
+<h2 id="workerAccountName">—</h2>
+<p>UID: <strong id="workerAccountUid">—</strong>
+<button onclick="copyWorkerUID()">Copy</button>
+</p>
+<p id="workerAccountMobile">—</p>
+</div>
+<div class="field"><label>Account Type</label><div class="notice">Worker</div></div>
+<div class="field"><label>Account Status</label><div class="notice">Active</div></div>
+<div class="field"><label>My Group</label><div class="notice" id="workerAccountGroup">Not Assigned</div></div>
+<button class="danger full" onclick="workerLogout()">লগআউট</button>
+</div>
+</section>
 
- <!-- INCOME -->
- <section id="workerIncomePage" class="hidden">
-  <h2>Income</h2>
-  <div class="card">
-   <div class="muted">Available Balance</div>
-   <h2 id="workerWalletBalance">৳0</h2>
-   <p>Admin-এর নিশ্চিত করা পেমেন্ট</p>
-   <div class="muted">Monthly Income</div>
-   <h2 id="workerMonthlyIncome">৳ —</h2>
-   <span class="status">Pending</span>
-   <p>মাস শেষে অ্যাডমিন পেমেন্ট পাঠাবেন।</p>
-   <button class="full" onclick="openWithdraw()">টাকা তুলুন</button>
-  </div>
-  <div class="card">
-   <h3>Withdraw History</h3>
-   <div id="workerWithdrawHistory" class="empty">লোড হচ্ছে...</div>
-  </div>
-  <div id="workerWithdrawPage" class="card hidden">
-   <div class="page-header">
-    <button class="secondary" onclick="closeWithdraw()">←</button>
-    <h2>Withdraw Money</h2>
-   </div>
-   <div class="field">
-    <label>Payment Method</label>
-    <select id="withdrawMethod">
-     <option value="bKash">bKash</option>
-     <option value="Nagad">Nagad</option>
-     <option value="Rocket">Rocket</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>Account Number</label>
-    <input id="withdrawNumber" inputmode="numeric" maxlength="11" placeholder="মোবাইল নম্বর">
-   </div>
-   <div class="field">
-    <label>Amount</label>
-    <input id="withdrawAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
-   </div>
-   <button class="full" onclick="submitWithdraw()">Withdraw Request</button>
-   <p id="withdrawMessage"></p>
-  </div>
- </section>
-
- <!-- MEETING -->
- <section id="workerMeetingPage" class="hidden">
-  <div class="card">
-   <div style="text-align:center;padding:15px">
-    <div style="font-size:48px">📹</div>
-    <h2>Meeting</h2>
-    <p>আপনার টিম মিটিংয়ের তথ্য এখানে দেখুন।</p>
-   </div>
-   <div class="field">
-    <label>Meeting Name</label>
-    <div class="notice" id="meetingName">এখনো কোনো মিটিং যোগ করা হয়নি।</div>
-   </div>
-   <div class="field">
-    <label>Date & Time</label>
-    <div class="notice" id="meetingDateTime">Admin তারিখ ও সময় যোগ করবেন।</div>
-   </div>
-   <div class="field">
-    <label>Meeting Link</label>
-    <div class="notice" id="meetingLinkText">Google Meet লিংক পাওয়া যায়নি।</div>
-   </div>
-   <button id="joinMeetingBtn" class="full" disabled>📹 Join Meeting</button>
-   <p class="muted">Admin মিটিংয়ের লিংক যোগ করলে বাটন চালু হবে।</p>
-  </div>
- </section>
-
- <!-- PROFILE -->
- <section id="workerAccountPage" class="hidden">
-  <div class="card">
-   <h2>My Profile</h2>
-   <div style="text-align:center;margin:20px 0">
-    <div class="logo" style="margin:auto;width:76px;height:76px;border-radius:50%;font-size:25px">BE</div>
-    <h2 id="workerAccountName">—</h2>
-    <p>UID: <strong id="workerAccountUid">—</strong>
-     <button onclick="copyWorkerUID()">Copy</button>
-    </p>
-    <p id="workerAccountMobile">—</p>
-   </div>
-   <div class="field"><label>Account Type</label><div class="notice">Worker</div></div>
-   <div class="field"><label>Account Status</label><div class="notice">Active</div></div>
-   <div class="field"><label>My Group</label><div class="notice" id="workerAccountGroup">Not Assigned</div></div>
-   <button class="danger full" onclick="workerLogout()">লগআউট</button>
-  </div>
- </section>
-
- <nav class="worker-tabs">
-  <button id="workerTabHome" class="active" onclick="showWorkerPage('home')" aria-label="Home">⌂</button>
-  <button id="workerTabIncome" onclick="showWorkerPage('income')" aria-label="Income">🏦</button>
-  <button id="workerTabMeeting" onclick="showWorkerPage('meeting')" aria-label="Meeting">📹</button>
-  <button id="workerTabProfile" onclick="showWorkerPage('account')" aria-label="Profile">♙</button>
- </nav>
+<nav class="worker-tabs">
+<button id="workerTabHome" class="active" onclick="showWorkerPage('home')" aria-label="Home">⌂</button>
+<button id="workerTabIncome" onclick="showWorkerPage('income')" aria-label="Income">🏦</button>
+<button id="workerTabMeeting" onclick="showWorkerPage('meeting')" aria-label="Meeting">📹</button>
+<button id="workerTabProfile" onclick="showWorkerPage('account')" aria-label="Profile">♙</button>
+</nav>
 </section>
 </main>
 
 <script>
 const API="https://bd-earn-api.shohagkhan017500411.workers.dev";
-let currentStaff=null;
+const PUSH_API="https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/meeting-push";
 
-function el(id){return document.getElementById(id)}
+let currentStaff=null;
+let meetingPushSetupRunning=false;
+
+function el(id){
+return document.getElementById(id);
+}
 
 function setMessage(id,text,type="error"){
- const node=el(id);
- if(!node)return;
- node.textContent=text;
- node.className=type;
+const node=el(id);
+if(!node)return;
+node.textContent=text;
+node.className=type;
 }
 
 function validMobile(value){
- return /^01[3-9][0-9]{8}$/.test(value);
+return /^01[3-9][0-9]{8}$/.test(value);
 }
 
+/* STAFF API */
 async function staffRequest(path,options={}){
- const staffToken=localStorage.getItem("bdEarnStaffToken")||"";
- const response=await fetch(API+path,{
-  ...options,
-  headers:{
-   "Content-Type":"application/json",
-   "Authorization":"Bearer "+staffToken,
-   ...(options.headers||{})
-  }
- });
- const data=await response.json().catch(()=>({}));
- if(!response.ok){
-  throw new Error(data.error||data.message||"Request failed");
- }
- return data;
+const staffToken=localStorage.getItem("bdEarnStaffToken")||"";
+
+const response=await fetch(API+path,{
+...options,
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+staffToken,
+...(options.headers||{})
+}
+});
+
+const data=await response.json().catch(()=>({}));
+
+if(!response.ok){
+throw new Error(data.error||data.message||"Request failed");
+}
+
+return data;
+}
+
+/* VAPID KEY DECODER */
+function decodeVapidKey(base64String){
+const padding="=".repeat((4-base64String.length%4)%4);
+const base64=(base64String+padding)
+.replace(/-/g,"+")
+.replace(/_/g,"/");
+
+const raw=atob(base64);
+
+return Uint8Array.from(
+[...raw].map(char=>char.charCodeAt(0))
+);
+}
+
+/* AUTOMATIC MEETING PUSH */
+async function setupMeetingPush(){
+
+if(meetingPushSetupRunning || !currentStaff)return;
+
+meetingPushSetupRunning=true;
+
+try{
+
+if(
+!("Notification" in window) ||
+!("serviceWorker" in navigator) ||
+!("PushManager" in window)
+){
+console.warn("এই ব্রাউজারে Push Notification সমর্থিত নয়।");
+return;
+}
+
+if(Notification.permission!=="granted"){
+console.warn("Notification permission দেওয়া হয়নি।");
+return;
+}
+
+const registration=await navigator.serviceWorker.ready;
+
+const keyResponse=await fetch(PUSH_API,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+action:"public_key"
+})
+});
+
+const keyData=await keyResponse.json();
+
+if(!keyResponse.ok || !keyData.publicKey){
+throw new Error(keyData.error||"Push public key পাওয়া যায়নি।");
+}
+
+let subscription=await registration.pushManager.getSubscription();
+
+if(!subscription){
+
+subscription=await registration.pushManager.subscribe({
+userVisibleOnly:true,
+applicationServerKey:decodeVapidKey(keyData.publicKey)
+});
+
+}
+
+const token=localStorage.getItem("bdEarnStaffToken")||"";
+
+const response=await fetch(PUSH_API,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({
+action:"subscribe",
+uid:String(currentStaff.uid||""),
+subscription:subscription.toJSON()
+})
+});
+
+const result=await response.json().catch(()=>({}));
+
+if(!response.ok){
+throw new Error(result.error||"Push subscription সেভ হয়নি।");
+}
+
+console.log("BD EARN Meeting Call notifications enabled.");
+
+}catch(error){
+
+console.error("Meeting Push Error:",error);
+
+}finally{
+
+meetingPushSetupRunning=false;
+
+}
+
 }
 
 /* WORKER LOGIN */
 async function workerLogin(){
- const mobile=el("workerMobile").value.trim();
- const password=el("workerPassword").value;
- const btn=el("workerLoginBtn");
 
- if(!validMobile(mobile)){
-  setMessage("workerMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
-  return;
- }
- if(!password){
-  setMessage("workerMessage","পাসওয়ার্ড লিখুন।");
-  return;
- }
+const mobile=el("workerMobile").value.trim();
+const password=el("workerPassword").value;
+const btn=el("workerLoginBtn");
 
- btn.disabled=true;
- setMessage("workerMessage","সার্ভারে লগইন যাচাই হচ্ছে...","muted");
+if(!validMobile(mobile)){
+setMessage("workerMessage","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
+return;
+}
 
- try{
-  const response=await fetch(API+"/api/staff/login",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({mobile,password})
-  });
+if(!password){
+setMessage("workerMessage","পাসওয়ার্ড লিখুন।");
+return;
+}
 
-  const data=await response.json().catch(()=>({}));
+/*
+Permission request happens during the login button click.
+The browser may show its own Allow / Block prompt.
+*/
+if("Notification" in window && Notification.permission==="default"){
+try{
+await Notification.requestPermission();
+}catch(error){
+console.warn("Notification permission:",error);
+}
+}
 
-  if(!response.ok){
-   throw new Error(data.error||data.message||"লগইন ব্যর্থ হয়েছে।");
-  }
-  if(!data.token||!data.staff){
-   throw new Error("সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি।");
-  }
-  if(data.staff.role!=="worker"){
-   throw new Error("এটি Worker অ্যাকাউন্ট নয়।");
-  }
+btn.disabled=true;
+setMessage("workerMessage","সার্ভারে লগইন যাচাই হচ্ছে...","muted");
 
-  localStorage.setItem("bdEarnStaffToken",data.token);
-  localStorage.setItem("bdEarnStaff",JSON.stringify(data.staff));
-  showWorkerDashboard(data.staff);
+try{
 
- }catch(err){
-  setMessage("workerMessage",err.message||"সার্ভারে সংযোগ করা যায়নি।");
- }finally{
-  btn.disabled=false;
- }
+const response=await fetch(API+"/api/staff/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({mobile,password})
+});
+
+const data=await response.json().catch(()=>({}));
+
+if(!response.ok){
+throw new Error(data.error||data.message||"লগইন ব্যর্থ হয়েছে।");
+}
+
+if(!data.token||!data.staff){
+throw new Error("সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি।");
+}
+
+if(data.staff.role!=="worker"){
+throw new Error("এটি Worker অ্যাকাউন্ট নয়।");
+}
+
+localStorage.setItem("bdEarnStaffToken",data.token);
+localStorage.setItem("bdEarnStaff",JSON.stringify(data.staff));
+
+showWorkerDashboard(data.staff);
+
+}catch(err){
+
+setMessage("workerMessage",err.message||"সার্ভারে সংযোগ করা যায়নি।");
+
+}finally{
+
+btn.disabled=false;
+
+}
+
 }
 
 /* DASHBOARD */
 function showWorkerDashboard(staff){
- currentStaff=staff;
 
- el("workerLoginView").classList.add("hidden");
- el("workerView").classList.remove("hidden");
+currentStaff=staff;
 
- el("workerWelcome").textContent="Welcome, "+(staff.name||"Worker");
- el("workerAccountName").textContent=staff.name||"—";
- el("workerAccountUid").textContent=staff.uid||"—";
- el("workerAccountMobile").textContent=staff.mobile||"—";
- el("workerAccountGroup").textContent=staff.group||"Not Assigned";
+/* Automatic subscription after login */
+setupMeetingPush();
 
- showWorkerPage("home");
+el("workerLoginView").classList.add("hidden");
+el("workerView").classList.remove("hidden");
+
+el("workerWelcome").textContent="Welcome, "+(staff.name||"Worker");
+el("workerAccountName").textContent=staff.name||"—";
+el("workerAccountUid").textContent=staff.uid||"—";
+el("workerAccountMobile").textContent=staff.mobile||"—";
+el("workerAccountGroup").textContent=staff.group||"Not Assigned";
+
+showWorkerPage("home");
+
 }
 
 function showWorkerPage(page){
 
- if(page==="meeting"){
-  window.location.href="./meeting.html";
-  return;
- }
+if(page==="meeting"){
+window.location.href="./meeting.html";
+return;
+}
 
- const pages={
-  home:"workerHomePage",
-  inbox:"workerInboxPage",
-  support:"workerSupportPage",
-  income:"workerIncomePage",
-  account:"workerAccountPage"
- };
- Object.values(pages).forEach(id=>el(id).classList.add("hidden"));
- el(pages[page]).classList.remove("hidden");
+const pages={
+home:"workerHomePage",
+inbox:"workerInboxPage",
+support:"workerSupportPage",
+income:"workerIncomePage",
+account:"workerAccountPage"
+};
 
- ["workerTabHome","workerTabIncome","workerTabMeeting","workerTabProfile"].forEach(id=>{
-  el(id).classList.remove("active");
- });
+Object.values(pages).forEach(id=>el(id).classList.add("hidden"));
+el(pages[page]).classList.remove("hidden");
 
- const tabs={
-  home:"workerTabHome",
-  income:"workerTabIncome",
-  meeting:"workerTabMeeting",
-  account:"workerTabProfile"
- };
+["workerTabHome","workerTabIncome","workerTabMeeting","workerTabProfile"].forEach(id=>{
+el(id).classList.remove("active");
+});
 
- if(tabs[page])el(tabs[page]).classList.add("active");
+const tabs={
+home:"workerTabHome",
+income:"workerTabIncome",
+meeting:"workerTabMeeting",
+account:"workerTabProfile"
+};
 
- if(page==="income"){
-  loadWorkerWithdrawHistory();
-  loadWorkerWallet();
- }
+if(tabs[page])el(tabs[page]).classList.add("active");
+
+if(page==="income"){
+loadWorkerWithdrawHistory();
+loadWorkerWallet();
+}
+
 }
 
 /* INBOX */
 async function loadWorkerInbox(){
- const box=el("workerInboxMessages");
- if(!box)return;
 
- box.textContent="Loading...";
+const box=el("workerInboxMessages");
+if(!box)return;
 
- try{
-  const data=await staffRequest("/api/worker/inbox");
-  const rows=data.messages||[];
+box.textContent="Loading...";
 
-  if(!rows.length){
-   box.innerHTML='<div class="inbox-empty">📥<h3>No messages yet</h3><p>Admin messages will appear here.</p></div>';
-   return;
-  }
+try{
 
-  box.innerHTML=rows.map(item=>`
-   <div class="job">
-    <div class="jobtop">
-     <strong>${safeText(item.title||"Message")}</strong>
-     <span class="status">${Number(item.is_read)===1?"Read":"New"}</span>
-    </div>
-    <p>${safeText(item.body||"")}</p>
-    <div class="muted">${safeText(item.created_at||"")}</div>
-   </div>
-  `).join("");
+const data=await staffRequest("/api/worker/inbox");
+const rows=data.messages||[];
 
- }catch(error){
-  box.textContent="Inbox লোড হয়নি: "+error.message;
- }
+if(!rows.length){
+box.innerHTML='<div class="inbox-empty">📥<h3>No messages yet</h3><p>Admin messages will appear here.</p></div>';
+return;
+}
+
+box.innerHTML=rows.map(item=>`
+<div class="job">
+<div class="jobtop">
+<strong>${safeText(item.title||"Message")}</strong>
+<span class="status">${Number(item.is_read)===1?"Read":"New"}</span>
+</div>
+<p>${safeText(item.body||"")}</p>
+<div class="muted">${safeText(item.created_at||"")}</div>
+</div>
+`).join("");
+
+}catch(error){
+
+box.textContent="Inbox লোড হয়নি: "+error.message;
+
+}
+
 }
 
 function openWorkerInbox(){
- showWorkerPage("inbox");
- loadWorkerInbox();
+showWorkerPage("inbox");
+loadWorkerInbox();
 }
-function closeWorkerInbox(){showWorkerPage("home")}
-function openWorkerSupport(){showWorkerPage("support")}
-function closeWorkerSupport(){showWorkerPage("home")}
+
+function closeWorkerInbox(){
+showWorkerPage("home");
+}
+
+function openWorkerSupport(){
+showWorkerPage("support");
+}
+
+function closeWorkerSupport(){
+showWorkerPage("home");
+}
 
 function sendSupportMessage(){
- const message=el("supportMessage").value.trim();
- if(!message){
-  setMessage("supportMessageStatus","আপনার সমস্যাটি লিখুন।");
-  return;
- }
- setMessage("supportMessageStatus","মেসেজ পাঠানোর API এখনো সংযুক্ত করা হয়নি।","muted");
+
+const message=el("supportMessage").value.trim();
+
+if(!message){
+setMessage("supportMessageStatus","আপনার সমস্যাটি লিখুন।");
+return;
+}
+
+setMessage("supportMessageStatus","মেসেজ পাঠানোর API এখনো সংযুক্ত করা হয়নি।","muted");
+
 }
 
 /* WALLET */
 async function loadWorkerWallet(){
- const balance=el("workerWalletBalance");
- if(!balance)return;
 
- try{
-  const data=await staffRequest("/api/worker/wallet");
-  balance.textContent="৳"+Number(data.balance||0).toLocaleString("en-BD");
- }catch(error){
-  balance.textContent="৳ —";
-  console.error(error);
- }
+const balance=el("workerWalletBalance");
+if(!balance)return;
+
+try{
+
+const data=await staffRequest("/api/worker/wallet");
+
+balance.textContent="৳"+Number(data.balance||0).toLocaleString("en-BD");
+
+}catch(error){
+
+balance.textContent="৳ —";
+console.error(error);
+
+}
+
 }
 
 /* WITHDRAW */
 async function openWithdraw(){
- el("workerWithdrawPage").classList.remove("hidden");
- await loadWorkerWithdrawHistory();
+
+el("workerWithdrawPage").classList.remove("hidden");
+await loadWorkerWithdrawHistory();
+
 }
 
 function closeWithdraw(){
- el("workerWithdrawPage").classList.add("hidden");
+el("workerWithdrawPage").classList.add("hidden");
 }
 
 async function submitWithdraw(){
- const method=el("withdrawMethod").value;
- const number=el("withdrawNumber").value.trim();
- const amount=Number(el("withdrawAmount").value);
- const btn=el("workerWithdrawPage").querySelector("button.full");
 
- if(!validMobile(number)){
-  setMessage("withdrawMessage","সঠিক ১১ সংখ্যার নম্বর দিন।");
-  return;
- }
- if(!Number.isSafeInteger(amount)||amount<=0){
-  setMessage("withdrawMessage","সঠিক টাকার পরিমাণ লিখুন।");
-  return;
- }
+const method=el("withdrawMethod").value;
+const number=el("withdrawNumber").value.trim();
+const amount=Number(el("withdrawAmount").value);
+const btn=el("workerWithdrawPage").querySelector("button.full");
 
- btn.disabled=true;
- setMessage("withdrawMessage","আবেদন জমা হচ্ছে...","muted");
-
- try{
-  await staffRequest("/api/worker/withdrawals",{
-   method:"POST",
-   body:JSON.stringify({
-    payment_method:method,
-    account_number:number,
-    amount:amount
-   })
-  });
-
-  setMessage("withdrawMessage","Withdraw আবেদন জমা হয়েছে। Admin যাচাই করবেন।","success");
-  el("withdrawNumber").value="";
-  el("withdrawAmount").value="";
-  await loadWorkerWithdrawHistory();
-
- }catch(error){
-  setMessage("withdrawMessage",error.message);
- }finally{
-  btn.disabled=false;
- }
+if(!validMobile(number)){
+setMessage("withdrawMessage","সঠিক ১১ সংখ্যার নম্বর দিন।");
+return;
 }
 
+if(!Number.isSafeInteger(amount)||amount<=0){
+setMessage("withdrawMessage","সঠিক টাকার পরিমাণ লিখুন।");
+return;
+}
+
+btn.disabled=true;
+setMessage("withdrawMessage","আবেদন জমা হচ্ছে...","muted");
+
+try{
+
+await staffRequest("/api/worker/withdrawals",{
+method:"POST",
+body:JSON.stringify({
+payment_method:method,
+account_number:number,
+amount:amount
+})
+});
+
+setMessage("withdrawMessage","Withdraw আবেদন জমা হয়েছে। Admin যাচাই করবেন।","success");
+
+el("withdrawNumber").value="";
+el("withdrawAmount").value="";
+
+await loadWorkerWithdrawHistory();
+
+}catch(error){
+
+setMessage("withdrawMessage",error.message);
+
+}finally{
+
+btn.disabled=false;
+
+}
+
+}
+
+/* SAFE TEXT */
 function safeText(value){
- return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[char]);
+
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+
 }
 
+/* WITHDRAW HISTORY */
 async function loadWorkerWithdrawHistory(){
- const box=el("workerWithdrawHistory");
- if(!box)return;
 
- box.innerHTML="লোড হচ্ছে...";
+const box=el("workerWithdrawHistory");
+if(!box)return;
 
- try{
-  const data=await staffRequest("/api/worker/withdrawals");
-  const rows=Array.isArray(data)?data:(data.withdrawals||data.data||[]);
+box.innerHTML="লোড হচ্ছে...";
 
-  if(!rows.length){
-   box.innerHTML="এখনো কোনো Withdraw Request নেই।";
-   return;
-  }
+try{
 
-  box.className="";
-  box.innerHTML=rows.map(item=>{
-   const status=String(item.status||"pending").toLowerCase();
-   const label=status==="approved"?"Approved":
-    status==="rejected"?"Rejected":"Pending";
+const data=await staffRequest("/api/worker/withdrawals");
+const rows=Array.isArray(data)?data:(data.withdrawals||data.data||[]);
 
-   return `
-    <div class="job">
-     <div class="jobtop">
-      <strong>${safeText(item.payment_method||"—")}</strong>
-      <span class="status">${label}</span>
-     </div>
-     <p>Account: ${safeText(item.account_number||"—")}</p>
-     <div class="amount">৳${safeText(item.amount??"—")}</div>
-     <div class="muted">Date: ${safeText(item.created_at||"—")}</div>
-    </div>
-   `;
-  }).join("");
+if(!rows.length){
+box.innerHTML="এখনো কোনো Withdraw Request নেই।";
+return;
+}
 
- }catch(error){
-  box.className="error";
-  box.textContent="History লোড হয়নি: "+error.message;
- }
+box.className="";
+
+box.innerHTML=rows.map(item=>{
+
+const status=String(item.status||"pending").toLowerCase();
+
+const label=status==="approved"?"Approved":
+status==="rejected"?"Rejected":"Pending";
+
+return `
+<div class="job">
+<div class="jobtop">
+<strong>${safeText(item.payment_method||"—")}</strong>
+<span class="status">${label}</span>
+</div>
+<p>Account: ${safeText(item.account_number||"—")}</p>
+<div class="amount">৳${safeText(item.amount??"—")}</div>
+<div class="muted">Date: ${safeText(item.created_at||"—")}</div>
+</div>
+`;
+
+}).join("");
+
+}catch(error){
+
+box.className="error";
+box.textContent="History লোড হয়নি: "+error.message;
+
+}
+
 }
 
 /* PROFILE */
 function copyWorkerUID(){
- const uid=el("workerAccountUid").textContent;
- if(!uid||uid==="—"){
-  alert("UID পাওয়া যায়নি। আবার লগইন করুন।");
-  return;
- }
- navigator.clipboard.writeText(uid)
-  .then(()=>alert("UID কপি হয়েছে"))
-  .catch(()=>alert("UID কপি করা যায়নি"));
+
+const uid=el("workerAccountUid").textContent;
+
+if(!uid||uid==="—"){
+alert("UID পাওয়া যায়নি। আবার লগইন করুন।");
+return;
+}
+
+navigator.clipboard.writeText(uid)
+.then(()=>alert("UID কপি হয়েছে"))
+.catch(()=>alert("UID কপি করা যায়নি"));
+
 }
 
 /* LOGOUT */
 function workerLogout(){
- localStorage.removeItem("bdEarnStaffToken");
- localStorage.removeItem("bdEarnStaff");
- currentStaff=null;
 
- el("workerView").classList.add("hidden");
- el("workerLoginView").classList.remove("hidden");
- el("workerMobile").value="";
- el("workerPassword").value="";
- setMessage("workerMessage","আপনি লগআউট করেছেন।","success");
+localStorage.removeItem("bdEarnStaffToken");
+localStorage.removeItem("bdEarnStaff");
+
+currentStaff=null;
+
+el("workerView").classList.add("hidden");
+el("workerLoginView").classList.remove("hidden");
+
+el("workerMobile").value="";
+el("workerPassword").value="";
+
+setMessage("workerMessage","আপনি লগআউট করেছেন।","success");
+
 }
 
 /* REMEMBER WORKER LOGIN */
 (function initWorker(){
- const staffToken=localStorage.getItem("bdEarnStaffToken")||"";
- const savedStaff=localStorage.getItem("bdEarnStaff")||"";
 
- if(staffToken&&savedStaff){
-  try{
-   const staff=JSON.parse(savedStaff);
-   if(staff&&staff.role==="worker"){
-    showWorkerDashboard(staff);
-    return;
-   }
-  }catch(error){}
-  localStorage.removeItem("bdEarnStaffToken");
-  localStorage.removeItem("bdEarnStaff");
- }
-})();  
- /* PWA SERVICE WORKER */
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("BD EARN PWA Ready"))
-      .catch(error => console.error("PWA Error:", error));
-  });
- }
+const staffToken=localStorage.getItem("bdEarnStaffToken")||"";
+const savedStaff=localStorage.getItem("bdEarnStaff")||"";
+
+if(staffToken&&savedStaff){
+
+try{
+
+const staff=JSON.parse(savedStaff);
+
+if(staff&&staff.role==="worker"){
+showWorkerDashboard(staff);
+return;
+}
+
+}catch(error){}
+
+localStorage.removeItem("bdEarnStaffToken");
+localStorage.removeItem("bdEarnStaff");
+
+}
+
+})();
+
+/* PWA SERVICE WORKER */
+if("serviceWorker" in navigator){
+
+window.addEventListener("load",()=>{
+
+navigator.serviceWorker.register("./service-worker.js")
+.then(()=>{
+console.log("BD EARN PWA Ready");
+})
+.catch(error=>{
+console.error("PWA Error:",error);
+});
+
+});
+
+}
 </script>
 </body>
-  </html>
+</html>
