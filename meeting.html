@@ -114,125 +114,90 @@ Admin মিটিং তৈরি করলে এখানে দেখা য
 </div>
 
 <script>
-const API =
-"https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/meeting-admin";
-
-const PUBLIC_KEY =
-"sb_publishable_ISi7FR-90M69mCiWfAy89Q_HOcxxeyA";
+const API = "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/meeting-admin";
+const PUBLIC_KEY = "sb_publishable_ISi7FR-90M69mCiWfAy89Q_HOcxxeyA";
 
 let selectedMeeting = null;
-
 const $ = id => document.getElementById(id);
 
-async function loadMeeting(){
+async function loadMeeting() {
+  $("meetingName").textContent = "লোড হচ্ছে...";
+  $("meetingDateTime").textContent = "লোড হচ্ছে...";
+  $("meetingCode").textContent = "লোড হচ্ছে...";
+  $("meetingStatus").textContent = "লোড হচ্ছে...";
 
- $("copyBtn").disabled = true;
- $("meetingName").textContent = "লোড হচ্ছে...";
- $("meetingDateTime").textContent = "লোড হচ্ছে...";
- $("meetingCode").textContent = "লোড হচ্ছে...";
- $("meetingStatus").textContent = "লোড হচ্ছে...";
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": PUBLIC_KEY
+      },
+      body: JSON.stringify({ action: "public_list" })
+    });
 
- try{
+    const data = await response.json();
 
-  const response = await fetch(API,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":PUBLIC_KEY
-   },
-   body:JSON.stringify({
-    action:"public_list"
-   })
-  });
+    if (!response.ok) {
+      throw new Error(data.error || "তথ্য পাওয়া যায়নি");
+    }
 
-  const data = await response.json();
+    const now = Date.now();
 
-  if(!response.ok){
-   throw new Error(data.error || "তথ্য পাওয়া যায়নি");
+    const meetings = (data.meetings || [])
+      .filter(m =>
+        m.is_active === true &&
+        new Date(m.ends_at).getTime() > now
+      )
+      .sort((a, b) =>
+        new Date(a.starts_at) - new Date(b.starts_at)
+      );
+
+    if (!meetings.length) {
+      selectedMeeting = null;
+      $("meetingName").textContent = "এখনো কোনো মিটিং নেই";
+      $("meetingDateTime").textContent = "Admin-এর অপেক্ষায়";
+      $("meetingCode").textContent = "—";
+      $("meetingStatus").textContent = "কোনো সক্রিয় মিটিং নেই";
+      $("message").textContent = "Admin মিটিং তৈরি করলে এখানে দেখা যাবে।";
+      return;
+    }
+
+    selectedMeeting = meetings[0];
+
+    const start = new Date(selectedMeeting.starts_at);
+    const end = new Date(selectedMeeting.ends_at);
+    const active = now >= start.getTime() && now < end.getTime();
+
+    $("meetingName").textContent =
+      selectedMeeting.meeting_name || "BD EARN Meeting";
+
+    $("meetingDateTime").textContent =
+      start.toLocaleString("bn-BD") + " - " +
+      end.toLocaleString("bn-BD");
+
+    $("meetingCode").textContent =
+      selectedMeeting.meeting_code || "কোড নেই";
+
+    $("meetingStatus").textContent =
+      active ? "🟢 মিটিং চলছে" : "🕒 মিটিং শুরু হওয়ার অপেক্ষায়";
+
+    $("message").textContent =
+      active ? "মিটিং চলছে। মিটিংয়ে প্রবেশ করুন।"
+             : "নির্ধারিত সময়ে মিটিং শুরু হবে।";
+
+  } catch (error) {
+    selectedMeeting = null;
+    $("meetingName").textContent = "সংযোগ করা যায়নি";
+    $("meetingDateTime").textContent = "আবার চেষ্টা করুন";
+    $("meetingCode").textContent = "—";
+    $("meetingStatus").textContent = "Connection Error";
+    $("message").textContent = error.message;
   }
-
-  const now = Date.now();
-
-  const meetings = (data.meetings || [])
-   .filter(m =>
-    m.is_active === true &&
-    new Date(m.ends_at).getTime() > now
-   )
-   .sort((a,b)=>
-    new Date(a.starts_at)-new Date(b.starts_at)
-   );
-
-  if(!meetings.length){
-
-   selectedMeeting = null;
-   $("meetingName").textContent = "এখনো কোনো মিটিং নেই";
-   $("meetingDateTime").textContent = "Admin-এর অপেক্ষায়";
-   $("meetingCode").textContent = "—";
-   $("meetingStatus").textContent = "কোনো সক্রিয় মিটিং নেই";
-   $("message").textContent = "Admin মিটিং তৈরি করলে এখানে দেখা যাবে।";
-   return;
-  }
-
-  selectedMeeting = meetings[0];
-
-  const start = new Date(selectedMeeting.starts_at);
-  const end = new Date(selectedMeeting.ends_at);
-
-  const active =
-   now >= start.getTime() &&
-   now < end.getTime();
-
-  $("meetingName").textContent =
-   selectedMeeting.meeting_name || "BD EARN Meeting";
-
-  $("meetingDateTime").textContent =
-   start.toLocaleString("bn-BD") +
-   " - " +
-   end.toLocaleString("bn-BD");
-
-  $("meetingCode").textContent =
-   selectedMeeting.meeting_code || "কোড নেই";
-
-  $("meetingStatus").textContent =
-   active ? "🟢 মিটিং চলছে" : "🕒 মিটিং শুরু হওয়ার অপেক্ষায়";
-
-  $("copyBtn").disabled =
-   !active || !selectedMeeting.meeting_code;
-
-  $("message").textContent =
-   active
-   ? "মিটিং কোড কপি করে ব্যবহার করুন।"
-   : "মিটিং শুরু হলে কোড কপি করতে পারবেন।";
-
- }catch(error){
-
-  selectedMeeting = null;
-  $("meetingName").textContent = "সংযোগ করা যায়নি";
-  $("meetingDateTime").textContent = "আবার চেষ্টা করুন";
-  $("meetingCode").textContent = "—";
-  $("meetingStatus").textContent = "Connection Error";
-  $("message").textContent = error.message;
-
- }
-}
-
-async function copyCode(){
-
- if(!selectedMeeting || !selectedMeeting.meeting_code) return;
-
- try{
-  await navigator.clipboard.writeText(
-   selectedMeeting.meeting_code
-  );
-  $("message").textContent = "Meeting Code কপি হয়েছে।";
- }catch(error){
-  $("message").textContent =
-   "Meeting Code: " + selectedMeeting.meeting_code;
- }
 }
 
 loadMeeting();
-setInterval(loadMeeting,30000);
+setInterval(loadMeeting, 30000);
 </script>
 
 </body>
