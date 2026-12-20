@@ -222,46 +222,119 @@ button:disabled{opacity:.55}
 
 <!-- INCOME -->
 <section id="workerIncomePage" class="hidden">
-<h2>Income</h2>
-<div class="card">
-<div class="muted">Available Balance</div>
-<h2 id="workerWalletBalance">৳0</h2>
-<p>Admin-এর নিশ্চিত করা পেমেন্ট</p>
-<div class="muted">Monthly Income</div>
-<h2 id="workerMonthlyIncome">৳ —</h2>
-<span class="status">Pending</span>
-<p>মাস শেষে অ্যাডমিন পেমেন্ট পাঠাবেন।</p>
-<button class="full" onclick="openWithdraw()">টাকা তুলুন</button>
+
+<style>
+.income-header{
+  background:linear-gradient(135deg,#e3185a,#c90048);
+  padding:18px;
+  border-radius:18px;
+  margin-bottom:15px;
+}
+.income-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.income-balance{
+  background:#fff;
+  color:#e3185a;
+  border-radius:30px;
+  padding:5px 9px;
+  font-size:11px;
+  font-weight:bold;
+}
+.income-title{
+  color:white;
+  font-size:21px;
+  margin-top:20px;
+}
+.week-income{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:20px;
+  margin:14px 0;
+}
+.week-income h2{
+  font-size:27px;
+  margin:10px 0;
+}
+.week-note{
+  color:#32d49a;
+  font-size:13px;
+}
+</style>
+
+<div class="income-header">
+  <div class="income-top">
+    <h2 style="color:white;margin:0">BD EARN</h2>
+    <div class="income-balance" id="workerWalletBalance">
+      ৳0
+    </div>
+  </div>
+  <div class="income-title">Income Wallet</div>
 </div>
+
+<div class="week-income">
+  <div class="muted">১ সপ্তাহের ইনকাম</div>
+  <h2>৳ —</h2>
+  <div class="week-note">
+    প্রতি সপ্তাহে টাকা পাবেন।
+  </div>
+</div>
+
+<button class="full"
+style="background:#e3185a;color:white"
+onclick="openWithdraw()">
+টাকা তুলুন
+</button>
+
 <div class="card">
-<h3>Withdraw History</h3>
-<div id="workerWithdrawHistory" class="empty">লোড হচ্ছে...</div>
+  <h3>Transaction History</h3>
+  <div id="workerWithdrawHistory">
+    লোড হচ্ছে...
+  </div>
 </div>
 
 <div id="workerWithdrawPage" class="card hidden">
-<div class="page-header">
-<button class="secondary" onclick="closeWithdraw()">←</button>
-<h2>Withdraw Money</h2>
+
+  <div class="page-header">
+    <button class="secondary" onclick="closeWithdraw()">←</button>
+    <h2>Withdraw Money</h2>
+  </div>
+
+  <div class="field">
+    <label>Payment Method</label>
+    <select id="withdrawMethod">
+      <option value="bKash">bKash</option>
+      <option value="Nagad">Nagad</option>
+      <option value="Rocket">Rocket</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Account Number</label>
+    <input id="withdrawNumber"
+    inputmode="numeric"
+    maxlength="11"
+    placeholder="মোবাইল নম্বর">
+  </div>
+
+  <div class="field">
+    <label>Amount</label>
+    <input id="withdrawAmount"
+    type="number"
+    min="1"
+    placeholder="টাকার পরিমাণ">
+  </div>
+
+  <button class="full" onclick="submitWithdraw()">
+    Withdraw Request
+  </button>
+
+  <p id="withdrawMessage"></p>
 </div>
-<div class="field">
-<label>Payment Method</label>
-<select id="withdrawMethod">
-<option value="bKash">bKash</option>
-<option value="Nagad">Nagad</option>
-<option value="Rocket">Rocket</option>
-</select>
-</div>
-<div class="field">
-<label>Account Number</label>
-<input id="withdrawNumber" inputmode="numeric" maxlength="11" placeholder="মোবাইল নম্বর">
-</div>
-<div class="field">
-<label>Amount</label>
-<input id="withdrawAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
-</div>
-<button class="full" onclick="submitWithdraw()">Withdraw Request</button>
-<p id="withdrawMessage"></p>
-</div>
+
 </section>
 
 <!-- MEETING -->
