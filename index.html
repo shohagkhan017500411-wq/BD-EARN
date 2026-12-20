@@ -665,16 +665,38 @@ box.textContent="এখনো কোনো মেসেজ নেই।";
 return;
 }
 
-messages.forEach(function(item){
-const div=document.createElement("div");
-div.style.cssText="padding:10px;margin:8px 0;border-radius:10px;background:"+(item.direction==="worker"?"#e0f2fe":"#dcfce7");
-const title=document.createElement("b");
-title.textContent=item.direction==="worker"?"আপনি":"Support Admin";
-const msg=document.createElement("p");
-msg.style.margin="6px 0 0";
-msg.textContent=item.message||"";
-div.append(title,msg);
-box.appendChild(div);
+messages.forEach(function(item) {
+  const mine = item.direction === "worker";
+
+  const wrap = document.createElement("div");
+  wrap.style.cssText =
+    "display:flex;justify-content:" +
+    (mine ? "flex-end" : "flex-start") +
+    ";width:100%";
+
+  const div = document.createElement("div");
+  div.style.cssText =
+    "max-width:82%;padding:10px 13px;" +
+    "border-radius:14px;background:#000;color:#fff;" +
+    "overflow-wrap:anywhere;border:1px solid #333";
+
+  const title = document.createElement("b");
+  title.style.cssText =
+    "font-size:12px;display:block;color:#fff";
+
+  title.textContent = mine
+    ? "আপনি"
+    : (item.admin_name || "Support Admin");
+
+  const msg = document.createElement("p");
+  msg.style.cssText =
+    "margin:6px 0 0;color:#fff;white-space:pre-wrap";
+
+  msg.textContent = item.message || "";
+
+  div.append(title, msg);
+  wrap.appendChild(div);
+  box.appendChild(wrap);
 });
 box.scrollTop=box.scrollHeight;
 }catch(error){
