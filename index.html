@@ -344,19 +344,20 @@ function showWorkerDashboard(staff){
  showWorkerPage("home");
 }
 
-function showWorkerPage(page){ 
+function showWorkerPage(page){
+
+ if(page==="meeting"){
+  window.location.href="./meeting.html";
+  return;
+ }
+
  const pages={
   home:"workerHomePage",
   inbox:"workerInboxPage",
   support:"workerSupportPage",
   income:"workerIncomePage",
-  if(page==="meeting"){
-  window.location.href="./meeting.html";
-  return;
-  }
   account:"workerAccountPage"
  };
-
  Object.values(pages).forEach(id=>el(id).classList.add("hidden"));
  el(pages[page]).classList.remove("hidden");
 
