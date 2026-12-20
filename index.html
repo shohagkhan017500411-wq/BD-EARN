@@ -608,15 +608,72 @@ function closeWorkerSupport(){
 showWorkerPage("home");
 }
 
-async function sendSupportMessage(){
+function openWorkerSupport(){
+showWorkerPage("support");
+loadSupportChat();
+if(window.supportChatTimer) clearInterval(window.supportChatTimer);
+window.supportChatTimer=setInterval(loadSupportChat,5000);
+}
 
+function closeWorkerSupport(){
+if(window.supportChatTimer) clearInterval(window.supportChatTimer);
+showWorkerPage("home");
+}
+
+async function loadSupportChat(){
+const box=el("supportChatMessages");
+const token=localStorage.getItem("bdEarnStaffToken")||"";
+const staff=currentStaff||JSON.parse(localStorage.getItem("bdEarnStaff")||"null");
+if(!box||!token||!staff)return;
+
+try{
+const response=await fetch("https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/telegram-support-chat",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({
+action:"inbox",
+uid:String(staff.uid||"")
+})
+});
+const data=await response.json();
+if(!response.ok||!data.ok)throw new Error(data.error||"মেসেজ লোড হয়নি");
+
+box.replaceChildren();
+const messages=data.messages||[];
+
+if(!messages.length){
+box.textContent="এখনো কোনো মেসেজ নেই।";
+return;
+}
+
+messages.forEach(function(item){
+const div=document.createElement("div");
+div.style.cssText="padding:10px;margin:8px 0;border-radius:10px;background:"+(item.direction==="worker"?"#e0f2fe":"#dcfce7");
+const title=document.createElement("b");
+title.textContent=item.direction==="worker"?"আপনি":"Support Admin";
+const msg=document.createElement("p");
+msg.style.margin="6px 0 0";
+msg.textContent=item.message||"";
+div.append(title,msg);
+box.appendChild(div);
+});
+box.scrollTop=box.scrollHeight;
+}catch(error){
+box.textContent="মেসেজ লোড করা যায়নি।";
+}
+}
+
+async function sendSupportMessage(){
 const message=el("supportMessage").value.trim();
-const btn=el("workerSupportPage").querySelector("button.full");
+const btn=el("workerSupportPage").querySelector('button[onclick="sendSupportMessage()"]');
 const token=localStorage.getItem("bdEarnStaffToken")||"";
 const staff=currentStaff||JSON.parse(localStorage.getItem("bdEarnStaff")||"null");
 
 if(!message){
-setMessage("supportMessageStatus","আপনার সমস্যাটি লিখুন।");
+setMessage("supportMessageStatus","আপনার মেসেজ লিখুন।");
 return;
 }
 if(!token||!staff){
@@ -628,23 +685,25 @@ btn.disabled=true;
 setMessage("supportMessageStatus","মেসেজ পাঠানো হচ্ছে...","muted");
 
 try{
-const response=await fetch("https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/telegram-support-submit",{
+const response=await fetch("https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/telegram-support-chat",{
 method:"POST",
 headers:{
 "Content-Type":"application/json",
 "Authorization":"Bearer "+token
 },
 body:JSON.stringify({
+action:"send",
 name:String(staff.name||"Worker"),
 uid:String(staff.uid||""),
 message:message
 })
 });
 const data=await response.json();
-if(!response.ok||!data.ok) throw new Error(data.error||"পাঠানো যায়নি");
+if(!response.ok||!data.ok)throw new Error(data.error||"মেসেজ পাঠানো যায়নি");
 
 el("supportMessage").value="";
-setMessage("supportMessageStatus","✅ Support গ্রুপে মেসেজ পাঠানো হয়েছে।","success");
+setMessage("supportMessageStatus","✅ মেসেজ পাঠানো হয়েছে।","success");
+await loadSupportChat();
 }catch(error){
 setMessage("supportMessageStatus",error.message);
 }finally{
