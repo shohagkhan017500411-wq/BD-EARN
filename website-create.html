@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ওয়েবসাইট তৈরি - BD EARN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website - BD EARN</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -11,131 +12,209 @@ body{
   background:#0b1422;color:white;
   font-family:Arial,sans-serif;
 }
-.header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-.back{
-  background:#202d40;color:white;border:0;
-  padding:10px 14px;border-radius:10px;font-size:18px;
+.header{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:22px;
 }
-h2{font-size:23px;margin:0}
+.back{
+  background:#26364c;color:white;border:0;
+  padding:10px 15px;border-radius:9px;font-size:20px;
+}
+h2{font-size:22px;margin:0}
+.screen{display:none}
+.screen.active{display:block}
+.option{
+  display:block;background:#172438;
+  border:1px solid #293c54;border-radius:14px;
+  padding:23px 16px;margin-bottom:14px;
+  color:white;text-decoration:none;
+  font-size:18px;font-weight:bold;
+}
+.option small{
+  display:block;color:#aab8cb;
+  font-size:13px;font-weight:normal;margin-top:8px;
+}
 .packages{
   display:grid;grid-template-columns:1fr 1fr;gap:12px;
 }
 .package{
   background:#172438;border:1px solid #293c54;
-  border-radius:15px;padding:10px;min-width:0;
+  border-radius:14px;padding:10px;min-width:0;
 }
 .package img{
-  width:100%;height:110px;object-fit:cover;
-  border-radius:10px;
+  width:100%;height:115px;object-fit:cover;
+  border-radius:9px;
 }
-.package h3{font-size:15px;margin:12px 0 7px}
-.price{font-size:21px;font-weight:bold;color:#35d69a}
-button.order{
-  width:100%;padding:11px 5px;margin-top:12px;
+.package h3{font-size:15px;margin:12px 0 8px}
+.price{font-size:20px;font-weight:bold;color:#35d69a}
+.order{
+  width:100%;padding:11px 4px;margin-top:13px;
   border:0;border-radius:9px;background:#e3185a;
   color:white;font-weight:bold;font-size:13px;
 }
-.details{
-  display:none;background:#172438;
-  border:1px solid #293c54;border-radius:15px;
-  padding:17px;margin-top:20px;
+.card{
+  background:#172438;border:1px solid #293c54;
+  border-radius:15px;padding:17px;
 }
-.details h3{margin-top:0}
 .line{
   display:flex;justify-content:space-between;
-  gap:10px;padding:12px 0;
+  gap:10px;padding:13px 0;
   border-bottom:1px solid #34445a;font-size:14px;
 }
-.amount{color:#35d69a;font-size:22px;font-weight:bold}
-.note{color:#aab8cb;font-size:12px;margin-top:14px}
+.line strong{text-align:right}
+.amount{color:#35d69a;font-size:22px}
+.note{color:#aab8cb;font-size:12px;margin-top:16px}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <button class="back" onclick="history.back()">←</button>
-  <h2>ওয়েবসাইট তৈরি</h2>
+  <button class="back" onclick="goBack()">←</button>
+  <h2 id="pageTitle">Website</h2>
 </div>
 
-<div class="packages">
-
-  <div class="package">
-    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Gaming Website">
-    <h3>Gaming Website</h3>
-    <div class="price">৳৮,০০০</div>
-    <button class="order" onclick="showOrder('Gaming Website',8000)">
-      অর্ডার করুন
-    </button>
+<!-- প্রথম পেজ -->
+<section id="home" class="screen active">
+  <div class="option" onclick="showPage('newWebsite')">
+    নতুন ওয়েবসাইট
+    <small>নতুন ওয়েবসাইট তৈরি করার প্যাকেজ</small>
   </div>
 
-  <div class="package">
-    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" alt="Shop Website">
-    <h3>Shop Website</h3>
-    <div class="price">৳৩,০০০</div>
-    <button class="order" onclick="showOrder('Shop Website',3000)">
-      অর্ডার করুন
-    </button>
+  <div class="option" onclick="showPage('design')">
+    ওয়েবসাইট ডিজাইন
+    <small>ওয়েবসাইট ডিজাইনের কাজ</small>
   </div>
+</section>
 
-</div>
+<!-- নতুন ওয়েবসাইট পেজ -->
+<section id="newWebsite" class="screen">
+  <div class="packages">
 
-<div class="details" id="orderDetails">
-  <h3>অর্ডারের বিবরণ</h3>
+    <div class="package">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"
+           alt="Gaming Website">
+      <h3>Gaming Website</h3>
+      <div class="price">৳৮,০০০</div>
+      <button class="order"
+        onclick="showOrder('Gaming Website',8000)">
+        অর্ডার করুন
+      </button>
+    </div>
 
-  <div class="line">
-    <span>ওয়েবসাইটের নাম</span>
-    <strong id="packageName"></strong>
+    <div class="package">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600"
+           alt="Shop Website">
+      <h3>Shop Website</h3>
+      <div class="price">৳৩,০০০</div>
+      <button class="order"
+        onclick="showOrder('Shop Website',3000)">
+        অর্ডার করুন
+      </button>
+    </div>
+
   </div>
+</section>
 
-  <div class="line">
-    <span>শুরুর তারিখ</span>
-    <strong id="startDate"></strong>
+<!-- ওয়েবসাইট ডিজাইন পেজ -->
+<section id="design" class="screen">
+  <div class="card">
+    <h3>ওয়েবসাইট ডিজাইন</h3>
+    <p>ওয়েবসাইট ডিজাইনের কাজের পেজ।</p>
   </div>
+</section>
 
-  <div class="line">
-    <span>শেষের তারিখ</span>
-    <strong id="endDate"></strong>
+<!-- অর্ডার পেজ -->
+<section id="orderPage" class="screen">
+  <div class="card">
+    <h3>অর্ডারের বিবরণ</h3>
+
+    <div class="line">
+      <span>ওয়েবসাইটের নাম</span>
+      <strong id="packageName"></strong>
+    </div>
+
+    <div class="line">
+      <span>শুরুর তারিখ</span>
+      <strong id="startDate"></strong>
+    </div>
+
+    <div class="line">
+      <span>শেষের তারিখ</span>
+      <strong id="endDate"></strong>
+    </div>
+
+    <div class="line">
+      <span>মোট সময়</span>
+      <strong>১ দিন</strong>
+    </div>
+
+    <div class="line">
+      <span>শুরুর টাকা</span>
+      <strong>৳০</strong>
+    </div>
+
+    <div class="line">
+      <span>চূড়ান্ত টাকা</span>
+      <strong class="amount" id="finalPrice"></strong>
+    </div>
+
+    <p class="note">
+      অর্ডারের দিন শুরুর তারিখ এবং পরের দিন শেষের তারিখ দেখানো হবে।
+    </p>
   </div>
-
-  <div class="line">
-    <span>মোট সময়</span>
-    <strong>১ দিন</strong>
-  </div>
-
-  <div class="line">
-    <span>শুরুর টাকা</span>
-    <strong>৳০</strong>
-  </div>
-
-  <div class="line">
-    <span>শেষের টাকা</span>
-    <strong class="amount" id="finalPrice"></strong>
-  </div>
-
-  <p class="note">
-    অর্ডারের দিন শুরুর তারিখ এবং পরের দিন শেষের তারিখ স্বয়ংক্রিয়ভাবে দেখানো হচ্ছে।
-  </p>
-</div>
+</section>
 
 <script>
+let currentPage='home';
+let previousPage='home';
+
+function showPage(page){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+  currentPage=page;
+
+  const titles={
+    home:'Website',
+    newWebsite:'নতুন ওয়েবসাইট',
+    design:'ওয়েবসাইট ডিজাইন',
+    orderPage:'Website Order'
+  };
+
+  document.getElementById('pageTitle').textContent=titles[page];
+  window.scrollTo(0,0);
+}
+
+function goBack(){
+  if(currentPage==='orderPage'){
+    showPage(previousPage);
+  }else if(currentPage==='newWebsite'||currentPage==='design'){
+    showPage('home');
+  }else{
+    history.back();
+  }
+}
+
 function showOrder(name,price){
-  const now = new Date();
+  previousPage='newWebsite';
 
-  const parts = new Intl.DateTimeFormat('en-US',{
+  const parts=new Intl.DateTimeFormat('en-US',{
     timeZone:'Asia/Dhaka',
-    year:'numeric',
-    month:'numeric',
-    day:'numeric'
-  }).formatToParts(now);
+    year:'numeric',month:'numeric',day:'numeric'
+  }).formatToParts(new Date());
 
-  const get = type => Number(parts.find(p=>p.type===type).value);
-  const y=get('year'), m=get('month'), d=get('day');
+  const get=t=>Number(parts.find(p=>p.type===t).value);
+  const y=get('year'),m=get('month'),d=get('day');
 
   const start=new Date(Date.UTC(y,m-1,d,12));
   const end=new Date(Date.UTC(y,m-1,d+1,12));
 
   const fmt=new Intl.DateTimeFormat('bn-BD',{
-    day:'numeric',month:'long',year:'numeric',
+    day:'numeric',
+    month:'long',
+    year:'numeric',
     timeZone:'Asia/Dhaka'
   });
 
@@ -145,10 +224,7 @@ function showOrder(name,price){
   document.getElementById('finalPrice').textContent=
     '৳'+price.toLocaleString('en-IN');
 
-  document.getElementById('orderDetails').style.display='block';
-  document.getElementById('orderDetails').scrollIntoView({
-    behavior:'smooth',block:'start'
-  });
+  showPage('orderPage');
 }
 </script>
 
