@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -9,55 +10,269 @@
 
 <style>
 :root{
---bg:#0b1220;--panel:#121d2e;--panel2:#172438;
---text:#f4f7fb;--muted:#9eacc0;--line:#26364d;
---brand:#32d49a;--danger:#ff6577;--warning:#ffc766;
+--bg:#0b1220;
+--panel:#121d2e;
+--panel2:#172438;
+--text:#f4f7fb;
+--muted:#9eacc0;
+--line:#26364d;
+--brand:#32d49a;
+--danger:#ff6577;
+--warning:#ffc766;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
-.wrap{width:min(100%,560px);margin:auto;padding:18px 15px 95px}
-.brand{display:flex;align-items:center;gap:10px;margin:8px 0 22px}
-.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--brand),#1788a7);display:grid;place-items:center;color:#071a17;font-weight:900}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,"Noto Sans Bengali",sans-serif
+}
+.wrap{
+width:min(100%,560px);
+margin:auto;
+padding:18px 15px 105px
+}
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+margin:8px 0 22px
+}
+.logo{
+width:43px;
+height:43px;
+border-radius:14px;
+background:linear-gradient(135deg,var(--brand),#1788a7);
+display:grid;
+place-items:center;
+color:#071a17;
+font-weight:900
+}
 h1{font-size:22px;margin:0}
 h2{font-size:20px;margin:0 0 8px}
 h3{font-size:16px;margin:0 0 7px}
 p{color:var(--muted);line-height:1.55}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:18px;
+padding:17px;
+margin:13px 0
+}
 .muted{color:var(--muted);font-size:13px}
 .hidden{display:none!important}
 .field{margin:13px 0}
-label{display:block;font-size:13px;color:#c8d3e2;margin-bottom:7px}
-input,textarea,select{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0d1726;color:var(--text);font-size:15px;outline:none}
+label{
+display:block;
+font-size:13px;
+color:#c8d3e2;
+margin-bottom:7px
+}
+input,textarea,select{
+width:100%;
+padding:14px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#0d1726;
+color:var(--text);
+font-size:15px;
+outline:none
+}
 textarea{min-height:105px;resize:vertical}
-button{border:0;border-radius:12px;padding:13px 16px;background:var(--brand);color:#062017;font-weight:800;font-size:15px;cursor:pointer}
+button{
+border:0;
+border-radius:12px;
+padding:13px 16px;
+background:var(--brand);
+color:#062017;
+font-weight:800;
+font-size:15px;
+cursor:pointer
+}
 button:disabled{opacity:.55}
-.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
-.danger{background:#3a1c2a;color:#ff9cab;border:1px solid #633044}
+.secondary{
+background:var(--panel2);
+border:1px solid var(--line);
+color:var(--text)
+}
+.danger{
+background:#3a1c2a;
+color:#ff9cab;
+border:1px solid #633044
+}
 .full{width:100%}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
-.status{padding:5px 9px;border-radius:20px;background:#3a2d17;color:var(--warning);font-size:12px;display:inline-block}
+.status{
+padding:5px 9px;
+border-radius:20px;
+background:#3a2d17;
+color:var(--warning);
+font-size:12px;
+display:inline-block
+}
 .job{border-bottom:1px solid var(--line);padding:13px 0}
 .job:last-child{border:0}
 .jobtop{display:flex;justify-content:space-between;gap:8px}
 .amount{font-size:19px;font-weight:800;color:var(--brand)}
-.notice{padding:11px;border-radius:11px;background:#172c2a;color:#b8f5dc;font-size:13px;line-height:1.5}
+.notice{
+padding:11px;
+border-radius:11px;
+background:#172c2a;
+color:#b8f5dc;
+font-size:13px;
+line-height:1.5
+}
 .error{color:#ff9cab;font-size:13px;margin-top:10px}
 .success{color:#8df0c3;font-size:13px;margin-top:10px}
-.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--panel2);border:2px solid var(--brand)}
-.worker-header{display:flex;align-items:center;justify-content:space-between;margin:5px 0 22px}
-.worker-header button{width:44px;height:44px;padding:0;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:23px}
+.avatar{
+width:76px;
+height:76px;
+border-radius:50%;
+object-fit:cover;
+background:var(--panel2);
+border:2px solid var(--brand)
+}
+.worker-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin:5px 0 22px
+}
+.worker-header button{
+width:44px;
+height:44px;
+padding:0;
+border-radius:13px;
+background:var(--panel2);
+border:1px solid var(--line);
+color:var(--text);
+font-size:23px
+}
 .worker-header-title{font-size:21px;font-weight:900}
-.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.category-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
-.category-card img{width:100%;height:115px;object-fit:cover;display:block}
-.category-card div{padding:12px;font-weight:700;font-size:14px}
-.inbox-empty{text-align:center;padding:45px 15px;color:var(--muted)}
-.page-header{display:flex;align-items:center;gap:14px;margin:5px 0 20px}
+.category-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px
+}
+.category-card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:15px;
+overflow:hidden
+}
+.category-card img{
+width:100%;
+height:115px;
+object-fit:cover;
+display:block
+}
+.category-card div{
+padding:12px;
+font-weight:700;
+font-size:14px
+}
+.inbox-empty{
+text-align:center;
+padding:45px 15px;
+color:var(--muted)
+}
+.page-header{
+display:flex;
+align-items:center;
+gap:14px;
+margin:5px 0 20px
+}
 .page-header button{width:44px;padding:10px}
-.worker-tabs{position:fixed;bottom:0;left:0;right:0;height:66px;background:#101a2a;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:10}
-.worker-tabs button{flex:1;height:100%;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:25px;padding:0}
-.worker-tabs button.active{color:var(--brand);background:#172438}
+
+/* 3D BOTTOM MENU */
+.worker-tabs{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:72px;
+background:linear-gradient(180deg,#172438,#080f1b);
+border-top:1px solid #34465d;
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:100;
+padding:5px 3px;
+box-shadow:0 -5px 20px #0008
+}
+.worker-tabs button{
+flex:1;
+height:100%;
+border:0;
+border-radius:0;
+background:transparent;
+color:#9eacc0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:4px;
+padding:3px 0;
+font-size:11px;
+font-weight:bold
+}
+.tab-icon{
+width:34px;
+height:34px;
+border-radius:11px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:21px;
+background:linear-gradient(145deg,#334a65,#101b2c);
+border:1px solid #536982;
+box-shadow:0 4px 0 #070d16,0 6px 10px #0008;
+text-shadow:0 2px 3px #000;
+transform:translateY(-2px)
+}
+.worker-tabs button.active{color:#32d49a}
+.worker-tabs button.active .tab-icon{
+background:linear-gradient(145deg,#54f5bd,#087d66);
+border-color:#8affd8;
+color:#062017;
+box-shadow:0 4px 0 #075442,0 6px 13px #0009
+}
+
+/* INCOME DESIGN */
+.income-header{
+background:linear-gradient(135deg,#e3185a,#c90048);
+padding:18px;
+border-radius:18px;
+margin-bottom:15px
+}
+.income-top{
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+.income-balance{
+background:#fff;
+color:#e3185a;
+border-radius:30px;
+padding:5px 9px;
+font-size:11px;
+font-weight:bold
+}
+.income-title{
+color:white;
+font-size:21px;
+margin-top:20px
+}
+.week-income{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:17px;
+padding:20px;
+margin:14px 0
+}
+.week-income h2{font-size:27px;margin:10px 0}
+.week-note{color:#32d49a;font-size:13px}
 </style>
 </head>
 
@@ -97,6 +312,7 @@ button:disabled{opacity:.55}
 <!-- WORKER DASHBOARD -->
 <section id="workerView" class="hidden">
 
+<!-- HOME -->
 <section id="workerHomePage">
 <div class="worker-header">
 <button onclick="openWorkerSupport()" aria-label="Support">🎧</button>
@@ -115,9 +331,9 @@ button:disabled{opacity:.55}
 onclick="window.location.href='./website-create.html'"
 style="cursor:pointer">
 <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600" alt="Website Design">
-  <div>Website</div>
+<div>Website</div>
 </div>
-  
+
 <div class="category-card">
 <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600" alt="Video Editing">
 <div>Video Editing</div>
@@ -164,7 +380,6 @@ style="cursor:pointer">
 </div>
 
 </div>
-</div>
 </section>
 
 <!-- INBOX -->
@@ -187,156 +402,89 @@ style="cursor:pointer">
 <h2>Support</h2>
 </div>
 <div class="card" style="padding:12px">
-  <div style="text-align:center;padding:10px">
-    <div style="font-size:42px">🎧</div>
-    <h2>How can we help you?</h2>
-    <p>Contact our support team.</p>
-  </div>
+<div style="text-align:center;padding:10px">
+<div style="font-size:42px">🎧</div>
+<h2>How can we help you?</h2>
+<p>Contact our support team.</p>
+</div>
 
-  <div id="supportChatMessages"
-       style="height:48vh;min-height:260px;max-height:520px;
-       overflow-y:auto;display:flex;flex-direction:column;
-       gap:10px;margin:10px 0;padding:12px;
-       background:#101b2b;border-radius:14px">
-    <p style="text-align:center;color:#aaa">
-      মেসেজ লোড হচ্ছে...
-    </p>
-  </div>
+<div id="supportChatMessages"
+style="height:48vh;min-height:260px;max-height:520px;
+overflow-y:auto;display:flex;flex-direction:column;
+gap:10px;margin:10px 0;padding:12px;
+background:#101b2b;border-radius:14px">
+<p style="text-align:center;color:#aaa">মেসেজ লোড হচ্ছে...</p>
+</div>
 
-  <div style="position:sticky;bottom:0;background:var(--card);padding-top:8px">
-    <label for="supportMessage">Send a Message</label>
-
-    <div style="display:flex;gap:8px;align-items:flex-end">
-      <textarea id="supportMessage"
-        rows="1"
-        style="min-height:48px;max-height:110px;flex:1"
-        placeholder="আপনার মেসেজ লিখুন..."></textarea>
-
-      <button class="full"
-        style="width:auto;min-width:58px;height:48px;margin:0"
-        onclick="sendSupportMessage()">➤</button>
-    </div>
-
-    <p id="supportMessageStatus"></p>
-  </div>
+<div style="position:sticky;bottom:0;background:var(--panel);padding-top:8px">
+<label for="supportMessage">Send a Message</label>
+<div style="display:flex;gap:8px;align-items:flex-end">
+<textarea id="supportMessage" rows="1"
+style="min-height:48px;max-height:110px;flex:1"
+placeholder="আপনার মেসেজ লিখুন..."></textarea>
+<button class="full"
+style="width:auto;min-width:58px;height:48px;margin:0"
+onclick="sendSupportMessage()">➤</button>
+</div>
+<p id="supportMessageStatus"></p>
+</div>
 </div>
 </section>
 
 <!-- INCOME -->
 <section id="workerIncomePage" class="hidden">
 
-<style>
-.income-header{
-  background:linear-gradient(135deg,#e3185a,#c90048);
-  padding:18px;
-  border-radius:18px;
-  margin-bottom:15px;
-}
-.income-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.income-balance{
-  background:#fff;
-  color:#e3185a;
-  border-radius:30px;
-  padding:5px 9px;
-  font-size:11px;
-  font-weight:bold;
-}
-.income-title{
-  color:white;
-  font-size:21px;
-  margin-top:20px;
-}
-.week-income{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:20px;
-  margin:14px 0;
-}
-.week-income h2{
-  font-size:27px;
-  margin:10px 0;
-}
-.week-note{
-  color:#32d49a;
-  font-size:13px;
-}
-</style>
-
 <div class="income-header">
-  <div class="income-top">
-    <h2 style="color:white;margin:0">BD EARN</h2>
-    <div class="income-balance" id="workerWalletBalance">
-      ৳0
-    </div>
-  </div>
-  <div class="income-title">Income Wallet</div>
+<div class="income-top">
+<h2 style="color:white;margin:0">BD EARN</h2>
+<div class="income-balance" id="workerWalletBalance">৳0</div>
+</div>
+<div class="income-title">Income Wallet</div>
 </div>
 
 <div class="week-income">
-  <div class="muted">১ সপ্তাহের ইনকাম</div>
-  <h2>৳ —</h2>
-  <div class="week-note">
-    প্রতি সপ্তাহে টাকা পাবেন।
-  </div>
+<div class="muted">১ সপ্তাহের ইনকাম</div>
+<h2>৳ —</h2>
+<div class="week-note">প্রতি সপ্তাহে টাকা পাবেন।</div>
 </div>
 
 <button class="full"
 style="background:#e3185a;color:white"
-onclick="openWithdraw()">
-টাকা তুলুন
-</button>
+onclick="openWithdraw()">টাকা তুলুন</button>
 
 <div class="card">
-  <h3>Transaction History</h3>
-  <div id="workerWithdrawHistory">
-    লোড হচ্ছে...
-  </div>
+<h3>Transaction History</h3>
+<div id="workerWithdrawHistory">লোড হচ্ছে...</div>
 </div>
 
 <div id="workerWithdrawPage" class="card hidden">
-
-  <div class="page-header">
-    <button class="secondary" onclick="closeWithdraw()">←</button>
-    <h2>Withdraw Money</h2>
-  </div>
-
-  <div class="field">
-    <label>Payment Method</label>
-    <select id="withdrawMethod">
-      <option value="bKash">bKash</option>
-      <option value="Nagad">Nagad</option>
-      <option value="Rocket">Rocket</option>
-    </select>
-  </div>
-
-  <div class="field">
-    <label>Account Number</label>
-    <input id="withdrawNumber"
-    inputmode="numeric"
-    maxlength="11"
-    placeholder="মোবাইল নম্বর">
-  </div>
-
-  <div class="field">
-    <label>Amount</label>
-    <input id="withdrawAmount"
-    type="number"
-    min="1"
-    placeholder="টাকার পরিমাণ">
-  </div>
-
-  <button class="full" onclick="submitWithdraw()">
-    Withdraw Request
-  </button>
-
-  <p id="withdrawMessage"></p>
+<div class="page-header">
+<button class="secondary" onclick="closeWithdraw()">←</button>
+<h2>Withdraw Money</h2>
 </div>
 
+<div class="field">
+<label>Payment Method</label>
+<select id="withdrawMethod">
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="Rocket">Rocket</option>
+</select>
+</div>
+
+<div class="field">
+<label>Account Number</label>
+<input id="withdrawNumber" inputmode="numeric" maxlength="11" placeholder="মোবাইল নম্বর">
+</div>
+
+<div class="field">
+<label>Amount</label>
+<input id="withdrawAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
+</div>
+
+<button class="full" onclick="submitWithdraw()">Withdraw Request</button>
+<p id="withdrawMessage"></p>
+</div>
 </section>
 
 <!-- MEETING -->
@@ -367,9 +515,9 @@ onclick="openWithdraw()">
 <!-- PROFILE -->
 <section id="workerAccountPage" class="hidden">
 <div class="card">
-<h2>My Profile</h2> 
-  <button class="secondary"
-onclick="window.location.href='./more.html'">⋮</button>
+<h2>My Profile</h2>
+<button class="secondary" onclick="window.location.href='./more.html'">⋮</button>
+
 <div style="text-align:center;margin:20px 0">
 <div class="logo" style="margin:auto;width:76px;height:76px;border-radius:50%;font-size:25px">BE</div>
 <h2 id="workerAccountName">—</h2>
@@ -378,6 +526,7 @@ onclick="window.location.href='./more.html'">⋮</button>
 </p>
 <p id="workerAccountMobile">—</p>
 </div>
+
 <div class="field"><label>Account Type</label><div class="notice">Worker</div></div>
 <div class="field"><label>Account Status</label><div class="notice">Active</div></div>
 <div class="field"><label>My Group</label><div class="notice" id="workerAccountGroup">Not Assigned</div></div>
@@ -385,11 +534,34 @@ onclick="window.location.href='./more.html'">⋮</button>
 </div>
 </section>
 
+<!-- FIVE BOTTOM MENU ITEMS -->
 <nav class="worker-tabs">
-<button id="workerTabHome" class="active" onclick="showWorkerPage('home')" aria-label="Home">⌂</button>
-<button id="workerTabIncome" onclick="showWorkerPage('income')" aria-label="Income">🏦</button>
-<button id="workerTabMeeting" onclick="showWorkerPage('meeting')" aria-label="Meeting">📹</button>
-<button id="workerTabProfile" onclick="showWorkerPage('account')" aria-label="Profile">♙</button>
+
+<button id="workerTabHome" class="active" onclick="showWorkerPage('home')">
+<span class="tab-icon">🏠</span>
+<span>Home</span>
+</button>
+
+<button id="workerTabIncome" onclick="showWorkerPage('income')">
+<span class="tab-icon">💰</span>
+<span>Income</span>
+</button>
+
+<button id="workerTabMeeting" onclick="showWorkerPage('meeting')">
+<span class="tab-icon">📹</span>
+<span>Meeting</span>
+</button>
+
+<button id="workerTabAI" onclick="openBDAI()">
+<span class="tab-icon">🤖</span>
+<span>BD AI</span>
+</button>
+
+<button id="workerTabProfile" onclick="showWorkerPage('account')">
+<span class="tab-icon">👤</span>
+<span>Profile</span>
+</button>
+
 </nav>
 </section>
 </main>
@@ -434,7 +606,6 @@ const data=await response.json().catch(()=>({}));
 if(!response.ok){
 throw new Error(data.error||data.message||"Request failed");
 }
-
 return data;
 }
 
@@ -444,9 +615,7 @@ const padding="=".repeat((4-base64String.length%4)%4);
 const base64=(base64String+padding)
 .replace(/-/g,"+")
 .replace(/_/g,"/");
-
 const raw=atob(base64);
-
 return Uint8Array.from(
 [...raw].map(char=>char.charCodeAt(0))
 );
@@ -454,13 +623,10 @@ return Uint8Array.from(
 
 /* AUTOMATIC MEETING PUSH */
 async function setupMeetingPush(){
-
 if(meetingPushSetupRunning || !currentStaff)return;
-
 meetingPushSetupRunning=true;
 
 try{
-
 if(
 !("Notification" in window) ||
 !("serviceWorker" in navigator) ||
@@ -479,12 +645,8 @@ const registration=await navigator.serviceWorker.ready;
 
 const keyResponse=await fetch(PUSH_API,{
 method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-action:"public_key"
-})
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({action:"public_key"})
 });
 
 const keyData=await keyResponse.json();
@@ -496,12 +658,10 @@ throw new Error(keyData.error||"Push public key পাওয়া যায়নি�
 let subscription=await registration.pushManager.getSubscription();
 
 if(!subscription){
-
 subscription=await registration.pushManager.subscribe({
 userVisibleOnly:true,
 applicationServerKey:decodeVapidKey(keyData.publicKey)
 });
-
 }
 
 const token=localStorage.getItem("bdEarnStaffToken")||"";
@@ -528,20 +688,14 @@ throw new Error(result.error||"Push subscription সেভ হয়নি।");
 console.log("BD EARN Meeting Call notifications enabled.");
 
 }catch(error){
-
 console.error("Meeting Push Error:",error);
-
 }finally{
-
 meetingPushSetupRunning=false;
-
 }
-
 }
 
 /* WORKER LOGIN */
 async function workerLogin(){
-
 const mobile=el("workerMobile").value.trim();
 const password=el("workerPassword").value;
 const btn=el("workerLoginBtn");
@@ -556,10 +710,6 @@ setMessage("workerMessage","পাসওয়ার্ড লিখুন।");
 return;
 }
 
-/*
-Permission request happens during the login button click.
-The browser may show its own Allow / Block prompt.
-*/
 if("Notification" in window && Notification.permission==="default"){
 try{
 await Notification.requestPermission();
@@ -572,7 +722,6 @@ btn.disabled=true;
 setMessage("workerMessage","সার্ভারে লগইন যাচাই হচ্ছে...","muted");
 
 try{
-
 const response=await fetch(API+"/api/staff/login",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
@@ -595,27 +744,18 @@ throw new Error("এটি Worker অ্যাকাউন্ট নয়।");
 
 localStorage.setItem("bdEarnStaffToken",data.token);
 localStorage.setItem("bdEarnStaff",JSON.stringify(data.staff));
-
 showWorkerDashboard(data.staff);
 
 }catch(err){
-
 setMessage("workerMessage",err.message||"সার্ভারে সংযোগ করা যায়নি।");
-
 }finally{
-
 btn.disabled=false;
-
 }
-
 }
 
 /* DASHBOARD */
 function showWorkerDashboard(staff){
-
 currentStaff=staff;
-
-/* Automatic subscription after login */
 setupMeetingPush();
 
 el("workerLoginView").classList.add("hidden");
@@ -628,9 +768,14 @@ el("workerAccountMobile").textContent=staff.mobile||"—";
 el("workerAccountGroup").textContent=staff.group||"Not Assigned";
 
 showWorkerPage("home");
-
 }
 
+/* BD AI BUTTON */
+function openBDAI(){
+window.location.href="https://shohagkhan017500411-wq.github.io/BD-AI/";
+}
+
+/* PAGE NAVIGATION */
 function showWorkerPage(page){
 
 if(page==="meeting"){
@@ -647,9 +792,18 @@ account:"workerAccountPage"
 };
 
 Object.values(pages).forEach(id=>el(id).classList.add("hidden"));
+
+if(!pages[page])return;
+
 el(pages[page]).classList.remove("hidden");
 
-["workerTabHome","workerTabIncome","workerTabMeeting","workerTabProfile"].forEach(id=>{
+[
+"workerTabHome",
+"workerTabIncome",
+"workerTabMeeting",
+"workerTabAI",
+"workerTabProfile"
+].forEach(id=>{
 el(id).classList.remove("active");
 });
 
@@ -666,19 +820,16 @@ if(page==="income"){
 loadWorkerWithdrawHistory();
 loadWorkerWallet();
 }
-
 }
 
 /* INBOX */
 async function loadWorkerInbox(){
-
 const box=el("workerInboxMessages");
 if(!box)return;
 
 box.textContent="Loading...";
 
 try{
-
 const data=await staffRequest("/api/worker/inbox");
 const rows=data.messages||[];
 
@@ -699,11 +850,8 @@ box.innerHTML=rows.map(item=>`
 `).join("");
 
 }catch(error){
-
 box.textContent="Inbox লোড হয়নি: "+error.message;
-
 }
-
 }
 
 function openWorkerInbox(){
@@ -715,23 +863,16 @@ function closeWorkerInbox(){
 showWorkerPage("home");
 }
 
-function openWorkerSupport(){
-showWorkerPage("support");
-}
-
-function closeWorkerSupport(){
-showWorkerPage("home");
-}
-
+/* SUPPORT */
 function openWorkerSupport(){
 showWorkerPage("support");
 loadSupportChat();
-if(window.supportChatTimer) clearInterval(window.supportChatTimer);
+if(window.supportChatTimer)clearInterval(window.supportChatTimer);
 window.supportChatTimer=setInterval(loadSupportChat,5000);
 }
 
 function closeWorkerSupport(){
-if(window.supportChatTimer) clearInterval(window.supportChatTimer);
+if(window.supportChatTimer)clearInterval(window.supportChatTimer);
 showWorkerPage("home");
 }
 
@@ -739,6 +880,7 @@ async function loadSupportChat(){
 const box=el("supportChatMessages");
 const token=localStorage.getItem("bdEarnStaffToken")||"";
 const staff=currentStaff||JSON.parse(localStorage.getItem("bdEarnStaff")||"null");
+
 if(!box||!token||!staff)return;
 
 try{
@@ -753,8 +895,12 @@ action:"inbox",
 uid:String(staff.uid||"")
 })
 });
+
 const data=await response.json();
-if(!response.ok||!data.ok)throw new Error(data.error||"মেসেজ লোড হয়নি");
+
+if(!response.ok||!data.ok){
+throw new Error(data.error||"মেসেজ লোড হয়নি");
+}
 
 box.replaceChildren();
 const messages=data.messages||[];
@@ -764,40 +910,35 @@ box.textContent="এখনো কোনো মেসেজ নেই।";
 return;
 }
 
-messages.forEach(function(item) {
-  const mine = item.direction === "worker";
+messages.forEach(function(item){
+const mine=item.direction==="worker";
 
-  const wrap = document.createElement("div");
-  wrap.style.cssText =
-    "display:flex;justify-content:" +
-    (mine ? "flex-end" : "flex-start") +
-    ";width:100%";
+const wrap=document.createElement("div");
+wrap.style.cssText=
+"display:flex;justify-content:"+
+(mine?"flex-end":"flex-start")+";width:100%";
 
-  const div = document.createElement("div");
-  div.style.cssText =
-    "max-width:82%;padding:10px 13px;" +
-    "border-radius:14px;background:#000;color:#fff;" +
-    "overflow-wrap:anywhere;border:1px solid #333";
+const div=document.createElement("div");
+div.style.cssText=
+"max-width:82%;padding:10px 13px;"+
+"border-radius:14px;background:#000;color:#fff;"+
+"overflow-wrap:anywhere;border:1px solid #333";
 
-  const title = document.createElement("b");
-  title.style.cssText =
-    "font-size:12px;display:block;color:#fff";
+const title=document.createElement("b");
+title.style.cssText="font-size:12px;display:block;color:#fff";
+title.textContent=mine?"আপনি":(item.admin_name||"Support Admin");
 
-  title.textContent = mine
-    ? "আপনি"
-    : (item.admin_name || "Support Admin");
+const msg=document.createElement("p");
+msg.style.cssText="margin:6px 0 0;color:#fff;white-space:pre-wrap";
+msg.textContent=item.message||"";
 
-  const msg = document.createElement("p");
-  msg.style.cssText =
-    "margin:6px 0 0;color:#fff;white-space:pre-wrap";
-
-  msg.textContent = item.message || "";
-
-  div.append(title, msg);
-  wrap.appendChild(div);
-  box.appendChild(wrap);
+div.append(title,msg);
+wrap.appendChild(div);
+box.appendChild(wrap);
 });
+
 box.scrollTop=box.scrollHeight;
+
 }catch(error){
 box.textContent="মেসেজ লোড করা যায়নি।";
 }
@@ -813,6 +954,7 @@ if(!message){
 setMessage("supportMessageStatus","আপনার মেসেজ লিখুন।");
 return;
 }
+
 if(!token||!staff){
 setMessage("supportMessageStatus","আবার লগইন করুন।");
 return;
@@ -835,45 +977,42 @@ uid:String(staff.uid||""),
 message:message
 })
 });
+
 const data=await response.json();
-if(!response.ok||!data.ok)throw new Error(data.error||"মেসেজ পাঠানো যায়নি");
+
+if(!response.ok||!data.ok){
+throw new Error(data.error||"মেসেজ পাঠানো যায়নি");
+}
 
 el("supportMessage").value="";
 setMessage("supportMessageStatus","✅ মেসেজ পাঠানো হয়েছে।","success");
 await loadSupportChat();
+
 }catch(error){
 setMessage("supportMessageStatus",error.message);
 }finally{
 btn.disabled=false;
 }
 }
+
 /* WALLET */
 async function loadWorkerWallet(){
-
 const balance=el("workerWalletBalance");
 if(!balance)return;
 
 try{
-
 const data=await staffRequest("/api/worker/wallet");
-
 balance.textContent="৳"+Number(data.balance||0).toLocaleString("en-BD");
-
 }catch(error){
-
 balance.textContent="৳ —";
 console.error(error);
-
 }
-
 }
 
 /* WITHDRAW */
 async function openWithdraw(){
-
 el("workerWithdrawPage").classList.remove("hidden");
 await loadWorkerWithdrawHistory();
-
 }
 
 function closeWithdraw(){
@@ -881,7 +1020,6 @@ el("workerWithdrawPage").classList.add("hidden");
 }
 
 async function submitWithdraw(){
-
 const method=el("withdrawMethod").value;
 const number=el("withdrawNumber").value.trim();
 const amount=Number(el("withdrawAmount").value);
@@ -901,7 +1039,6 @@ btn.disabled=true;
 setMessage("withdrawMessage","আবেদন জমা হচ্ছে...","muted");
 
 try{
-
 await staffRequest("/api/worker/withdrawals",{
 method:"POST",
 body:JSON.stringify({
@@ -919,20 +1056,14 @@ el("withdrawAmount").value="";
 await loadWorkerWithdrawHistory();
 
 }catch(error){
-
 setMessage("withdrawMessage",error.message);
-
 }finally{
-
 btn.disabled=false;
-
 }
-
 }
 
 /* SAFE TEXT */
 function safeText(value){
-
 return String(value??"").replace(/[&<>"']/g,char=>({
 "&":"&amp;",
 "<":"&lt;",
@@ -940,19 +1071,16 @@ return String(value??"").replace(/[&<>"']/g,char=>({
 '"':"&quot;",
 "'":"&#39;"
 })[char]);
-
 }
 
 /* WITHDRAW HISTORY */
 async function loadWorkerWithdrawHistory(){
-
 const box=el("workerWithdrawHistory");
 if(!box)return;
 
 box.innerHTML="লোড হচ্ছে...";
 
 try{
-
 const data=await staffRequest("/api/worker/withdrawals");
 const rows=Array.isArray(data)?data:(data.withdrawals||data.data||[]);
 
@@ -964,7 +1092,6 @@ return;
 box.className="";
 
 box.innerHTML=rows.map(item=>{
-
 const status=String(item.status||"pending").toLowerCase();
 
 const label=status==="approved"?"Approved":
@@ -981,21 +1108,16 @@ return `
 <div class="muted">Date: ${safeText(item.created_at||"—")}</div>
 </div>
 `;
-
 }).join("");
 
 }catch(error){
-
 box.className="error";
 box.textContent="History লোড হয়নি: "+error.message;
-
 }
-
 }
 
 /* PROFILE */
 function copyWorkerUID(){
-
 const uid=el("workerAccountUid").textContent;
 
 if(!uid||uid==="—"){
@@ -1006,12 +1128,10 @@ return;
 navigator.clipboard.writeText(uid)
 .then(()=>alert("UID কপি হয়েছে"))
 .catch(()=>alert("UID কপি করা যায়নি"));
-
 }
 
 /* LOGOUT */
 function workerLogout(){
-
 localStorage.removeItem("bdEarnStaffToken");
 localStorage.removeItem("bdEarnStaff");
 
@@ -1024,40 +1144,31 @@ el("workerMobile").value="";
 el("workerPassword").value="";
 
 setMessage("workerMessage","আপনি লগআউট করেছেন।","success");
-
 }
 
 /* REMEMBER WORKER LOGIN */
 (function initWorker(){
-
 const staffToken=localStorage.getItem("bdEarnStaffToken")||"";
 const savedStaff=localStorage.getItem("bdEarnStaff")||"";
 
 if(staffToken&&savedStaff){
-
 try{
-
 const staff=JSON.parse(savedStaff);
 
 if(staff&&staff.role==="worker"){
 showWorkerDashboard(staff);
 return;
 }
-
 }catch(error){}
 
 localStorage.removeItem("bdEarnStaffToken");
 localStorage.removeItem("bdEarnStaff");
-
 }
-
 })();
 
 /* PWA SERVICE WORKER */
 if("serviceWorker" in navigator){
-
 window.addEventListener("load",()=>{
-
 navigator.serviceWorker.register("./service-worker.js")
 .then(()=>{
 console.log("BD EARN PWA Ready");
@@ -1065,9 +1176,7 @@ console.log("BD EARN PWA Ready");
 .catch(error=>{
 console.error("PWA Error:",error);
 });
-
 });
-
 }
 </script>
 </body>
