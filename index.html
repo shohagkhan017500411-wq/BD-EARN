@@ -767,7 +767,11 @@ el("workerAccountUid").textContent=staff.uid||"—";
 el("workerAccountMobile").textContent=staff.mobile||"—";
 el("workerAccountGroup").textContent=staff.group||"Not Assigned";
 
-showWorkerPage("home");
+// URL থেকে সঠিক মেনু নির্বাচন
+const tab=new URLSearchParams(window.location.search).get("tab");
+const allowed=["home","income","account"];
+
+showWorkerPage(allowed.includes(tab)?tab:"home");
 }
 
 /* BD AI BUTTON */
