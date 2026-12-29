@@ -5,40 +5,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BD EARN - Meeting</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
- padding:20px;
+ padding:20px 20px 105px;
  background:#f3f5f9;
  font-family:Arial,sans-serif;
  color:#172033;
 }
+
 .container{
  max-width:500px;
  margin:25px auto;
 }
+
 .card{
  background:white;
  padding:22px;
  border-radius:16px;
  box-shadow:0 5px 20px #00000010;
 }
+
 .header{text-align:center;margin-bottom:25px}
 .logo{font-size:48px}
 h2{margin:8px 0}
+
 .field{margin:18px 0}
+
 label{
  display:block;
  font-weight:bold;
  margin-bottom:8px;
 }
+
 .value{
  background:#f2f5fa;
  padding:14px;
  border-radius:9px;
  overflow-wrap:anywhere;
 }
+
 button{
  width:100%;
  padding:15px;
@@ -50,25 +59,85 @@ button{
  font-weight:bold;
  cursor:pointer;
 }
+
 button:disabled{
  background:#aab3c1;
  cursor:not-allowed;
 }
+
 .message{
  text-align:center;
  color:#64748b;
  font-size:13px;
  margin-top:15px;
 }
+
 .refresh{
  background:#e8efff;
  color:#1769e0;
  margin-top:10px;
 }
+
+/* FIVE ITEM 3D BOTTOM MENU */
+
+.worker-tabs{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:72px;
+ background:linear-gradient(180deg,#172438,#080f1b);
+ border-top:1px solid #34465d;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ z-index:100;
+ padding:5px 3px;
+ box-shadow:0 -5px 20px #0008;
+}
+
+.worker-tabs button{
+ flex:1;
+ height:100%;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ color:#9eacc0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ padding:3px 0;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.worker-tabs button.active{
+ color:#fff;
+}
+
+.tab-icon{
+ width:34px;
+ height:34px;
+ border-radius:11px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:20px;
+ background:linear-gradient(145deg,#30445f,#101b2c);
+ box-shadow:3px 3px 6px #0008,-2px -2px 5px #ffffff12;
+}
+
+.worker-tabs button.active .tab-icon{
+ background:linear-gradient(145deg,#2877e8,#12418c);
+}
+
 </style>
 </head>
 
 <body>
+
 <div class="container">
 <div class="card">
 
@@ -113,20 +182,56 @@ Admin মিটিং তৈরি করলে এখানে দেখা য
 </div>
 </div>
 
+<!-- FIVE BOTTOM MENU -->
+
+<nav class="worker-tabs">
+
+ <button onclick="location.href='./index.html'">
+  <span class="tab-icon">🏠</span>
+  <span>Home</span>
+ </button>
+
+ <button onclick="location.href='./index.html?tab=income'">
+  <span class="tab-icon">💰</span>
+  <span>Income</span>
+ </button>
+
+ <button class="active" onclick="location.href='./meeting.html'">
+  <span class="tab-icon">📹</span>
+  <span>Meeting</span>
+ </button>
+
+ <button onclick="location.href='./bd-ai.html'">
+  <span class="tab-icon">🤖</span>
+  <span>BD AI</span>
+ </button>
+
+ <button onclick="location.href='./index.html?tab=account'">
+  <span class="tab-icon">👤</span>
+  <span>Profile</span>
+ </button>
+
+</nav>
+
 <script>
+
 const API = "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/meeting-admin";
+
 const PUBLIC_KEY = "sb_publishable_ISi7FR-90M69mCiWfAy89Q_HOcxxeyA";
 
 let selectedMeeting = null;
+
 const $ = id => document.getElementById(id);
 
 async function loadMeeting() {
+
   $("meetingName").textContent = "লোড হচ্ছে...";
   $("meetingDateTime").textContent = "লোড হচ্ছে...";
   $("meetingCode").textContent = "লোড হচ্ছে...";
   $("meetingStatus").textContent = "লোড হচ্ছে...";
 
   try {
+
     const response = await fetch(API, {
       method: "POST",
       headers: {
@@ -154,12 +259,17 @@ async function loadMeeting() {
       );
 
     if (!meetings.length) {
+
       selectedMeeting = null;
+
       $("meetingName").textContent = "এখনো কোনো মিটিং নেই";
       $("meetingDateTime").textContent = "Admin-এর অপেক্ষায়";
       $("meetingCode").textContent = "—";
       $("meetingStatus").textContent = "কোনো সক্রিয় মিটিং নেই";
-      $("message").textContent = "Admin মিটিং তৈরি করলে এখানে দেখা যাবে।";
+
+      $("message").textContent =
+        "Admin মিটিং তৈরি করলে এখানে দেখা যাবে।";
+
       return;
     }
 
@@ -167,7 +277,9 @@ async function loadMeeting() {
 
     const start = new Date(selectedMeeting.starts_at);
     const end = new Date(selectedMeeting.ends_at);
-    const active = now >= start.getTime() && now < end.getTime();
+
+    const active =
+      now >= start.getTime() && now < end.getTime();
 
     $("meetingName").textContent =
       selectedMeeting.meeting_name || "BD EARN Meeting";
@@ -180,24 +292,32 @@ async function loadMeeting() {
       selectedMeeting.meeting_code || "কোড নেই";
 
     $("meetingStatus").textContent =
-      active ? "🟢 মিটিং চলছে" : "🕒 মিটিং শুরু হওয়ার অপেক্ষায়";
+      active
+      ? "🟢 মিটিং চলছে"
+      : "🕒 মিটিং শুরু হওয়ার অপেক্ষায়";
 
     $("message").textContent =
-      active ? "মিটিং চলছে। মিটিংয়ে প্রবেশ করুন।"
-             : "নির্ধারিত সময়ে মিটিং শুরু হবে।";
+      active
+      ? "মিটিং চলছে। মিটিংয়ে প্রবেশ করুন।"
+      : "নির্ধারিত সময়ে মিটিং শুরু হবে।";
 
   } catch (error) {
+
     selectedMeeting = null;
+
     $("meetingName").textContent = "সংযোগ করা যায়নি";
     $("meetingDateTime").textContent = "আবার চেষ্টা করুন";
     $("meetingCode").textContent = "—";
     $("meetingStatus").textContent = "Connection Error";
+
     $("message").textContent = error.message;
   }
 }
 
 loadMeeting();
+
 setInterval(loadMeeting, 30000);
+
 </script>
 
 </body>
