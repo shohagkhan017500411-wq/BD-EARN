@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +7,14 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#08111f;
  color:white;
 }
+
 .header{
  height:65px;
  display:flex;
@@ -23,7 +24,9 @@ body{
  background:#101d30;
  border-bottom:1px solid #26364d;
 }
+
 .logo{font-size:22px;font-weight:bold}
+
 .new-chat{
  background:#263b55;
  border:0;
@@ -32,6 +35,7 @@ body{
  padding:10px 13px;
  font-size:18px;
 }
+
 .chat-area{
  position:absolute;
  top:66px;
@@ -44,16 +48,20 @@ body{
  flex-direction:column;
  gap:14px;
 }
+
 .welcome{
  margin:auto;
  text-align:center;
 }
+
 .robot{
  font-size:65px;
  margin-bottom:12px;
 }
+
 .welcome h2{font-size:25px;margin:8px}
 .welcome p{color:#94a9c2;font-size:14px}
+
 .message{
  max-width:85%;
  padding:12px 15px;
@@ -61,17 +69,21 @@ body{
  line-height:1.5;
  font-size:15px;
  overflow-wrap:anywhere;
+ white-space:pre-wrap;
 }
+
 .user{
  align-self:flex-end;
  background:#176c59;
  border-bottom-right-radius:4px;
 }
+
 .ai{
  align-self:flex-start;
  background:#1b2b42;
  border-bottom-left-radius:4px;
 }
+
 .chat-bottom{
  position:absolute;
  bottom:73px;
@@ -80,6 +92,7 @@ body{
  padding:10px 12px;
  background:#08111f;
 }
+
 .chat-box{
  min-height:50px;
  display:flex;
@@ -90,6 +103,7 @@ body{
  border-radius:18px;
  padding:7px 10px;
 }
+
 .chat-box textarea{
  flex:1;
  resize:none;
@@ -101,7 +115,9 @@ body{
  min-width:0;
  max-height:100px;
 }
+
 .chat-box textarea::placeholder{color:#91a3b8}
+
 .action{
  border:0;
  background:transparent;
@@ -109,6 +125,7 @@ body{
  font-size:23px;
  padding:5px;
 }
+
 .send{
  background:#13a77e;
  border-radius:12px;
@@ -116,6 +133,7 @@ body{
  height:40px;
  color:white;
 }
+
 .worker-tabs{
  position:fixed;
  bottom:0;
@@ -131,6 +149,7 @@ body{
  padding:4px 2px;
  box-shadow:0 -5px 20px #0008;
 }
+
 .worker-tabs button{
  flex:1;
  height:100%;
@@ -145,6 +164,7 @@ body{
  font-size:11px;
  font-weight:bold;
 }
+
 .tab-icon{
  width:35px;
  height:35px;
@@ -157,7 +177,9 @@ body{
  border:1px solid #536982;
  box-shadow:0 4px 0 #070d16,0 6px 10px #0008;
 }
+
 .worker-tabs button.active{color:#32d49a}
+
 .worker-tabs button.active .tab-icon{
  background:linear-gradient(145deg,#54f5bd,#087d66);
  border-color:#8affd8;
@@ -183,66 +205,118 @@ body{
 
 <div class="chat-bottom">
  <div class="chat-box">
-  <button class="action" onclick="document.getElementById('messageInput').focus()">＋</button>
+  <button class="action"
+   onclick="document.getElementById('messageInput').focus()">＋</button>
+
   <textarea id="messageInput" rows="1"
    placeholder="Message BD AI..."
    onkeydown="handleEnter(event)"></textarea>
+
   <button class="action">🎙️</button>
+
   <button class="action send" onclick="sendMessage()">➤</button>
  </div>
 </div>
 
 <nav class="worker-tabs">
+
  <button onclick="goPage('home')">
   <span class="tab-icon">🏠</span>
   <span>Home</span>
  </button>
+
  <button onclick="goPage('income')">
   <span class="tab-icon">💰</span>
   <span>Income</span>
  </button>
+
  <button onclick="goPage('meeting')">
   <span class="tab-icon">📹</span>
   <span>Meeting</span>
  </button>
+
  <button class="active">
   <span class="tab-icon">🤖</span>
   <span>BD AI</span>
  </button>
+
  <button onclick="goPage('account')">
   <span class="tab-icon">👤</span>
   <span>Profile</span>
  </button>
+
 </nav>
 
 <script>
+
 const chatArea=document.getElementById("chatArea");
 const messageInput=document.getElementById("messageInput");
 const sendButton=document.querySelector(".send");
 
 const API_URL="https://bd-ai-chat.shohagkhan017500411.workers.dev/chat";
+
 let conversation=[];
 let waiting=false;
 
+// সাধারণ শুভেচ্ছা শনাক্ত করা
+function isGreeting(message){
+
+ const clean=message.toLowerCase()
+ .trim()
+ .replace(/[!！?？.,。\s]+/g,"");
+
+ return /^(hi|hello|hey|hii|hiii|হাই|হ্যালো|হেলো|হেই|সালাম)$/.test(clean);
+}
+
+// চ্যাটে মেসেজ দেখানো
 function addMessage(text,kind){
+
  const item=document.createElement("div");
+
  item.className="message "+kind;
  item.textContent=text;
+
  chatArea.appendChild(item);
  chatArea.scrollTop=chatArea.scrollHeight;
+
  return item;
 }
 
+// মেসেজ পাঠানো
 async function sendMessage(){
+
  const message=messageInput.value.trim();
+
  if(!message||waiting)return;
 
  const welcome=document.getElementById("welcome");
+
  if(welcome)welcome.remove();
 
  addMessage(message,"user");
- conversation.push({role:"user",text:message});
+
+ conversation.push({
+  role:"user",
+  text:message
+ });
+
  messageInput.value="";
+
+ // Hi / Hello হলে সরাসরি Support উত্তর
+ if(isGreeting(message)){
+
+  const supportReply=
+  "হ্যালো! 👋 BD EARN Support-এ স্বাগতম। BD EARN ওয়েবসাইটের কোনো সমস্যা, অ্যাকাউন্ট, ইনকাম, পেমেন্ট বা মিটিং সংক্রান্ত সাহায্য লাগলে আমাকে বলুন। কীভাবে সাহায্য করতে পারি?";
+
+  addMessage(supportReply,"ai");
+
+  conversation.push({
+   role:"model",
+   text:supportReply
+  });
+
+  return;
+ }
 
  waiting=true;
  sendButton.disabled=true;
@@ -251,9 +325,12 @@ async function sendMessage(){
  const loading=addMessage("BD AI লিখছে…","ai");
 
  try{
+
   const response=await fetch(API_URL,{
    method:"POST",
-   headers:{"Content-Type":"application/json"},
+   headers:{
+    "Content-Type":"application/json"
+   },
    body:JSON.stringify({
     messages:conversation.slice(-12)
    })
@@ -262,7 +339,9 @@ async function sendMessage(){
   const data=await response.json().catch(()=>({}));
 
   if(!response.ok){
-   throw new Error(data.error||"সার্ভার থেকে উত্তর পাওয়া যায়নি।");
+   throw new Error(
+    data.error||"সার্ভার থেকে উত্তর পাওয়া যায়নি।"
+   );
   }
 
   if(!data.reply){
@@ -270,26 +349,43 @@ async function sendMessage(){
   }
 
   loading.textContent=data.reply;
-  conversation.push({role:"model",text:data.reply});
+
+  conversation.push({
+   role:"model",
+   text:data.reply
+  });
 
  }catch(error){
-  loading.textContent="দুঃখিত, এখন উত্তর পাওয়া যাচ্ছে না। "+(error.message||"ইন্টারনেট বা API সংযোগ পরীক্ষা করুন।");
+
+  loading.textContent=
+  "দুঃখিত, এখন উত্তর পাওয়া যাচ্ছে না। "+
+  (error.message||"ইন্টারনেট বা API সংযোগ পরীক্ষা করুন।");
+
  }finally{
+
   waiting=false;
   sendButton.disabled=false;
   sendButton.textContent="➤";
+
   chatArea.scrollTop=chatArea.scrollHeight;
  }
+
 }
 
+// Enter চাপলে মেসেজ পাঠানো
 function handleEnter(event){
+
  if(event.key==="Enter"&&!event.shiftKey){
+
   event.preventDefault();
   sendMessage();
+
  }
 }
 
+// নতুন চ্যাট
 function newChat(){
+
  if(waiting)return;
 
  conversation=[];
@@ -300,15 +396,24 @@ function newChat(){
   <h2>Hello! I'm BD AI</h2>
   <p>How can I help you today?</p>
  </div>`;
+
 }
 
+// নিচের মেনু
 function goPage(page){
+
  if(page==="meeting"){
+
   location.href="./meeting.html";
+
  }else{
+
   location.href="./index.html?tab="+page;
+
  }
+
 }
+
 </script>
 
 </body>
