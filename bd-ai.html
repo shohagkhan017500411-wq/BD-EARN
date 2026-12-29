@@ -218,27 +218,68 @@ body{
 <script>
 const chatArea=document.getElementById("chatArea");
 const messageInput=document.getElementById("messageInput");
+const sendButton=document.querySelector(".send");
 
-function sendMessage(){
+const API_URL="https://bd-ai-chat.shohagkhan017500411.workers.dev/chat";
+let conversation=[];
+let waiting=false;
+
+function addMessage(text,kind){
+ const item=document.createElement("div");
+ item.className="message "+kind;
+ item.textContent=text;
+ chatArea.appendChild(item);
+ chatArea.scrollTop=chatArea.scrollHeight;
+ return item;
+}
+
+async function sendMessage(){
  const message=messageInput.value.trim();
- if(!message)return;
+ if(!message||waiting)return;
 
  const welcome=document.getElementById("welcome");
  if(welcome)welcome.remove();
 
- const user=document.createElement("div");
- user.className="message user";
- user.textContent=message;
- chatArea.appendChild(user);
-
+ addMessage(message,"user");
+ conversation.push({role:"user",text:message});
  messageInput.value="";
 
- const reply=document.createElement("div");
- reply.className="message ai";
- reply.textContent="BD AI-এর AI সার্ভিস এখনো সংযুক্ত করা হয়নি। AI উত্তর চালু করতে API সংযোগ প্রয়োজন।";
- chatArea.appendChild(reply);
+ waiting=true;
+ sendButton.disabled=true;
+ sendButton.textContent="…";
 
- chatArea.scrollTop=chatArea.scrollHeight;
+ const loading=addMessage("BD AI লিখছে…","ai");
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    messages:conversation.slice(-12)
+   })
+  });
+
+  const data=await response.json().catch(()=>({}));
+
+  if(!response.ok){
+   throw new Error(data.error||"সার্ভার থেকে উত্তর পাওয়া যায়নি।");
+  }
+
+  if(!data.reply){
+   throw new Error("AI কোনো উত্তর দেয়নি।");
+  }
+
+  loading.textContent=data.reply;
+  conversation.push({role:"model",text:data.reply});
+
+ }catch(error){
+  loading.textContent="দুঃখিত, এখন উত্তর পাওয়া যাচ্ছে না। "+(error.message||"ইন্টারনেট বা API সংযোগ পরীক্ষা করুন।");
+ }finally{
+  waiting=false;
+  sendButton.disabled=false;
+  sendButton.textContent="➤";
+  chatArea.scrollTop=chatArea.scrollHeight;
+ }
 }
 
 function handleEnter(event){
@@ -249,6 +290,10 @@ function handleEnter(event){
 }
 
 function newChat(){
+ if(waiting)return;
+
+ conversation=[];
+
  chatArea.innerHTML=`
  <div class="welcome" id="welcome">
   <div class="robot">🤖</div>
